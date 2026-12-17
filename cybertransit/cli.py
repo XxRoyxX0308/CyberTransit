@@ -1,0 +1,94 @@
+"""Unified command-line entry point.
+
+    python -m cybertransit.cli serve   [--defended] [--host H] [--port P]
+    python -m cybertransit.cli replay  [--once] [--server URL]
+    python -m cybertransit.cli board   [--server URL]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import time
+
+from .config import SETTINGS
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    os.environ["CYBERTRANSIT_DEFENSE"] = "on" if args.defended else "off"
+    mode = "DEFENDED" if args.defended else "OPEN (vulnerable baseline)"
+    print(f"CyberTransit transport server [{mode}]  http://{args.host}:{args.port}")
+    uvicorn.run(
+        "cybertransit.server:create_app",
+        factory=True,
+        host=args.host,
+        port=args.port,
+        log_level="warning",
+    )
+    return 0
+
+
+def _cmd_replay(args: argparse.Namespace) -> int:
+    from .replayer import Replayer
+
+    Replayer(server_url=args.server, loop=not args.once).run()
+    return 0
+
+
+def _cmd_board(args: argparse.Namespace) -> int:
+    import httpx
+
+    from .board import render_board_text
+    from .models import BoardResponse
+
+    url = (args.server or SETTINGS.base_url()).rstrip("/") + "/api/board"
+    print(f"Polling {url}  (Ctrl+C to stop)\n")
+    try:
+        with httpx.Client(timeout=3.0) as client:
+            while True:
+                try:
+                    data = client.get(url).json()
+                    board = BoardResponse(**data)
+                    sys.stdout.write("\x1b[2J\x1b[H")  # clear screen
+                    print(render_board_text(board))
+                except httpx.HTTPError:
+                    print("waiting for server...", end="\r")
+                time.sleep(1.0)
+    except KeyboardInterrupt:
+        print("\nstopped.")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="cybertransit", description="CyberTransit lab CLI")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("serve", help="run the transport server")
+    s.add_argument("--host", default=SETTINGS.host)
+    s.add_argument("--port", type=int, default=SETTINGS.port)
+    s.add_argument("--defended", action="store_true", help="enable the security pipeline")
+    s.set_defaults(func=_cmd_serve)
+
+    r = sub.add_parser("replay", help="replay the Route 307 snapshot to the server")
+    r.add_argument("--server", default=None, help="server base URL")
+    r.add_argument("--once", action="store_true", help="play a single pass, do not loop")
+    r.set_defaults(func=_cmd_replay)
+
+    b = sub.add_parser("board", help="terminal smart-stop board view")
+    b.add_argument("--server", default=None, help="server base URL")
+    b.set_defaults(func=_cmd_board)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

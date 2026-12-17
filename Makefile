@@ -1,7 +1,7 @@
 # CyberTransit convenience targets.
 # On Windows, run the equivalent `python -m cybertransit.cli ...` commands directly.
 
-.PHONY: install serve replay board test snapshot clean
+.PHONY: install serve serve-defended replay board verify test snapshot clean
 
 install:
 	pip install -r requirements.txt
@@ -9,11 +9,17 @@ install:
 serve:
 	python -m cybertransit.cli serve
 
+serve-defended:
+	python -m cybertransit.cli serve --defended
+
 replay:
 	python -m cybertransit.cli replay
 
 board:
 	python -m cybertransit.cli board
+
+verify:
+	python -m cybertransit.cli verify
 
 test:
 	pytest

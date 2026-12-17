@@ -62,6 +62,15 @@ def _cmd_board(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_verify(args: argparse.Namespace) -> int:
+    import subprocess
+
+    from .config import REPO_ROOT
+
+    script = REPO_ROOT / "scripts" / "run_verification.py"
+    return subprocess.call([sys.executable, str(script)], cwd=str(REPO_ROOT))
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cybertransit", description="CyberTransit lab CLI")
     sub = p.add_subparsers(dest="command", required=True)
@@ -80,6 +89,9 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser("board", help="terminal smart-stop board view")
     b.add_argument("--server", default=None, help="server base URL")
     b.set_defaults(func=_cmd_board)
+
+    v = sub.add_parser("verify", help="rerun all attacks on open vs defended servers")
+    v.set_defaults(func=_cmd_verify)
 
     return p
 

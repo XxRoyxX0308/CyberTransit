@@ -144,6 +144,10 @@ free TDX OAuth2 keys to `.env` (see `.env.example`) and run:
 python scripts/fetch_snapshot.py
 ```
 
+> The TDX free tier has strict per-second and daily quotas. If the fetch returns
+> `429 Too Many Requests`, it retries with backoff; if the quota is spent, wait a
+> few minutes, lower `--frames`, or just keep using the bundled snapshot.
+
 ## Ethics & Data Governance
 
 - **Isolated local testing.** Real route/telemetry data is fetched once and cached

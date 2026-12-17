@@ -10,7 +10,7 @@ The script authenticates with the client-credentials grant, pulls the Route 307
 stop geometry once, then polls real-time bus positions several times to build a
 replayable multi-frame snapshot in the same schema as the bundled generator.
 
-Run:  python scripts/fetch_snapshot.py [--frames 60] [--interval 3] [--direction 0]
+Run:  python scripts/fetch_snapshot.py [--frames 30] [--interval 3] [--direction 0]
 
 Attribution: 資料來源：交通部運輸資料流通服務平臺 (TDX)
 """
@@ -60,10 +60,31 @@ def get_token(client_id: str, client_secret: str) -> str:
     return resp.json()["access_token"]
 
 
-def _auth_get(token: str, url: str, params: dict) -> list:
-    resp = httpx.get(url, params=params, headers={"authorization": f"Bearer {token}"}, timeout=20.0)
-    resp.raise_for_status()
-    return resp.json()
+def _auth_get(token: str, url: str, params: dict, max_retries: int = 5) -> list:
+    headers = {"authorization": f"Bearer {token}"}
+    for attempt in range(max_retries):
+        resp = httpx.get(url, params=params, headers=headers, timeout=20.0)
+        if resp.status_code == 429:
+            # TDX rate limit: honour Retry-After, else back off exponentially.
+            retry_after = resp.headers.get("Retry-After")
+            wait = float(retry_after) if retry_after else float(2**attempt)
+            wait = min(wait, 30.0)
+            print(
+                f"  TDX rate limit (429); waiting {wait:.0f}s "
+                f"(attempt {attempt + 1}/{max_retries})",
+                file=sys.stderr,
+            )
+            time.sleep(wait)
+            continue
+        resp.raise_for_status()
+        return resp.json()
+    raise SystemExit(
+        "TDX kept returning 429 (rate limited). The free tier has strict per-second "
+        "and daily quotas that repeated runs can exhaust.\n"
+        "Options: wait a few minutes and retry, lower --frames, or just use the "
+        "bundled snapshot (the lab runs fully offline):\n"
+        "    python scripts/generate_snapshot.py"
+    )
 
 
 def fetch_stops(token: str, direction: int) -> list[dict]:
@@ -119,7 +140,8 @@ def fetch_positions(token: str, direction: int) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frames", type=int, default=60)
+    ap.add_argument("--frames", type=int, default=30,
+                    help="real-time polls to capture (fewer = gentler on TDX quota)")
     ap.add_argument("--interval", type=float, default=SETTINGS.replay_interval_s)
     ap.add_argument("--direction", type=int, default=0)
     args = ap.parse_args()

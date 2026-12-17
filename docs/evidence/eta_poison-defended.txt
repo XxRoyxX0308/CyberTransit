@@ -1,0 +1,21 @@
+[*] poisoning 307-A: moving at real ~22.0 km/h but reporting 2.0 km/h
+[*] target stop: 4 Ximen
+
+    step  1 -> HTTP 422  (reported 2.0 km/h)
+    step  2 -> HTTP 422  (reported 2.0 km/h)
+    step  3 -> HTTP 422  (reported 2.0 km/h)
+    step  4 -> HTTP 422  (reported 2.0 km/h)
+    step  5 -> HTTP 422  (reported 2.0 km/h)
+    step  6 -> HTTP 422  (reported 2.0 km/h)
+
+[*] accepted 0/6 poisoned reports
+[*] stop 'Ximen' is ~663 m away (honest ETA ~1.8 min)
+[*] board now shows ETA = 1.9 min  (serving bus 307-A)
+
+[*] board:
+     1 Banqiao                  eta=-- bus=None
+     2 Wanban Bridge            eta=-- bus=None
+     3 Wanhua                   eta=-- bus=None
+     4 Ximen                    eta=  1.9 bus=307-A
+     5 Taipei Main (Zhongxiao)  eta=  3.9 bus=307-A
+     6 Shandao Temple           eta=  6.4 bus=307-A

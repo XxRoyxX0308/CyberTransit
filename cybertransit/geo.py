@@ -141,6 +141,22 @@ def bearing_deg(a: Point, b: Point) -> float:
     return (math.degrees(math.atan2(x, y)) + 360.0) % 360.0
 
 
+def destination_point(p: Point, bearing_deg_: float, dist_m: float) -> Point:
+    """Point reached by travelling ``dist_m`` metres from ``p`` on ``bearing_deg_``."""
+    lat1 = math.radians(p[0])
+    lon1 = math.radians(p[1])
+    br = math.radians(bearing_deg_)
+    dr = dist_m / EARTH_RADIUS_M
+    lat2 = math.asin(
+        math.sin(lat1) * math.cos(dr) + math.cos(lat1) * math.sin(dr) * math.cos(br)
+    )
+    lon2 = lon1 + math.atan2(
+        math.sin(br) * math.sin(dr) * math.cos(lat1),
+        math.cos(dr) - math.sin(lat1) * math.sin(lat2),
+    )
+    return (math.degrees(lat2), math.degrees(lon2))
+
+
 def total_route_distance(points: Iterable[Point]) -> float:
     """Convenience wrapper around :func:`polyline_length_m` for any iterable."""
     return polyline_length_m(list(points))

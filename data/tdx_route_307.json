@@ -1,0 +1,2875 @@
+{
+  "metadata": {
+    "route_name": "307",
+    "direction": 0,
+    "direction_label": "Banqiao -> Houshanpi (eastbound)",
+    "snapshot_kind": "bundled-synthetic",
+    "generated_at": "2026-12-17T20:36:54.932869+08:00",
+    "frame_interval_s": 3.0,
+    "route_length_m": 13974.9,
+    "attribution": "資料來源：交通部運輸資料流通服務平臺 (TDX)",
+    "note": "Bundled offline snapshot derived from the real Route 307 corridor. Run scripts/fetch_snapshot.py with TDX credentials for exact live data."
+  },
+  "stops": [
+    {
+      "sequence": 1,
+      "stop_id": "TPE-307-01",
+      "name_zh": "板橋",
+      "name_en": "Banqiao",
+      "lat": 25.0098,
+      "lon": 121.459
+    },
+    {
+      "sequence": 2,
+      "stop_id": "TPE-307-02",
+      "name_zh": "萬板橋",
+      "name_en": "Wanban Bridge",
+      "lat": 25.0233,
+      "lon": 121.486
+    },
+    {
+      "sequence": 3,
+      "stop_id": "TPE-307-03",
+      "name_zh": "萬華",
+      "name_en": "Wanhua",
+      "lat": 25.0333,
+      "lon": 121.4999
+    },
+    {
+      "sequence": 4,
+      "stop_id": "TPE-307-04",
+      "name_zh": "西門",
+      "name_en": "Ximen",
+      "lat": 25.0421,
+      "lon": 121.5076
+    },
+    {
+      "sequence": 5,
+      "stop_id": "TPE-307-05",
+      "name_zh": "台北車站(忠孝)",
+      "name_en": "Taipei Main (Zhongxiao)",
+      "lat": 25.0455,
+      "lon": 121.514
+    },
+    {
+      "sequence": 6,
+      "stop_id": "TPE-307-06",
+      "name_zh": "善導寺",
+      "name_en": "Shandao Temple",
+      "lat": 25.0446,
+      "lon": 121.523
+    },
+    {
+      "sequence": 7,
+      "stop_id": "TPE-307-07",
+      "name_zh": "忠孝新生",
+      "name_en": "Zhongxiao Xinsheng",
+      "lat": 25.0417,
+      "lon": 121.5331
+    },
+    {
+      "sequence": 8,
+      "stop_id": "TPE-307-08",
+      "name_zh": "忠孝復興",
+      "name_en": "Zhongxiao Fuxing",
+      "lat": 25.0417,
+      "lon": 121.5436
+    },
+    {
+      "sequence": 9,
+      "stop_id": "TPE-307-09",
+      "name_zh": "忠孝敦化",
+      "name_en": "Zhongxiao Dunhua",
+      "lat": 25.0417,
+      "lon": 121.5516
+    },
+    {
+      "sequence": 10,
+      "stop_id": "TPE-307-10",
+      "name_zh": "國父紀念館",
+      "name_en": "SYS Memorial Hall",
+      "lat": 25.0411,
+      "lon": 121.5576
+    },
+    {
+      "sequence": 11,
+      "stop_id": "TPE-307-11",
+      "name_zh": "市政府",
+      "name_en": "Taipei City Hall",
+      "lat": 25.041,
+      "lon": 121.5637
+    },
+    {
+      "sequence": 12,
+      "stop_id": "TPE-307-12",
+      "name_zh": "永春",
+      "name_en": "Yongchun",
+      "lat": 25.0407,
+      "lon": 121.576
+    },
+    {
+      "sequence": 13,
+      "stop_id": "TPE-307-13",
+      "name_zh": "後山埤",
+      "name_en": "Houshanpi",
+      "lat": 25.0451,
+      "lon": 121.582
+    }
+  ],
+  "route_polyline": [
+    [
+      25.0098,
+      121.459
+    ],
+    [
+      25.0233,
+      121.486
+    ],
+    [
+      25.0333,
+      121.4999
+    ],
+    [
+      25.0421,
+      121.5076
+    ],
+    [
+      25.0455,
+      121.514
+    ],
+    [
+      25.0446,
+      121.523
+    ],
+    [
+      25.0417,
+      121.5331
+    ],
+    [
+      25.0417,
+      121.5436
+    ],
+    [
+      25.0417,
+      121.5516
+    ],
+    [
+      25.0411,
+      121.5576
+    ],
+    [
+      25.041,
+      121.5637
+    ],
+    [
+      25.0407,
+      121.576
+    ],
+    [
+      25.0451,
+      121.582
+    ]
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "offset_s": 0.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.012909,
+          "lon": 121.465217,
+          "speed_kmh": 20.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:00+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.023914,
+          "lon": 121.486854,
+          "speed_kmh": 3.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:00+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039181,
+          "lon": 121.505046,
+          "speed_kmh": 0.3,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "offset_s": 3.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013009,
+          "lon": 121.465418,
+          "speed_kmh": 27.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:03+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024021,
+          "lon": 121.487002,
+          "speed_kmh": 22.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:03+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039322,
+          "lon": 121.505169,
+          "speed_kmh": 24.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:03+08:00"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "offset_s": 6.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013103,
+          "lon": 121.465606,
+          "speed_kmh": 25.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:06+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024117,
+          "lon": 121.487135,
+          "speed_kmh": 20.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:06+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039465,
+          "lon": 121.505294,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:06+08:00"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "offset_s": 9.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013184,
+          "lon": 121.465769,
+          "speed_kmh": 22.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:09+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024213,
+          "lon": 121.487269,
+          "speed_kmh": 20.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:09+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039592,
+          "lon": 121.505405,
+          "speed_kmh": 21.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:09+08:00"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "offset_s": 12.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013259,
+          "lon": 121.465917,
+          "speed_kmh": 20.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:12+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024346,
+          "lon": 121.487455,
+          "speed_kmh": 28.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:12+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039686,
+          "lon": 121.505488,
+          "speed_kmh": 16.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:12+08:00"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "offset_s": 15.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013346,
+          "lon": 121.466093,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:15+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024471,
+          "lon": 121.487628,
+          "speed_kmh": 26.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:15+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039711,
+          "lon": 121.50551,
+          "speed_kmh": 4.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:15+08:00"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "offset_s": 18.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013441,
+          "lon": 121.466282,
+          "speed_kmh": 26.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:18+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024593,
+          "lon": 121.487798,
+          "speed_kmh": 26.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:18+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.039808,
+          "lon": 121.505594,
+          "speed_kmh": 16.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:18+08:00"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "offset_s": 21.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013493,
+          "lon": 121.466386,
+          "speed_kmh": 14.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:21+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024743,
+          "lon": 121.488006,
+          "speed_kmh": 32.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:21+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.03992,
+          "lon": 121.505693,
+          "speed_kmh": 19.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:21+08:00"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "offset_s": 24.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013585,
+          "lon": 121.466571,
+          "speed_kmh": 25.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:24+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.024838,
+          "lon": 121.488138,
+          "speed_kmh": 20.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:24+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040069,
+          "lon": 121.505823,
+          "speed_kmh": 25.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:24+08:00"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "offset_s": 27.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013669,
+          "lon": 121.466737,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:27+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02497,
+          "lon": 121.488321,
+          "speed_kmh": 28.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:27+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040205,
+          "lon": 121.505942,
+          "speed_kmh": 23.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:27+08:00"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "offset_s": 30.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013734,
+          "lon": 121.466869,
+          "speed_kmh": 18.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:30+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025105,
+          "lon": 121.488508,
+          "speed_kmh": 28.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:30+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040322,
+          "lon": 121.506044,
+          "speed_kmh": 19.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:30+08:00"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "offset_s": 33.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013825,
+          "lon": 121.467049,
+          "speed_kmh": 24.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:33+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025213,
+          "lon": 121.488659,
+          "speed_kmh": 23.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:33+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04043,
+          "lon": 121.506139,
+          "speed_kmh": 18.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:33+08:00"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "offset_s": 36.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013886,
+          "lon": 121.467172,
+          "speed_kmh": 17.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:36+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025323,
+          "lon": 121.488812,
+          "speed_kmh": 23.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:36+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040533,
+          "lon": 121.506229,
+          "speed_kmh": 17.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:36+08:00"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "offset_s": 39.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013886,
+          "lon": 121.467173,
+          "speed_kmh": 0.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:00:39+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025423,
+          "lon": 121.488951,
+          "speed_kmh": 21.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:39+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040675,
+          "lon": 121.506353,
+          "speed_kmh": 24.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:39+08:00"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "offset_s": 42.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.013904,
+          "lon": 121.467207,
+          "speed_kmh": 4.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:42+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025548,
+          "lon": 121.489124,
+          "speed_kmh": 26.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:42+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040818,
+          "lon": 121.506478,
+          "speed_kmh": 24.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:42+08:00"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "offset_s": 45.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014007,
+          "lon": 121.467414,
+          "speed_kmh": 28.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:45+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025652,
+          "lon": 121.489269,
+          "speed_kmh": 22.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:45+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.040954,
+          "lon": 121.506597,
+          "speed_kmh": 23.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:45+08:00"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "offset_s": 48.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014092,
+          "lon": 121.467584,
+          "speed_kmh": 23.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:48+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025783,
+          "lon": 121.489452,
+          "speed_kmh": 28.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:48+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041078,
+          "lon": 121.506706,
+          "speed_kmh": 21.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:48+08:00"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "offset_s": 51.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014109,
+          "lon": 121.467618,
+          "speed_kmh": 4.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:51+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025888,
+          "lon": 121.489598,
+          "speed_kmh": 22.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:51+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041105,
+          "lon": 121.506729,
+          "speed_kmh": 4.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:51+08:00"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "offset_s": 54.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014212,
+          "lon": 121.467823,
+          "speed_kmh": 28.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:54+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.025983,
+          "lon": 121.489729,
+          "speed_kmh": 20.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:54+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041186,
+          "lon": 121.5068,
+          "speed_kmh": 13.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:54+08:00"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "offset_s": 57.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014298,
+          "lon": 121.467996,
+          "speed_kmh": 23.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:57+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026099,
+          "lon": 121.489891,
+          "speed_kmh": 24.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:57+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041302,
+          "lon": 121.506902,
+          "speed_kmh": 19.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:00:57+08:00"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "offset_s": 60.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014388,
+          "lon": 121.468175,
+          "speed_kmh": 24.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:00+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026206,
+          "lon": 121.490039,
+          "speed_kmh": 22.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:00+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04144,
+          "lon": 121.507022,
+          "speed_kmh": 23.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:00+08:00"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "offset_s": 63.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014466,
+          "lon": 121.468333,
+          "speed_kmh": 21.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:03+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026294,
+          "lon": 121.490162,
+          "speed_kmh": 19.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:03+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041554,
+          "lon": 121.507123,
+          "speed_kmh": 19.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:03+08:00"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "offset_s": 66.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014531,
+          "lon": 121.468463,
+          "speed_kmh": 17.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:06+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026384,
+          "lon": 121.490286,
+          "speed_kmh": 19.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:06+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041726,
+          "lon": 121.507273,
+          "speed_kmh": 29.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:06+08:00"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "offset_s": 69.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014547,
+          "lon": 121.468494,
+          "speed_kmh": 4.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:09+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026388,
+          "lon": 121.490293,
+          "speed_kmh": 1.0,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:01:09+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.041851,
+          "lon": 121.507382,
+          "speed_kmh": 21.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:09+08:00"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "offset_s": 72.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014615,
+          "lon": 121.46863,
+          "speed_kmh": 18.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:12+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026483,
+          "lon": 121.490424,
+          "speed_kmh": 20.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:12+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042018,
+          "lon": 121.507529,
+          "speed_kmh": 28.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:12+08:00"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "offset_s": 75.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01468,
+          "lon": 121.468761,
+          "speed_kmh": 18.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:15+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02659,
+          "lon": 121.490573,
+          "speed_kmh": 23.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:15+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042136,
+          "lon": 121.507667,
+          "speed_kmh": 23.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:15+08:00"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "offset_s": 78.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014768,
+          "lon": 121.468937,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:18+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02669,
+          "lon": 121.490712,
+          "speed_kmh": 21.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:18+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042246,
+          "lon": 121.507875,
+          "speed_kmh": 29.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:18+08:00"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "offset_s": 81.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014851,
+          "lon": 121.469102,
+          "speed_kmh": 22.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:21+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026812,
+          "lon": 121.490882,
+          "speed_kmh": 26.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:21+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042327,
+          "lon": 121.508028,
+          "speed_kmh": 21.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:21+08:00"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "offset_s": 84.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014871,
+          "lon": 121.469141,
+          "speed_kmh": 5.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:24+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.026917,
+          "lon": 121.491028,
+          "speed_kmh": 22.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:24+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042403,
+          "lon": 121.508169,
+          "speed_kmh": 19.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:24+08:00"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "offset_s": 87.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014892,
+          "lon": 121.469184,
+          "speed_kmh": 5.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:27+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02702,
+          "lon": 121.491171,
+          "speed_kmh": 22.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:27+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04241,
+          "lon": 121.508184,
+          "speed_kmh": 2.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:01:27+08:00"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "offset_s": 90.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014976,
+          "lon": 121.469351,
+          "speed_kmh": 23.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:30+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027125,
+          "lon": 121.491316,
+          "speed_kmh": 22.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:30+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042521,
+          "lon": 121.508392,
+          "speed_kmh": 29.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:30+08:00"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "offset_s": 93.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.014997,
+          "lon": 121.469395,
+          "speed_kmh": 6.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:33+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027258,
+          "lon": 121.491502,
+          "speed_kmh": 28.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:33+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042603,
+          "lon": 121.508548,
+          "speed_kmh": 21.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:33+08:00"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "offset_s": 96.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015069,
+          "lon": 121.469539,
+          "speed_kmh": 19.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:36+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027259,
+          "lon": 121.491502,
+          "speed_kmh": 0.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:01:36+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042699,
+          "lon": 121.508728,
+          "speed_kmh": 25.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:36+08:00"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "offset_s": 99.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015166,
+          "lon": 121.469731,
+          "speed_kmh": 26.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:39+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027378,
+          "lon": 121.491669,
+          "speed_kmh": 25.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:39+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042779,
+          "lon": 121.508878,
+          "speed_kmh": 21.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:39+08:00"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "offset_s": 102.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015252,
+          "lon": 121.469904,
+          "speed_kmh": 23.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:42+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027474,
+          "lon": 121.491802,
+          "speed_kmh": 20.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:42+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042877,
+          "lon": 121.509062,
+          "speed_kmh": 25.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:42+08:00"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "offset_s": 105.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015327,
+          "lon": 121.470055,
+          "speed_kmh": 20.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:45+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027475,
+          "lon": 121.491804,
+          "speed_kmh": 0.3,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:01:45+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.042965,
+          "lon": 121.509229,
+          "speed_kmh": 23.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:45+08:00"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "offset_s": 108.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01542,
+          "lon": 121.47024,
+          "speed_kmh": 25.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:48+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027497,
+          "lon": 121.491833,
+          "speed_kmh": 4.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:48+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043064,
+          "lon": 121.509414,
+          "speed_kmh": 25.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:48+08:00"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "offset_s": 111.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015505,
+          "lon": 121.47041,
+          "speed_kmh": 23.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:51+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027568,
+          "lon": 121.491933,
+          "speed_kmh": 15.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:51+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043075,
+          "lon": 121.509436,
+          "speed_kmh": 3.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:51+08:00"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "offset_s": 114.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015598,
+          "lon": 121.470597,
+          "speed_kmh": 25.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:54+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027674,
+          "lon": 121.492079,
+          "speed_kmh": 22.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:54+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043167,
+          "lon": 121.509608,
+          "speed_kmh": 24.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:54+08:00"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "offset_s": 117.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015659,
+          "lon": 121.470718,
+          "speed_kmh": 16.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:57+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02769,
+          "lon": 121.492102,
+          "speed_kmh": 3.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:57+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043239,
+          "lon": 121.509744,
+          "speed_kmh": 19.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:01:57+08:00"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "offset_s": 120.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015753,
+          "lon": 121.470906,
+          "speed_kmh": 26.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:00+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027816,
+          "lon": 121.492278,
+          "speed_kmh": 27.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:00+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043321,
+          "lon": 121.509899,
+          "speed_kmh": 21.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:00+08:00"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "offset_s": 123.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015848,
+          "lon": 121.471097,
+          "speed_kmh": 26.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:03+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.027924,
+          "lon": 121.492427,
+          "speed_kmh": 23.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:03+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043374,
+          "lon": 121.509998,
+          "speed_kmh": 13.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:03+08:00"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "offset_s": 126.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.015947,
+          "lon": 121.471295,
+          "speed_kmh": 27.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:06+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028016,
+          "lon": 121.492555,
+          "speed_kmh": 19.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:06+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043466,
+          "lon": 121.510171,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:06+08:00"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "offset_s": 129.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01603,
+          "lon": 121.47146,
+          "speed_kmh": 22.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:09+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028129,
+          "lon": 121.492712,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:09+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043555,
+          "lon": 121.510339,
+          "speed_kmh": 23.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:09+08:00"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "offset_s": 132.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016086,
+          "lon": 121.471573,
+          "speed_kmh": 15.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:12+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028139,
+          "lon": 121.492727,
+          "speed_kmh": 2.3,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:12+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043655,
+          "lon": 121.510526,
+          "speed_kmh": 26.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:12+08:00"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "offset_s": 135.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.0161,
+          "lon": 121.471601,
+          "speed_kmh": 3.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:15+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028268,
+          "lon": 121.492906,
+          "speed_kmh": 27.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:15+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043746,
+          "lon": 121.510699,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:15+08:00"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "offset_s": 138.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016171,
+          "lon": 121.471742,
+          "speed_kmh": 19.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:18+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028376,
+          "lon": 121.493055,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:18+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043834,
+          "lon": 121.510863,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:18+08:00"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "offset_s": 141.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016259,
+          "lon": 121.471918,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:21+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028507,
+          "lon": 121.493238,
+          "speed_kmh": 28.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:21+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043884,
+          "lon": 121.510957,
+          "speed_kmh": 13.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:21+08:00"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "offset_s": 144.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016333,
+          "lon": 121.472065,
+          "speed_kmh": 20.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:24+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028519,
+          "lon": 121.493255,
+          "speed_kmh": 2.6,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:24+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.043957,
+          "lon": 121.511096,
+          "speed_kmh": 19.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:24+08:00"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "offset_s": 147.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016421,
+          "lon": 121.472242,
+          "speed_kmh": 24.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:27+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028621,
+          "lon": 121.493396,
+          "speed_kmh": 21.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:27+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044041,
+          "lon": 121.511254,
+          "speed_kmh": 22.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:27+08:00"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "offset_s": 150.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016472,
+          "lon": 121.472344,
+          "speed_kmh": 14.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:30+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02873,
+          "lon": 121.493547,
+          "speed_kmh": 23.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:30+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044047,
+          "lon": 121.511264,
+          "speed_kmh": 1.4,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:30+08:00"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "offset_s": 153.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016476,
+          "lon": 121.472352,
+          "speed_kmh": 1.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:33+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028825,
+          "lon": 121.493679,
+          "speed_kmh": 20.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:33+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044123,
+          "lon": 121.511408,
+          "speed_kmh": 20.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:33+08:00"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "offset_s": 156.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01655,
+          "lon": 121.472501,
+          "speed_kmh": 20.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:36+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.028953,
+          "lon": 121.493858,
+          "speed_kmh": 27.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:36+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044221,
+          "lon": 121.511593,
+          "speed_kmh": 25.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:36+08:00"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "offset_s": 159.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016628,
+          "lon": 121.472655,
+          "speed_kmh": 21.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:39+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02904,
+          "lon": 121.493979,
+          "speed_kmh": 18.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:39+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044289,
+          "lon": 121.51172,
+          "speed_kmh": 17.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:39+08:00"
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "offset_s": 162.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01669,
+          "lon": 121.472779,
+          "speed_kmh": 17.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:42+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029172,
+          "lon": 121.494163,
+          "speed_kmh": 28.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:42+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044365,
+          "lon": 121.511863,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:42+08:00"
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "offset_s": 165.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016759,
+          "lon": 121.472919,
+          "speed_kmh": 19.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:45+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.02918,
+          "lon": 121.494173,
+          "speed_kmh": 1.6,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:45+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044379,
+          "lon": 121.511889,
+          "speed_kmh": 3.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:45+08:00"
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "offset_s": 168.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016823,
+          "lon": 121.473046,
+          "speed_kmh": 17.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:48+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029277,
+          "lon": 121.494308,
+          "speed_kmh": 20.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:48+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044447,
+          "lon": 121.512018,
+          "speed_kmh": 18.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:48+08:00"
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "offset_s": 171.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.016936,
+          "lon": 121.473273,
+          "speed_kmh": 31.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:51+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029396,
+          "lon": 121.494474,
+          "speed_kmh": 25.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:51+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.0445,
+          "lon": 121.512118,
+          "speed_kmh": 14.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:51+08:00"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "offset_s": 174.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017005,
+          "lon": 121.47341,
+          "speed_kmh": 19.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:54+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029507,
+          "lon": 121.494628,
+          "speed_kmh": 23.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:54+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044515,
+          "lon": 121.512146,
+          "speed_kmh": 3.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:54+08:00"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "offset_s": 177.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017007,
+          "lon": 121.473413,
+          "speed_kmh": 0.4,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:02:57+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029634,
+          "lon": 121.494804,
+          "speed_kmh": 27.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:57+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044602,
+          "lon": 121.51231,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:02:57+08:00"
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "offset_s": 180.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017065,
+          "lon": 121.473531,
+          "speed_kmh": 16.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:00+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029644,
+          "lon": 121.494818,
+          "speed_kmh": 2.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:03:00+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044687,
+          "lon": 121.51247,
+          "speed_kmh": 22.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:00+08:00"
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "offset_s": 183.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017149,
+          "lon": 121.473699,
+          "speed_kmh": 23.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:03+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029775,
+          "lon": 121.495001,
+          "speed_kmh": 28.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:03+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.0447,
+          "lon": 121.512494,
+          "speed_kmh": 3.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:03+08:00"
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "offset_s": 186.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017233,
+          "lon": 121.473866,
+          "speed_kmh": 23.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:06+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029869,
+          "lon": 121.49513,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:06+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044794,
+          "lon": 121.512671,
+          "speed_kmh": 24.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:06+08:00"
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "offset_s": 189.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017334,
+          "lon": 121.474069,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:09+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.029963,
+          "lon": 121.495262,
+          "speed_kmh": 20.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:09+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044878,
+          "lon": 121.51283,
+          "speed_kmh": 22.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:09+08:00"
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "offset_s": 192.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017422,
+          "lon": 121.474245,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:12+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030064,
+          "lon": 121.495402,
+          "speed_kmh": 21.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:12+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.044963,
+          "lon": 121.51299,
+          "speed_kmh": 22.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:12+08:00"
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "offset_s": 195.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017435,
+          "lon": 121.47427,
+          "speed_kmh": 3.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:15+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030158,
+          "lon": 121.495532,
+          "speed_kmh": 20.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:15+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045044,
+          "lon": 121.513142,
+          "speed_kmh": 21.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:15+08:00"
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "offset_s": 198.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017491,
+          "lon": 121.474382,
+          "speed_kmh": 15.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:18+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030253,
+          "lon": 121.495664,
+          "speed_kmh": 20.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:18+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045156,
+          "lon": 121.513353,
+          "speed_kmh": 29.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:18+08:00"
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "offset_s": 201.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017588,
+          "lon": 121.474576,
+          "speed_kmh": 26.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:21+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030364,
+          "lon": 121.49582,
+          "speed_kmh": 24.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:21+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045248,
+          "lon": 121.513526,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:21+08:00"
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "offset_s": 204.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017674,
+          "lon": 121.474747,
+          "speed_kmh": 23.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:24+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030474,
+          "lon": 121.495972,
+          "speed_kmh": 23.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:24+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045309,
+          "lon": 121.513641,
+          "speed_kmh": 16.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:24+08:00"
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "offset_s": 207.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017744,
+          "lon": 121.474888,
+          "speed_kmh": 19.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:27+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030607,
+          "lon": 121.496156,
+          "speed_kmh": 28.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:27+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045323,
+          "lon": 121.513667,
+          "speed_kmh": 3.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:27+08:00"
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "offset_s": 210.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017762,
+          "lon": 121.474923,
+          "speed_kmh": 4.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:30+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030744,
+          "lon": 121.496347,
+          "speed_kmh": 29.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:30+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045404,
+          "lon": 121.513819,
+          "speed_kmh": 21.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:30+08:00"
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "offset_s": 213.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017855,
+          "lon": 121.475109,
+          "speed_kmh": 25.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:33+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030844,
+          "lon": 121.496487,
+          "speed_kmh": 21.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:33+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045465,
+          "lon": 121.513934,
+          "speed_kmh": 16.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:33+08:00"
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "offset_s": 216.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017941,
+          "lon": 121.475282,
+          "speed_kmh": 23.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:36+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030855,
+          "lon": 121.496502,
+          "speed_kmh": 2.3,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:03:36+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045485,
+          "lon": 121.513972,
+          "speed_kmh": 5.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:36+08:00"
+        }
+      ]
+    },
+    {
+      "index": 73,
+      "offset_s": 219.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.017982,
+          "lon": 121.475365,
+          "speed_kmh": 11.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:39+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.030943,
+          "lon": 121.496624,
+          "speed_kmh": 18.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:39+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045492,
+          "lon": 121.513984,
+          "speed_kmh": 1.7,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:03:39+08:00"
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "offset_s": 222.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01809,
+          "lon": 121.475579,
+          "speed_kmh": 29.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:42+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031037,
+          "lon": 121.496754,
+          "speed_kmh": 20.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:42+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045498,
+          "lon": 121.513996,
+          "speed_kmh": 1.6,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:03:42+08:00"
+        }
+      ]
+    },
+    {
+      "index": 75,
+      "offset_s": 225.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018161,
+          "lon": 121.475721,
+          "speed_kmh": 19.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:45+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031042,
+          "lon": 121.496761,
+          "speed_kmh": 1.1,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:03:45+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045483,
+          "lon": 121.514171,
+          "speed_kmh": 21.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:45+08:00"
+        }
+      ]
+    },
+    {
+      "index": 76,
+      "offset_s": 228.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018237,
+          "lon": 121.475874,
+          "speed_kmh": 21.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:48+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031167,
+          "lon": 121.496936,
+          "speed_kmh": 26.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:48+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04547,
+          "lon": 121.514304,
+          "speed_kmh": 16.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:48+08:00"
+        }
+      ]
+    },
+    {
+      "index": 77,
+      "offset_s": 231.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018302,
+          "lon": 121.476005,
+          "speed_kmh": 18.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:51+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031297,
+          "lon": 121.497116,
+          "speed_kmh": 27.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:51+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045465,
+          "lon": 121.51435,
+          "speed_kmh": 5.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:51+08:00"
+        }
+      ]
+    },
+    {
+      "index": 78,
+      "offset_s": 234.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01839,
+          "lon": 121.476181,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:54+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031382,
+          "lon": 121.497234,
+          "speed_kmh": 18.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:54+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04545,
+          "lon": 121.514502,
+          "speed_kmh": 18.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:54+08:00"
+        }
+      ]
+    },
+    {
+      "index": 79,
+      "offset_s": 237.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018499,
+          "lon": 121.476397,
+          "speed_kmh": 29.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:57+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031477,
+          "lon": 121.497366,
+          "speed_kmh": 20.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:57+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045446,
+          "lon": 121.514538,
+          "speed_kmh": 4.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:03:57+08:00"
+        }
+      ]
+    },
+    {
+      "index": 80,
+      "offset_s": 240.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018569,
+          "lon": 121.476539,
+          "speed_kmh": 19.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:00+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031572,
+          "lon": 121.497499,
+          "speed_kmh": 20.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:00+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045432,
+          "lon": 121.514678,
+          "speed_kmh": 17.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:00+08:00"
+        }
+      ]
+    },
+    {
+      "index": 81,
+      "offset_s": 243.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018657,
+          "lon": 121.476714,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:03+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031583,
+          "lon": 121.497513,
+          "speed_kmh": 2.2,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:04:03+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045414,
+          "lon": 121.51486,
+          "speed_kmh": 22.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:03+08:00"
+        }
+      ]
+    },
+    {
+      "index": 82,
+      "offset_s": 246.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018713,
+          "lon": 121.476825,
+          "speed_kmh": 15.4,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:06+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031603,
+          "lon": 121.497541,
+          "speed_kmh": 4.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:06+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04541,
+          "lon": 121.514903,
+          "speed_kmh": 5.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:06+08:00"
+        }
+      ]
+    },
+    {
+      "index": 83,
+      "offset_s": 249.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018723,
+          "lon": 121.476846,
+          "speed_kmh": 2.8,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:04:09+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031701,
+          "lon": 121.497677,
+          "speed_kmh": 21.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:09+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045407,
+          "lon": 121.514934,
+          "speed_kmh": 3.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:09+08:00"
+        }
+      ]
+    },
+    {
+      "index": 84,
+      "offset_s": 252.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01881,
+          "lon": 121.477021,
+          "speed_kmh": 24.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:12+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031711,
+          "lon": 121.497692,
+          "speed_kmh": 2.3,
+          "status": "at_stop",
+          "timestamp": "2026-12-17T08:04:12+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045402,
+          "lon": 121.514977,
+          "speed_kmh": 5.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:12+08:00"
+        }
+      ]
+    },
+    {
+      "index": 85,
+      "offset_s": 255.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018898,
+          "lon": 121.477197,
+          "speed_kmh": 24.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:15+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031843,
+          "lon": 121.497874,
+          "speed_kmh": 28.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:15+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045386,
+          "lon": 121.515142,
+          "speed_kmh": 20.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:15+08:00"
+        }
+      ]
+    },
+    {
+      "index": 86,
+      "offset_s": 258.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.018968,
+          "lon": 121.477337,
+          "speed_kmh": 19.3,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:18+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.031957,
+          "lon": 121.498033,
+          "speed_kmh": 24.5,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:18+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045367,
+          "lon": 121.515333,
+          "speed_kmh": 23.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:18+08:00"
+        }
+      ]
+    },
+    {
+      "index": 87,
+      "offset_s": 261.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.019037,
+          "lon": 121.477475,
+          "speed_kmh": 19.1,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:21+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.032039,
+          "lon": 121.498148,
+          "speed_kmh": 17.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:21+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.04535,
+          "lon": 121.515496,
+          "speed_kmh": 19.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:21+08:00"
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "offset_s": 264.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.01905,
+          "lon": 121.477501,
+          "speed_kmh": 3.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:24+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.032123,
+          "lon": 121.498264,
+          "speed_kmh": 17.9,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:24+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045331,
+          "lon": 121.515691,
+          "speed_kmh": 23.7,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:24+08:00"
+        }
+      ]
+    },
+    {
+      "index": 89,
+      "offset_s": 267.0,
+      "buses": [
+        {
+          "bus_id": "307-A",
+          "lat": 25.019145,
+          "lon": 121.477691,
+          "speed_kmh": 26.2,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:27+08:00"
+        },
+        {
+          "bus_id": "307-B",
+          "lat": 25.03222,
+          "lon": 121.498398,
+          "speed_kmh": 20.8,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:27+08:00"
+        },
+        {
+          "bus_id": "307-C",
+          "lat": 25.045308,
+          "lon": 121.515917,
+          "speed_kmh": 27.6,
+          "status": "in_service",
+          "timestamp": "2026-12-17T08:04:27+08:00"
+        }
+      ]
+    }
+  ]
+}

@@ -59,35 +59,80 @@ See [`docs/architecture.md`](docs/architecture.md) for details.
 
 ## Project phases
 
-The repository is built in four phases, each on its own branch and merged into
-`main`:
+Built in four phases, each on its own branch and merged into `main`:
 
-1. **Phase 1 — Core system** (`feat/core`): snapshot, replayer, server, ETA, board.
-2. **Phase 2 — Attacks** (`feat/attack-sim`): basic + advanced offensive scripts.
-3. **Phase 3 — Defenses** (`feat/defense`): layered security middleware.
-4. **Phase 4 — Verification & demo** (`feat/verify`): re-run attacks against the
-   hardened server and document the before/after evidence.
+1. **Phase 1 — Core system** (`feat/core`) — [docs](docs/phase1-core.md): snapshot,
+   replayer, server, ETA, board.
+2. **Phase 2 — Attacks** (`feat/attack-sim`) — [docs](docs/phase2-attacks.md):
+   basic + advanced offensive scripts.
+3. **Phase 3 — Defenses** (`feat/defense`) — [docs](docs/phase3-defense.md): the
+   layered security pipeline.
+4. **Phase 4 — Verification & demo** (`feat/verify`) — [results](docs/evidence/verification-results.md),
+   [demo script](docs/demo-script.md): rerun attacks against the hardened server.
+
+All phases live in this one project; nothing extra to clone.
 
 ## Quick start
 
 ```bash
 python -m venv .venv
-# Windows:  .venv\Scripts\activate
+# Windows:      .venv\Scripts\activate
 # macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
-
-# 1) Run the transport server
-python -m cybertransit.cli serve
-
-# 2) In another terminal, replay real Route 307 telemetry
-python -m cybertransit.cli replay
-
-# 3) Open the smart stop board
-#    http://127.0.0.1:8000/board
 ```
 
-> Full attack/defense usage is documented per phase in [`docs/`](docs/) and in the
-> relevant branch.
+**See it work (open baseline):**
+```bash
+python -m cybertransit.cli serve          # terminal 1
+python -m cybertransit.cli replay         # terminal 2
+# open http://127.0.0.1:8000/board  (or: python -m cybertransit.cli board)
+```
+
+**Attack it** (see [docs/phase2-attacks.md](docs/phase2-attacks.md)):
+```bash
+python attacks/spoof.py        python attacks/flood.py
+python attacks/stealth_drift.py  python attacks/replay_attack.py  python attacks/eta_poison.py
+```
+
+**Harden it:**
+```bash
+python -m cybertransit.cli serve --defended   # terminal 1
+python -m cybertransit.cli replay             # terminal 2 (auto-signs)
+```
+
+**Prove the defenses — one command:**
+```bash
+python -m cybertransit.cli verify
+```
+
+## Verification results
+
+Every attack, rerun on a fresh open server and a fresh defended server
+(reproduce with `cybertransit verify`; full logs in
+[`docs/evidence/`](docs/evidence/)):
+
+| Attack | Open server | Defended server | Blocking layer |
+| --- | --- | --- | --- |
+| spoof | accepted (200) | blocked (401) | API token |
+| flood | 796 accepted, 0 throttled | 0 accepted, 714 throttled | rate limit (429) |
+| replay | 5 / 5 accepted | 1 / 5 accepted, rest blocked | anti-replay (401) |
+| stealth drift | accepted to end | blocked once off-route (422) | map-matching |
+| eta poison | ETA poisoned | all poison rejected (422) | speed cross-check |
+
+## Project structure
+
+```
+cybertransit/            core package
+  server.py  state.py  eta.py  board.py  replayer.py  cli.py
+  geo.py  signing.py  config.py  models.py
+  security/              defense pipeline
+    pipeline.py  auth.py  plausibility.py  mapmatch.py  kalman.py  ratelimit.py  audit.py
+attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison
+scripts/                 generate_snapshot  fetch_snapshot  run_verification
+data/tdx_route_307.json  bundled offline Route 307 snapshot
+docs/                    architecture, threat model, per-phase docs, evidence
+tests/                   geometry, ETA, signing, and every defense layer
+```
 
 ## Data
 

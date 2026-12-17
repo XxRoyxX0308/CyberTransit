@@ -1,0 +1,18 @@
+[*] board before attack:
+     1 Banqiao                  eta=-- bus=None
+     2 Wanban Bridge            eta=-- bus=None
+     3 Wanhua                   eta=-- bus=None
+     4 Ximen                    eta=-- bus=None
+     5 Taipei Main (Zhongxiao)  eta=-- bus=None
+     6 Shandao Temple           eta=-- bus=None
+
+[A] teleport spoof -> HTTP 401  (bus 307-A jumped to 22.6273,120.3014 @ 850 km/h)
+[B] status spoof   -> HTTP 401  (bus 307-A forced to 'service_suspended')
+
+[*] board after attack:
+     1 Banqiao                  eta=-- bus=None
+     2 Wanban Bridge            eta=-- bus=None
+     3 Wanhua                   eta=-- bus=None
+     4 Ximen                    eta=-- bus=None
+     5 Taipei Main (Zhongxiao)  eta=-- bus=None
+     6 Shandao Temple           eta=-- bus=None

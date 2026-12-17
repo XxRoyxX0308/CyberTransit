@@ -1,0 +1,9 @@
+[*] captured 1 valid signed request (nonce=45689e0b...), replaying it 5 times
+
+    replay  1 -> accepted
+    replay  2 -> accepted
+    replay  3 -> accepted
+    replay  4 -> accepted
+    replay  5 -> accepted
+
+[*] 5 accepted / 0 rejected across 5 replays

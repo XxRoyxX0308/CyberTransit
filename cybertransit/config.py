@@ -82,7 +82,10 @@ class Settings:
     kalman_gate_sigma: float = 4.0
 
     # --- Rate limiting defense ---
-    rate_limit_max_requests: int = 5
+    # Per-client (source IP) sliding window. Sized for the lab: the legitimate
+    # replayer drives all three buses from a single host (~12 requests / 10 s), so
+    # the budget sits above that but far below a flood (hundreds of requests / s).
+    rate_limit_max_requests: int = 30
     rate_limit_window_s: float = 10.0
 
     # --- Authentication defense ---

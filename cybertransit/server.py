@@ -1,24 +1,30 @@
 """CyberTransit transport server (FastAPI).
 
-Phase 1 (core) exposes an *undefended* ingestion endpoint: any client may POST
-telemetry with no authentication or validation beyond basic schema. That is the
-vulnerable baseline the attack phase targets. The defense phase activates a
-security pipeline behind the ``defended`` flag without changing this contract.
+The ingestion contract is identical in both modes; only the checks differ:
+
+* **open** (default): any schema-valid report is accepted. The vulnerable baseline.
+* **defended** (``--defended`` / ``CYBERTRANSIT_DEFENSE=on``): every report runs
+  through the security pipeline (rate limit, token, signature/anti-replay,
+  plausibility, map-matching, Kalman physics) before it can change the board.
 """
 
 from __future__ import annotations
 
+import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from pydantic import ValidationError
 
 from . import ATTRIBUTION, __version__
 from .board import BOARD_HTML
 from .config import SETTINGS
 from .eta import compute_etas
 from .models import BoardResponse, StopETA, TelemetryUpdate, UpdateAccepted
+from .security import RequestInfo, SecurityPipeline
 from .state import RouteModel, StateStore
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
@@ -37,9 +43,7 @@ def create_app(route: RouteModel | None = None, defended: bool | None = None) ->
     app.state.store = store
     app.state.route = route
     app.state.defended = defended
-
-    # The defense phase installs its security pipeline here when `defended` is on.
-    _install_defenses(app)
+    app.state.pipeline = SecurityPipeline(route, SETTINGS) if defended else None
 
     @app.get("/", include_in_schema=False)
     def root() -> RedirectResponse:
@@ -54,17 +58,44 @@ def create_app(route: RouteModel | None = None, defended: bool | None = None) ->
             "active_buses": len(store.buses()),
         }
 
-    @app.post("/update", response_model=UpdateAccepted)
-    def update(payload: TelemetryUpdate) -> UpdateAccepted:
+    @app.post("/update")
+    async def update(request: Request) -> JSONResponse:
+        raw = await request.body()
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return JSONResponse({"detail": "invalid_json"}, status_code=400)
+        try:
+            model = TelemetryUpdate(**data)
+        except ValidationError as exc:
+            return JSONResponse({"detail": exc.errors()}, status_code=422)
+
+        payload = model.model_dump()
+        now = time.time()
+
+        if app.state.pipeline is not None:
+            req = RequestInfo(
+                client_ip=request.client.host if request.client else "unknown",
+                headers=request.headers,
+                raw_body=raw,
+                payload=payload,
+                received_at=now,
+            )
+            decision = app.state.pipeline.evaluate(req)
+            if not decision.ok:
+                return JSONResponse(
+                    {"detail": decision.reason}, status_code=decision.status
+                )
+
         store.apply_update(
-            bus_id=payload.bus_id,
-            lat=payload.lat,
-            lon=payload.lon,
-            speed_kmh=payload.speed_kmh,
-            status=payload.status,
-            timestamp=payload.timestamp,
+            bus_id=payload["bus_id"],
+            lat=payload["lat"],
+            lon=payload["lon"],
+            speed_kmh=payload["speed_kmh"],
+            status=payload["status"],
+            timestamp=payload["timestamp"],
         )
-        return UpdateAccepted(bus_id=payload.bus_id)
+        return JSONResponse(UpdateAccepted(bus_id=payload["bus_id"]).model_dump())
 
     @app.get("/api/board", response_model=BoardResponse)
     def api_board() -> BoardResponse:
@@ -94,16 +125,6 @@ def create_app(route: RouteModel | None = None, defended: bool | None = None) ->
         return BOARD_HTML
 
     return app
-
-
-def _install_defenses(app: FastAPI) -> None:
-    """Hook point for the security pipeline.
-
-    In the core phase there is nothing to install; the defense phase replaces this
-    with the real token / HMAC / plausibility / Kalman / map-match / rate-limit
-    pipeline, gated on ``app.state.defended``.
-    """
-    return None
 
 
 # Module-level app for `uvicorn cybertransit.server:app`.

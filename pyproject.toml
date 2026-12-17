@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cybertransit"
+version = "0.1.0"
+description = "Attack & Defense Lab for Taiwan Smart Bus Telemetry (Taipei Route 307)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "CyberTransit - Group 7" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+    "numpy>=2.0",
+    "rich>=13.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+cybertransit = "cybertransit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cybertransit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

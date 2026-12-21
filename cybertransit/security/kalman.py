@@ -54,25 +54,29 @@ class BusKalman:
             ]
         )
 
-    def nis(self, pos_en: tuple[float, float], t: float) -> float:
-        """Normalised innovation squared for a candidate measurement."""
+    def nis(self, pos_en: tuple[float, float], t: float, extra_std: float = 0.0) -> float:
+        """Normalised innovation squared for a candidate measurement.
+
+        ``extra_std`` (metres) widens the measurement noise when the time of the fix
+        is itself uncertain.
+        """
         dt = max(1e-3, t - self.t)
         F = self._F(dt)
         x_pred = F @ self.x
         P_pred = F @ self.P @ F.T + self._Q(dt)
         z = np.array(pos_en)
         y = z - H @ x_pred
-        S = H @ P_pred @ H.T + self.R
+        S = H @ P_pred @ H.T + self.R + np.eye(2) * extra_std**2
         return float(y.T @ np.linalg.inv(S) @ y)
 
-    def update(self, pos_en: tuple[float, float], t: float) -> None:
+    def update(self, pos_en: tuple[float, float], t: float, extra_std: float = 0.0) -> None:
         dt = max(1e-3, t - self.t)
         F = self._F(dt)
         x_pred = F @ self.x
         P_pred = F @ self.P @ F.T + self._Q(dt)
         z = np.array(pos_en)
         y = z - H @ x_pred
-        S = H @ P_pred @ H.T + self.R
+        S = H @ P_pred @ H.T + self.R + np.eye(2) * extra_std**2
         K = P_pred @ H.T @ np.linalg.inv(S)
         self.x = x_pred + K @ y
         self.P = (np.eye(4) - K @ H) @ P_pred
@@ -97,18 +101,18 @@ class KalmanBank:
     def _to_en(self, lat: float, lon: float) -> tuple[float, float]:
         return _local_xy((lat, lon), self.origin)
 
-    def check(self, payload: dict, now: float) -> tuple[bool, str]:
+    def check(self, payload: dict, now: float, extra_std: float = 0.0) -> tuple[bool, str]:
         en = self._to_en(payload["lat"], payload["lon"])
         with self._lock:
             flt = self._filters.get(payload["bus_id"])
         if flt is None:
             return True, "ok"  # first report: nothing to predict from
-        nis = flt.nis(en, now)
+        nis = flt.nis(en, now, extra_std)
         if nis > self.gate_nis:
             return False, f"physics_anomaly(sigma={nis ** 0.5:.1f})"
         return True, "ok"
 
-    def commit(self, payload: dict, now: float) -> None:
+    def commit(self, payload: dict, now: float, extra_std: float = 0.0) -> None:
         en = self._to_en(payload["lat"], payload["lon"])
         with self._lock:
             flt = self._filters.get(payload["bus_id"])
@@ -117,7 +121,12 @@ class KalmanBank:
                     en, now, self.r_std, self.q_accel
                 )
             else:
-                flt.update(en, now)
+                flt.update(en, now, extra_std)
+
+    def last_time(self, bus_id: str) -> float | None:
+        with self._lock:
+            flt = self._filters.get(bus_id)
+        return None if flt is None else flt.t
 
     def reset(self) -> None:
         with self._lock:

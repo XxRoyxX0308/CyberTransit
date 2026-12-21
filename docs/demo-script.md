@@ -1,7 +1,8 @@
 # 2-Minute Demo Script
 
 A shot list for the demo video. Have three terminals ready plus a browser on
-`http://127.0.0.1:8000/board`. Use the bundled snapshot so it runs offline.
+`http://127.0.0.1:8000/board`. It runs offline. For a steady
+3-second board, first run `python scripts/generate_snapshot.py` (synthetic, 13 stops).
 
 ## 0:00 - 0:20  Normal operation
 ```bash

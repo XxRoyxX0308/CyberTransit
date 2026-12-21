@@ -114,10 +114,15 @@ Every attack, rerun on a fresh open server and a fresh defended server
 | Attack | Open server | Defended server | Blocking layer |
 | --- | --- | --- | --- |
 | spoof | accepted (200) | blocked (401) | API token |
-| flood | 796 accepted, 0 throttled | 0 accepted, 714 throttled | rate limit (429) |
-| replay | 5 / 5 accepted | 1 / 5 accepted, rest blocked | anti-replay (401) |
-| stealth drift | accepted to end | blocked once off-route (422) | map-matching |
+| flood | 368 accepted, 0 throttled | 0 accepted, 323 throttled | rate limit (429) |
+| replay | 5 / 5 accepted | 0 / 5 accepted | route check, then anti-replay (401) |
+| stealth drift | accepted to end | **not blocked** (15 steps, at most 87 m off) | map-matching, beyond 120 m |
 | eta poison | ETA poisoned | all poison rejected (422) | speed cross-check |
+
+These runs use the live TDX route. Its 66-stop polyline bends with the drift, so the
+short run never leaves the 120 m corridor; longer runs are blocked. On the synthetic
+13-stop snapshot the same drift is blocked at 120 m. See
+[Phase 3](docs/phase3-defense.md#working-with-a-live-sampled-feed).
 
 ## Project structure
 
@@ -129,16 +134,26 @@ cybertransit/            core package
     pipeline.py  auth.py  ratelimit.py  motion.py  plausibility.py  mapmatch.py  kalman.py  audit.py
 attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison
 scripts/                 generate_snapshot  fetch_snapshot  run_verification
-data/tdx_route_307.json  bundled offline Route 307 snapshot
+data/tdx_route_307.json  offline Route 307 snapshot (live TDX capture)
 docs/                    architecture, threat model, per-phase docs, evidence
 tests/                   geometry, ETA, signing, and every defense layer
 ```
 
 ## Data
 
-The lab ships a bundled snapshot (`data/tdx_route_307.json`) built from the real
-Route 307 corridor so it runs fully offline. To refresh it from live TDX, add your
-free TDX OAuth2 keys to `.env` (see `.env.example`) and run:
+The lab ships a live TDX capture (`data/tdx_route_307.json`): 66 stops and 16 buses,
+recorded on 2026-12-17. It runs fully offline. The capture has pauses of up to 47 s
+where TDX rate-limited the poller, and the replay keeps them.
+
+For a steady 3-second demo, switch to the synthetic snapshot (13 stops, 3 buses along
+the same corridor):
+
+```bash
+python scripts/generate_snapshot.py
+```
+
+To capture new live data, add your free TDX OAuth2 keys to `.env` (see `.env.example`)
+and run:
 
 ```bash
 python scripts/fetch_snapshot.py
@@ -146,7 +161,7 @@ python scripts/fetch_snapshot.py
 
 > The TDX free tier has strict per-second and daily quotas. If the fetch returns
 > `429 Too Many Requests`, it retries with backoff; if the quota is spent, wait a
-> few minutes, lower `--frames`, or just keep using the bundled snapshot.
+> few minutes, lower `--frames`, or just keep using the snapshot you have.
 
 ## Ethics & Data Governance
 

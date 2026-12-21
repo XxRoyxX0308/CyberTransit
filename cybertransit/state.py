@@ -118,8 +118,10 @@ class StateStore:
             return bus
 
     def buses(self) -> list[BusState]:
+        """Buses heard from recently; one that went silent leaves the board."""
+        cutoff = time.time() - SETTINGS.bus_timeout_s
         with self._lock:
-            return list(self._buses.values())
+            return [b for b in self._buses.values() if b.received_at >= cutoff]
 
     def get(self, bus_id: str) -> BusState | None:
         with self._lock:

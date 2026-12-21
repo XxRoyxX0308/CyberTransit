@@ -2,172 +2,806 @@
   "metadata": {
     "route_name": "307",
     "direction": 0,
-    "direction_label": "Banqiao -> Houshanpi (eastbound)",
-    "snapshot_kind": "bundled-synthetic",
-    "generated_at": "2026-12-17T20:36:54.932869+08:00",
+    "direction_label": "TDX live direction 0",
+    "snapshot_kind": "tdx-live",
+    "generated_at": "2026-12-17T22:06:00.734036+08:00",
     "frame_interval_s": 3.0,
-    "route_length_m": 13974.9,
-    "attribution": "資料來源：交通部運輸資料流通服務平臺 (TDX)",
-    "note": "Bundled offline snapshot derived from the real Route 307 corridor. Run scripts/fetch_snapshot.py with TDX credentials for exact live data."
+    "attribution": "資料來源：交通部運輸資料流通服務平臺 (TDX)"
   },
   "stops": [
     {
       "sequence": 1,
-      "stop_id": "TPE-307-01",
-      "name_zh": "板橋",
-      "name_en": "Banqiao",
-      "lat": 25.0098,
-      "lon": 121.459
+      "stop_id": "194687",
+      "name_zh": "臺北客運板橋前站(藝文)",
+      "name_en": "Taipei Bus Banqiao Station (Art)",
+      "lat": 25.022559,
+      "lon": 121.452109
     },
     {
       "sequence": 2,
-      "stop_id": "TPE-307-02",
-      "name_zh": "萬板橋",
-      "name_en": "Wanban Bridge",
-      "lat": 25.0233,
-      "lon": 121.486
+      "stop_id": "194688",
+      "name_zh": "新月橋",
+      "name_en": "Xinyue Bridge",
+      "lat": 25.026206,
+      "lon": 121.452324
     },
     {
       "sequence": 3,
-      "stop_id": "TPE-307-03",
-      "name_zh": "萬華",
-      "name_en": "Wanhua",
-      "lat": 25.0333,
-      "lon": 121.4999
+      "stop_id": "221716",
+      "name_zh": "新月一街",
+      "name_en": "Xinyue 1st St.",
+      "lat": 25.0258419392865,
+      "lon": 121.453808034732
     },
     {
       "sequence": 4,
-      "stop_id": "TPE-307-04",
-      "name_zh": "西門",
-      "name_en": "Ximen",
-      "lat": 25.0421,
-      "lon": 121.5076
+      "stop_id": "15198",
+      "name_zh": "板橋國中(435藝文特區)",
+      "name_en": "Banqiao Jr. High School (435 Art Center)",
+      "lat": 25.023423,
+      "lon": 121.454215
     },
     {
       "sequence": 5,
-      "stop_id": "TPE-307-05",
-      "name_zh": "台北車站(忠孝)",
-      "name_en": "Taipei Main (Zhongxiao)",
-      "lat": 25.0455,
-      "lon": 121.514
+      "stop_id": "15199",
+      "name_zh": "港尾",
+      "name_en": "Gangwei",
+      "lat": 25.020666,
+      "lon": 121.454666
     },
     {
       "sequence": 6,
-      "stop_id": "TPE-307-06",
-      "name_zh": "善導寺",
-      "name_en": "Shandao Temple",
-      "lat": 25.0446,
-      "lon": 121.523
+      "stop_id": "15200",
+      "name_zh": "港尾福德宮",
+      "name_en": "Gangwei Fude Temple",
+      "lat": 25.01938238,
+      "lon": 121.45531395
     },
     {
       "sequence": 7,
-      "stop_id": "TPE-307-07",
-      "name_zh": "忠孝新生",
-      "name_en": "Zhongxiao Xinsheng",
-      "lat": 25.0417,
-      "lon": 121.5331
+      "stop_id": "15201",
+      "name_zh": "大庭新村",
+      "name_en": "Dating New Village",
+      "lat": 25.016976,
+      "lon": 121.456421
     },
     {
       "sequence": 8,
-      "stop_id": "TPE-307-08",
-      "name_zh": "忠孝復興",
-      "name_en": "Zhongxiao Fuxing",
-      "lat": 25.0417,
-      "lon": 121.5436
+      "stop_id": "15202",
+      "name_zh": "社后",
+      "name_en": "Shehou",
+      "lat": 25.014996,
+      "lon": 121.45642
     },
     {
       "sequence": 9,
-      "stop_id": "TPE-307-09",
-      "name_zh": "忠孝敦化",
-      "name_en": "Zhongxiao Dunhua",
-      "lat": 25.0417,
-      "lon": 121.5516
+      "stop_id": "15203",
+      "name_zh": "板橋戶政事務所",
+      "name_en": "Banqiao Household Registration Office",
+      "lat": 25.01274499,
+      "lon": 121.4561617
     },
     {
       "sequence": 10,
-      "stop_id": "TPE-307-10",
-      "name_zh": "國父紀念館",
-      "name_en": "SYS Memorial Hall",
-      "lat": 25.0411,
-      "lon": 121.5576
+      "stop_id": "15204",
+      "name_zh": "北門街(黃石市場)",
+      "name_en": "Beimen St.(Huangshi Market)",
+      "lat": 25.010986,
+      "lon": 121.456883
     },
     {
       "sequence": 11,
-      "stop_id": "TPE-307-11",
-      "name_zh": "市政府",
-      "name_en": "Taipei City Hall",
-      "lat": 25.041,
-      "lon": 121.5637
+      "stop_id": "15205",
+      "name_zh": "捷運府中站(府中路)",
+      "name_en": "MRT Fuzhong Station(Fuzhong Rd.)",
+      "lat": 25.009036,
+      "lon": 121.458454
     },
     {
       "sequence": 12,
-      "stop_id": "TPE-307-12",
-      "name_zh": "永春",
-      "name_en": "Yongchun",
-      "lat": 25.0407,
-      "lon": 121.576
+      "stop_id": "15206",
+      "name_zh": "萬坪公園",
+      "name_en": "Zhuifeng Square",
+      "lat": 25.013298,
+      "lon": 121.460871
     },
     {
       "sequence": 13,
-      "stop_id": "TPE-307-13",
-      "name_zh": "後山埤",
-      "name_en": "Houshanpi",
-      "lat": 25.0451,
-      "lon": 121.582
+      "stop_id": "15207",
+      "name_zh": "新北板橋公車站",
+      "name_en": "NTPC Banqiao Bus Stop",
+      "lat": 25.01277,
+      "lon": 121.462542
+    },
+    {
+      "sequence": 14,
+      "stop_id": "153799",
+      "name_zh": "新北市政府(新府路)",
+      "name_en": "New Taipei City Hall(Xinfu Rd.)",
+      "lat": 25.0118568,
+      "lon": 121.4643742
+    },
+    {
+      "sequence": 15,
+      "stop_id": "153800",
+      "name_zh": "深丘里(板橋放送所)",
+      "name_en": "Shenqiu Village(Banqiao Broadcasting Station)",
+      "lat": 25.009624,
+      "lon": 121.465209
+    },
+    {
+      "sequence": 16,
+      "stop_id": "15208",
+      "name_zh": "民族區運路口",
+      "name_en": "Minzu & Quyun  Intersection",
+      "lat": 25.00839,
+      "lon": 121.46584
+    },
+    {
+      "sequence": 17,
+      "stop_id": "15209",
+      "name_zh": "電信訓練所",
+      "name_en": "Telecommunications Training Center",
+      "lat": 25.007531,
+      "lon": 121.46822
+    },
+    {
+      "sequence": 18,
+      "stop_id": "15210",
+      "name_zh": "國泰街口",
+      "name_en": "Guotai St. Entrance",
+      "lat": 25.006683,
+      "lon": 121.470497
+    },
+    {
+      "sequence": 19,
+      "stop_id": "15211",
+      "name_zh": "環球購物中心",
+      "name_en": "Global Mall",
+      "lat": 25.00622954,
+      "lon": 121.4730341
+    },
+    {
+      "sequence": 20,
+      "stop_id": "15212",
+      "name_zh": "板橋監理站",
+      "name_en": "Banqiao Motor Vehicles Supervision Sta.",
+      "lat": 25.005765,
+      "lon": 121.47597
+    },
+    {
+      "sequence": 21,
+      "stop_id": "15213",
+      "name_zh": "積穗",
+      "name_en": "Jisui",
+      "lat": 25.005751,
+      "lon": 121.478674
+    },
+    {
+      "sequence": 22,
+      "stop_id": "199119",
+      "name_zh": "積穗派出所",
+      "name_en": "Jisui Police Station",
+      "lat": 25.004871,
+      "lon": 121.480278
+    },
+    {
+      "sequence": 23,
+      "stop_id": "15214",
+      "name_zh": "員山公園",
+      "name_en": "Yuanshan Park",
+      "lat": 25.00395,
+      "lon": 121.480636
+    },
+    {
+      "sequence": 24,
+      "stop_id": "15215",
+      "name_zh": "積穗國中",
+      "name_en": "Jisui Junior High School",
+      "lat": 25.000604,
+      "lon": 121.481193
+    },
+    {
+      "sequence": 25,
+      "stop_id": "15216",
+      "name_zh": "員山派出所",
+      "name_en": "Yuanshan Police Station",
+      "lat": 24.998038,
+      "lon": 121.481182
+    },
+    {
+      "sequence": 26,
+      "stop_id": "15217",
+      "name_zh": "中和高中(員山路)",
+      "name_en": "Zhonghe High School(Yuanshan Rd.)",
+      "lat": 24.99579873,
+      "lon": 121.4809504
+    },
+    {
+      "sequence": 27,
+      "stop_id": "15218",
+      "name_zh": "連城路",
+      "name_en": "Liancheng Rd.",
+      "lat": 24.995553,
+      "lon": 121.482957
+    },
+    {
+      "sequence": 28,
+      "stop_id": "15219",
+      "name_zh": "連城中正路口",
+      "name_en": "Liancheng Zhongzheng Intersection",
+      "lat": 24.996128,
+      "lon": 121.484429
+    },
+    {
+      "sequence": 29,
+      "stop_id": "15220",
+      "name_zh": "連城錦和路口(暫時裁撤)",
+      "name_en": "Liancheng Jinhe Rd. Intersection",
+      "lat": 24.99626066,
+      "lon": 121.4903845
+    },
+    {
+      "sequence": 30,
+      "stop_id": "15222",
+      "name_zh": "台貿一村",
+      "name_en": "Taimao Village 1",
+      "lat": 24.9965568353221,
+      "lon": 121.492320399314
+    },
+    {
+      "sequence": 31,
+      "stop_id": "15224",
+      "name_zh": "中和國稅局",
+      "name_en": "National Taxation Bureau Jhonghe Office",
+      "lat": 24.99819818,
+      "lon": 121.4951329
+    },
+    {
+      "sequence": 32,
+      "stop_id": "15226",
+      "name_zh": "連城景平路(暫時裁撤)",
+      "name_en": "Liancheng & Jingping Rd.",
+      "lat": 24.9996352583255,
+      "lon": 121.496428401096
+    },
+    {
+      "sequence": 33,
+      "stop_id": "201702",
+      "name_zh": "捷運中和站",
+      "name_en": "MRT Zhonghe Sta.",
+      "lat": 25.001888,
+      "lon": 121.496889
+    },
+    {
+      "sequence": 34,
+      "stop_id": "15228",
+      "name_zh": "華中橋",
+      "name_en": "Huazhong Bridge",
+      "lat": 25.003062,
+      "lon": 121.496762
+    },
+    {
+      "sequence": 35,
+      "stop_id": "15230",
+      "name_zh": "果菜市場",
+      "name_en": "Wholesale Fruit and Vegetable Market",
+      "lat": 25.01987,
+      "lon": 121.497706
+    },
+    {
+      "sequence": 36,
+      "stop_id": "15232",
+      "name_zh": "萬大國小",
+      "name_en": "Wanda Elementary School",
+      "lat": 25.0232906952259,
+      "lon": 121.499894100772
+    },
+    {
+      "sequence": 37,
+      "stop_id": "15234",
+      "name_zh": "德昌街口",
+      "name_en": "Dechang St. Entrance",
+      "lat": 25.025045,
+      "lon": 121.500485
+    },
+    {
+      "sequence": 38,
+      "stop_id": "15236",
+      "name_zh": "西藏路口",
+      "name_en": "Xizang Rd. Entrance",
+      "lat": 25.028737,
+      "lon": 121.500599
+    },
+    {
+      "sequence": 39,
+      "stop_id": "15238",
+      "name_zh": "萬大路",
+      "name_en": "Wanda Rd.",
+      "lat": 25.0308055,
+      "lon": 121.500635
+    },
+    {
+      "sequence": 40,
+      "stop_id": "15240",
+      "name_zh": "莒光派出所",
+      "name_en": "Juguang Police Substation",
+      "lat": 25.03113,
+      "lon": 121.50255
+    },
+    {
+      "sequence": 41,
+      "stop_id": "15242",
+      "name_zh": "大埔街",
+      "name_en": "Dapu St.",
+      "lat": 25.03268103989999,
+      "lon": 121.50499126498305
+    },
+    {
+      "sequence": 42,
+      "stop_id": "15244",
+      "name_zh": "聯合醫院和平院區",
+      "name_en": "TCUH, Heping Branch",
+      "lat": 25.0357,
+      "lon": 121.506607
+    },
+    {
+      "sequence": 43,
+      "stop_id": "15246",
+      "name_zh": "捷運西門站",
+      "name_en": "MRT Ximen Sta.",
+      "lat": 25.041730058378,
+      "lon": 121.508285900629
+    },
+    {
+      "sequence": 44,
+      "stop_id": "15248",
+      "name_zh": "中華路北站",
+      "name_en": "Zhonghua Rd. N. Stop",
+      "lat": 25.0456964941835,
+      "lon": 121.509380726049
+    },
+    {
+      "sequence": 45,
+      "stop_id": "15250",
+      "name_zh": "臺北車站(忠孝)",
+      "name_en": "Taipei Main Sta. (Zhongxiao)",
+      "lat": 25.0465635496954,
+      "lon": 121.515689438859
+    },
+    {
+      "sequence": 46,
+      "stop_id": "15252",
+      "name_zh": "行政院",
+      "name_en": "Executive Yuan",
+      "lat": 25.04483077,
+      "lon": 121.5215079
+    },
+    {
+      "sequence": 47,
+      "stop_id": "15254",
+      "name_zh": "青島林森路口",
+      "name_en": "Qingdao & Linsen Intersection",
+      "lat": 25.0437303889139,
+      "lon": 121.522278540137
+    },
+    {
+      "sequence": 48,
+      "stop_id": "15256",
+      "name_zh": "北平林森路口",
+      "name_en": "Beiping and Linsen Intersection",
+      "lat": 25.046759,
+      "lon": 121.523978
+    },
+    {
+      "sequence": 49,
+      "stop_id": "15258",
+      "name_zh": "華山公園(中山教會)",
+      "name_en": "Huashan Park (Taipei Zhongshan Presbyterian Church)",
+      "lat": 25.04809523,
+      "lon": 121.524405
+    },
+    {
+      "sequence": 50,
+      "stop_id": "15260",
+      "name_zh": "林森北路一",
+      "name_en": "LinSen N. Rd. 1",
+      "lat": 25.05059,
+      "lon": 121.52495
+    },
+    {
+      "sequence": 51,
+      "stop_id": "15262",
+      "name_zh": "南京吉林路口",
+      "name_en": "Nanjing & Jilin Intersection",
+      "lat": 25.0520078098529,
+      "lon": 121.529855025946
+    },
+    {
+      "sequence": 52,
+      "stop_id": "15264",
+      "name_zh": "捷運松江南京站",
+      "name_en": "MRT Songjiang Nanjing Sta.",
+      "lat": 25.0519912439505,
+      "lon": 121.532641149751
+    },
+    {
+      "sequence": 53,
+      "stop_id": "15266",
+      "name_zh": "南京建國路口",
+      "name_en": "Nanjing & Jianguo Intersection",
+      "lat": 25.0519389515979,
+      "lon": 121.53627250499
+    },
+    {
+      "sequence": 54,
+      "stop_id": "15268",
+      "name_zh": "南京龍江路口",
+      "name_en": "Nanjing & Longjiang Intersection",
+      "lat": 25.05189813653983,
+      "lon": 121.54002052720857
+    },
+    {
+      "sequence": 55,
+      "stop_id": "15270",
+      "name_zh": "捷運南京復興站",
+      "name_en": "MRT Nanjing Fuxing Station",
+      "lat": 25.0518040049938,
+      "lon": 121.543561439976
+    },
+    {
+      "sequence": 56,
+      "stop_id": "15272",
+      "name_zh": "南京敦化路口(小巨蛋)",
+      "name_en": "Nanjing & Dunhua Intersection (Taipei Arena)",
+      "lat": 25.0517035084006,
+      "lon": 121.548353475095
+    },
+    {
+      "sequence": 57,
+      "stop_id": "15274",
+      "name_zh": "南京寧安街口",
+      "name_en": "Nanjing & Ningan Intersection",
+      "lat": 25.051594154729063,
+      "lon": 121.55469770362868
+    },
+    {
+      "sequence": 58,
+      "stop_id": "15276",
+      "name_zh": "南京三民路口",
+      "name_en": "NanJing-SanMin Intersection",
+      "lat": 25.05148353485096,
+      "lon": 121.5602663380149
+    },
+    {
+      "sequence": 59,
+      "stop_id": "15278",
+      "name_zh": "南京公寓(捷運南京三民)",
+      "name_en": "Nanjing Apartment (MRT Nanjing Sanmin Sta.)",
+      "lat": 25.0512559293088,
+      "lon": 121.566535683299
+    },
+    {
+      "sequence": 60,
+      "stop_id": "15280",
+      "name_zh": "南松山(南京)",
+      "name_en": "Nansongshan (Nanjing)",
+      "lat": 25.05111499,
+      "lon": 121.5688141
+    },
+    {
+      "sequence": 61,
+      "stop_id": "15282",
+      "name_zh": "南松山(塔悠)",
+      "name_en": "Nansongshan (Tayou)",
+      "lat": 25.05220024,
+      "lon": 121.5704299
+    },
+    {
+      "sequence": 62,
+      "stop_id": "15284",
+      "name_zh": "發電所(西松高中)",
+      "name_en": "Power Sta. (Xisong High School)",
+      "lat": 25.055027,
+      "lon": 121.569875
+    },
+    {
+      "sequence": 63,
+      "stop_id": "15286",
+      "name_zh": "新東里",
+      "name_en": "Xindong Village",
+      "lat": 25.0577179708185,
+      "lon": 121.569393769344
+    },
+    {
+      "sequence": 64,
+      "stop_id": "15290",
+      "name_zh": "民生國中",
+      "name_en": "Minsheng Junior High School",
+      "lat": 25.06018904,
+      "lon": 121.5676949
+    },
+    {
+      "sequence": 65,
+      "stop_id": "15292",
+      "name_zh": "新益里",
+      "name_en": "Xinyi Village",
+      "lat": 25.062445,
+      "lon": 121.566269
+    },
+    {
+      "sequence": 66,
+      "stop_id": "15288",
+      "name_zh": "莊敬里",
+      "name_en": "Zhuangjing Village",
+      "lat": 25.06530387,
+      "lon": 121.5657277
     }
   ],
   "route_polyline": [
     [
-      25.0098,
-      121.459
+      25.022559,
+      121.452109
     ],
     [
-      25.0233,
-      121.486
+      25.026206,
+      121.452324
     ],
     [
-      25.0333,
-      121.4999
+      25.0258419392865,
+      121.453808034732
     ],
     [
-      25.0421,
-      121.5076
+      25.023423,
+      121.454215
     ],
     [
-      25.0455,
-      121.514
+      25.020666,
+      121.454666
     ],
     [
-      25.0446,
-      121.523
+      25.01938238,
+      121.45531395
     ],
     [
-      25.0417,
-      121.5331
+      25.016976,
+      121.456421
     ],
     [
-      25.0417,
-      121.5436
+      25.014996,
+      121.45642
     ],
     [
-      25.0417,
-      121.5516
+      25.01274499,
+      121.4561617
     ],
     [
-      25.0411,
-      121.5576
+      25.010986,
+      121.456883
     ],
     [
-      25.041,
-      121.5637
+      25.009036,
+      121.458454
     ],
     [
-      25.0407,
-      121.576
+      25.013298,
+      121.460871
     ],
     [
-      25.0451,
-      121.582
+      25.01277,
+      121.462542
+    ],
+    [
+      25.0118568,
+      121.4643742
+    ],
+    [
+      25.009624,
+      121.465209
+    ],
+    [
+      25.00839,
+      121.46584
+    ],
+    [
+      25.007531,
+      121.46822
+    ],
+    [
+      25.006683,
+      121.470497
+    ],
+    [
+      25.00622954,
+      121.4730341
+    ],
+    [
+      25.005765,
+      121.47597
+    ],
+    [
+      25.005751,
+      121.478674
+    ],
+    [
+      25.004871,
+      121.480278
+    ],
+    [
+      25.00395,
+      121.480636
+    ],
+    [
+      25.000604,
+      121.481193
+    ],
+    [
+      24.998038,
+      121.481182
+    ],
+    [
+      24.99579873,
+      121.4809504
+    ],
+    [
+      24.995553,
+      121.482957
+    ],
+    [
+      24.996128,
+      121.484429
+    ],
+    [
+      24.99626066,
+      121.4903845
+    ],
+    [
+      24.9965568353221,
+      121.492320399314
+    ],
+    [
+      24.99819818,
+      121.4951329
+    ],
+    [
+      24.9996352583255,
+      121.496428401096
+    ],
+    [
+      25.001888,
+      121.496889
+    ],
+    [
+      25.003062,
+      121.496762
+    ],
+    [
+      25.01987,
+      121.497706
+    ],
+    [
+      25.0232906952259,
+      121.499894100772
+    ],
+    [
+      25.025045,
+      121.500485
+    ],
+    [
+      25.028737,
+      121.500599
+    ],
+    [
+      25.0308055,
+      121.500635
+    ],
+    [
+      25.03113,
+      121.50255
+    ],
+    [
+      25.03268103989999,
+      121.50499126498305
+    ],
+    [
+      25.0357,
+      121.506607
+    ],
+    [
+      25.041730058378,
+      121.508285900629
+    ],
+    [
+      25.0456964941835,
+      121.509380726049
+    ],
+    [
+      25.0465635496954,
+      121.515689438859
+    ],
+    [
+      25.04483077,
+      121.5215079
+    ],
+    [
+      25.0437303889139,
+      121.522278540137
+    ],
+    [
+      25.046759,
+      121.523978
+    ],
+    [
+      25.04809523,
+      121.524405
+    ],
+    [
+      25.05059,
+      121.52495
+    ],
+    [
+      25.0520078098529,
+      121.529855025946
+    ],
+    [
+      25.0519912439505,
+      121.532641149751
+    ],
+    [
+      25.0519389515979,
+      121.53627250499
+    ],
+    [
+      25.05189813653983,
+      121.54002052720857
+    ],
+    [
+      25.0518040049938,
+      121.543561439976
+    ],
+    [
+      25.0517035084006,
+      121.548353475095
+    ],
+    [
+      25.051594154729063,
+      121.55469770362868
+    ],
+    [
+      25.05148353485096,
+      121.5602663380149
+    ],
+    [
+      25.0512559293088,
+      121.566535683299
+    ],
+    [
+      25.05111499,
+      121.5688141
+    ],
+    [
+      25.05220024,
+      121.5704299
+    ],
+    [
+      25.055027,
+      121.569875
+    ],
+    [
+      25.0577179708185,
+      121.569393769344
+    ],
+    [
+      25.06018904,
+      121.5676949
+    ],
+    [
+      25.062445,
+      121.566269
+    ],
+    [
+      25.06530387,
+      121.5657277
     ]
   ],
   "frames": [
@@ -176,28 +810,132 @@
       "offset_s": 0.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.012909,
-          "lon": 121.465217,
-          "speed_kmh": 20.1,
+          "bus_id": "266-U5",
+          "lat": 25.01927,
+          "lon": 121.45543,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:00+08:00"
+          "timestamp": "2026-12-17T22:00:22+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.023914,
-          "lon": 121.486854,
-          "speed_kmh": 3.5,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:00+08:00"
+          "timestamp": "2026-12-17T22:00:22+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039181,
-          "lon": 121.505046,
-          "speed_kmh": 0.3,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:00:00+08:00"
+          "bus_id": "EAL-0072",
+          "lat": 25.045847,
+          "lon": 121.518105,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059233,
+          "lon": 121.56913,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003932,
+          "lon": 121.48065,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.008,
+          "lon": 121.467057,
+          "speed_kmh": 15.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047262,
+          "lon": 121.524155,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013058,
+          "lon": 121.462385,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996343,
+          "lon": 121.487772,
+          "speed_kmh": 3.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.000693,
+          "lon": 121.497025,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059192,
+          "lon": 121.568965,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066157,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996442,
+          "lon": 121.49016,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031188,
+          "lon": 121.502093,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051607,
+          "lon": 121.553537,
+          "speed_kmh": 39.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.00994,
+          "lon": 121.460722,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:22+08:00"
         }
       ]
     },
@@ -206,28 +944,132 @@
       "offset_s": 3.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013009,
-          "lon": 121.465418,
-          "speed_kmh": 27.8,
+          "bus_id": "266-U5",
+          "lat": 25.01927,
+          "lon": 121.45543,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:03+08:00"
+          "timestamp": "2026-12-17T22:00:26+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024021,
-          "lon": 121.487002,
-          "speed_kmh": 22.9,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:03+08:00"
+          "timestamp": "2026-12-17T22:00:26+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039322,
-          "lon": 121.505169,
-          "speed_kmh": 24.1,
+          "bus_id": "EAL-0072",
+          "lat": 25.045847,
+          "lon": 121.518105,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:03+08:00"
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059233,
+          "lon": 121.56913,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003932,
+          "lon": 121.48065,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.008,
+          "lon": 121.467057,
+          "speed_kmh": 15.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047262,
+          "lon": 121.524155,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013058,
+          "lon": 121.462385,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996343,
+          "lon": 121.487772,
+          "speed_kmh": 3.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.000693,
+          "lon": 121.497025,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059192,
+          "lon": 121.568965,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066157,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996442,
+          "lon": 121.49016,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031188,
+          "lon": 121.502093,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051607,
+          "lon": 121.553537,
+          "speed_kmh": 39.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.00994,
+          "lon": 121.460722,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:26+08:00"
         }
       ]
     },
@@ -236,28 +1078,132 @@
       "offset_s": 6.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013103,
-          "lon": 121.465606,
-          "speed_kmh": 25.9,
+          "bus_id": "266-U5",
+          "lat": 25.01927,
+          "lon": 121.45543,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:06+08:00"
+          "timestamp": "2026-12-17T22:00:30+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024117,
-          "lon": 121.487135,
-          "speed_kmh": 20.5,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:06+08:00"
+          "timestamp": "2026-12-17T22:00:30+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039465,
-          "lon": 121.505294,
-          "speed_kmh": 24.3,
+          "bus_id": "EAL-0072",
+          "lat": 25.045847,
+          "lon": 121.518105,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:06+08:00"
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059233,
+          "lon": 121.56913,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003932,
+          "lon": 121.48065,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.008,
+          "lon": 121.467057,
+          "speed_kmh": 15.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047262,
+          "lon": 121.524155,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013058,
+          "lon": 121.462385,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996343,
+          "lon": 121.487772,
+          "speed_kmh": 3.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.000693,
+          "lon": 121.497025,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059192,
+          "lon": 121.568965,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066157,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996442,
+          "lon": 121.49016,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031188,
+          "lon": 121.502093,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051607,
+          "lon": 121.553537,
+          "speed_kmh": 39.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.00994,
+          "lon": 121.460722,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:30+08:00"
         }
       ]
     },
@@ -266,28 +1212,132 @@
       "offset_s": 9.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013184,
-          "lon": 121.465769,
-          "speed_kmh": 22.5,
+          "bus_id": "266-U5",
+          "lat": 25.018485,
+          "lon": 121.455852,
+          "speed_kmh": 25.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:09+08:00"
+          "timestamp": "2026-12-17T22:00:33+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024213,
-          "lon": 121.487269,
-          "speed_kmh": 20.7,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:09+08:00"
+          "timestamp": "2026-12-17T22:00:33+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039592,
-          "lon": 121.505405,
-          "speed_kmh": 21.6,
+          "bus_id": "EAL-0072",
+          "lat": 25.045847,
+          "lon": 121.518105,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:09+08:00"
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059233,
+          "lon": 121.56913,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003672,
+          "lon": 121.480843,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007748,
+          "lon": 121.467545,
+          "speed_kmh": 33.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047457,
+          "lon": 121.524185,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013058,
+          "lon": 121.462385,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996342,
+          "lon": 121.488505,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.000693,
+          "lon": 121.497025,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059163,
+          "lon": 121.568985,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066157,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996528,
+          "lon": 121.49102,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031188,
+          "lon": 121.502093,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051575,
+          "lon": 121.554605,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011205,
+          "lon": 121.461825,
+          "speed_kmh": 10.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:00:33+08:00"
         }
       ]
     },
@@ -296,28 +1346,132 @@
       "offset_s": 12.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013259,
-          "lon": 121.465917,
-          "speed_kmh": 20.5,
+          "bus_id": "266-U5",
+          "lat": 25.01785,
+          "lon": 121.456088,
+          "speed_kmh": 25.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:12+08:00"
+          "timestamp": "2026-12-17T22:01:01+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024346,
-          "lon": 121.487455,
-          "speed_kmh": 28.6,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:12+08:00"
+          "timestamp": "2026-12-17T22:01:01+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039686,
-          "lon": 121.505488,
-          "speed_kmh": 16.1,
+          "bus_id": "EAL-0072",
+          "lat": 25.045712,
+          "lon": 121.518483,
+          "speed_kmh": 16.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:12+08:00"
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059287,
+          "lon": 121.569118,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003673,
+          "lon": 121.480875,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007497,
+          "lon": 121.46843,
+          "speed_kmh": 15.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047478,
+          "lon": 121.524192,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013042,
+          "lon": 121.462368,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996363,
+          "lon": 121.490213,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.000938,
+          "lon": 121.49713,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.05924,
+          "lon": 121.56834,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066153,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996497,
+          "lon": 121.491833,
+          "speed_kmh": 29.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03122,
+          "lon": 121.504007,
+          "speed_kmh": 29.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051595,
+          "lon": 121.555328,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011195,
+          "lon": 121.461765,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:01+08:00"
         }
       ]
     },
@@ -326,28 +1480,132 @@
       "offset_s": 15.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013346,
-          "lon": 121.466093,
-          "speed_kmh": 24.2,
+          "bus_id": "266-U5",
+          "lat": 25.017003,
+          "lon": 121.456408,
+          "speed_kmh": 13.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:15+08:00"
+          "timestamp": "2026-12-17T22:01:04+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024471,
-          "lon": 121.487628,
-          "speed_kmh": 26.8,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:15+08:00"
+          "timestamp": "2026-12-17T22:01:04+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039711,
-          "lon": 121.50551,
-          "speed_kmh": 4.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.045272,
+          "lon": 121.520567,
+          "speed_kmh": 36.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:15+08:00"
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059352,
+          "lon": 121.56875,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003673,
+          "lon": 121.480875,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007465,
+          "lon": 121.46858,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047478,
+          "lon": 121.524192,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013422,
+          "lon": 121.462198,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996462,
+          "lon": 121.491812,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.001653,
+          "lon": 121.496792,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059452,
+          "lon": 121.568293,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066153,
+          "lon": 121.565128,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996657,
+          "lon": 121.492387,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031925,
+          "lon": 121.504502,
+          "speed_kmh": 25.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051595,
+          "lon": 121.555328,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011195,
+          "lon": 121.461765,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:04+08:00"
         }
       ]
     },
@@ -356,28 +1614,132 @@
       "offset_s": 18.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013441,
-          "lon": 121.466282,
-          "speed_kmh": 26.2,
+          "bus_id": "266-U5",
+          "lat": 25.017003,
+          "lon": 121.456408,
+          "speed_kmh": 13.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:18+08:00"
+          "timestamp": "2026-12-17T22:01:07+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024593,
-          "lon": 121.487798,
-          "speed_kmh": 26.2,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:18+08:00"
+          "timestamp": "2026-12-17T22:01:07+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.039808,
-          "lon": 121.505594,
-          "speed_kmh": 16.5,
+          "bus_id": "EAL-0072",
+          "lat": 25.045272,
+          "lon": 121.520567,
+          "speed_kmh": 36.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:18+08:00"
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059352,
+          "lon": 121.56875,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003673,
+          "lon": 121.480875,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007465,
+          "lon": 121.46858,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047478,
+          "lon": 121.524192,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013422,
+          "lon": 121.462198,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996462,
+          "lon": 121.491812,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.001653,
+          "lon": 121.496792,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059452,
+          "lon": 121.568293,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066153,
+          "lon": 121.565128,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996657,
+          "lon": 121.492387,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031925,
+          "lon": 121.504502,
+          "speed_kmh": 25.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051595,
+          "lon": 121.555328,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011195,
+          "lon": 121.461765,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:07+08:00"
         }
       ]
     },
@@ -386,28 +1748,132 @@
       "offset_s": 21.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013493,
-          "lon": 121.466386,
-          "speed_kmh": 14.3,
+          "bus_id": "266-U5",
+          "lat": 25.017003,
+          "lon": 121.456408,
+          "speed_kmh": 13.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:21+08:00"
+          "timestamp": "2026-12-17T22:01:11+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024743,
-          "lon": 121.488006,
-          "speed_kmh": 32.1,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:21+08:00"
+          "timestamp": "2026-12-17T22:01:11+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.03992,
-          "lon": 121.505693,
-          "speed_kmh": 19.1,
+          "bus_id": "EAL-0072",
+          "lat": 25.045272,
+          "lon": 121.520567,
+          "speed_kmh": 36.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:21+08:00"
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059352,
+          "lon": 121.56875,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.003673,
+          "lon": 121.480875,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007465,
+          "lon": 121.46858,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047478,
+          "lon": 121.524192,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013422,
+          "lon": 121.462198,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996462,
+          "lon": 121.491812,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.001653,
+          "lon": 121.496792,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059452,
+          "lon": 121.568293,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066153,
+          "lon": 121.565128,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996657,
+          "lon": 121.492387,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031925,
+          "lon": 121.504502,
+          "speed_kmh": 25.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051595,
+          "lon": 121.555328,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011195,
+          "lon": 121.461765,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:11+08:00"
         }
       ]
     },
@@ -416,28 +1882,132 @@
       "offset_s": 24.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013585,
-          "lon": 121.466571,
-          "speed_kmh": 25.5,
+          "bus_id": "266-U5",
+          "lat": 25.017003,
+          "lon": 121.456408,
+          "speed_kmh": 13.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:24+08:00"
+          "timestamp": "2026-12-17T22:01:14+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.024838,
-          "lon": 121.488138,
-          "speed_kmh": 20.4,
+          "bus_id": "EAA-158",
+          "lat": 25.067815,
+          "lon": 121.567313,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:24+08:00"
+          "timestamp": "2026-12-17T22:01:14+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040069,
-          "lon": 121.505823,
-          "speed_kmh": 25.3,
+          "bus_id": "EAL-0072",
+          "lat": 25.045272,
+          "lon": 121.520567,
+          "speed_kmh": 36.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:24+08:00"
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0077",
+          "lat": 25.059482,
+          "lon": 121.568298,
+          "speed_kmh": 14.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.002675,
+          "lon": 121.4812,
+          "speed_kmh": 33.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007465,
+          "lon": 121.46858,
+          "speed_kmh": 5.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.047505,
+          "lon": 121.524185,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013422,
+          "lon": 121.462198,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.996478,
+          "lon": 121.491888,
+          "speed_kmh": 29.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.001653,
+          "lon": 121.496792,
+          "speed_kmh": 27.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.059738,
+          "lon": 121.568007,
+          "speed_kmh": 21.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066153,
+          "lon": 121.565128,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.996657,
+          "lon": 121.492387,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.031925,
+          "lon": 121.504502,
+          "speed_kmh": 25.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051508,
+          "lon": 121.557022,
+          "speed_kmh": 17.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.011197,
+          "lon": 121.461768,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:01:14+08:00"
         }
       ]
     },
@@ -446,28 +2016,124 @@
       "offset_s": 27.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013669,
-          "lon": 121.466737,
-          "speed_kmh": 23.0,
+          "bus_id": "266-U5",
+          "lat": 25.01683,
+          "lon": 121.456523,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:27+08:00"
+          "timestamp": "2026-12-17T22:02:01+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.02497,
-          "lon": 121.488321,
-          "speed_kmh": 28.3,
+          "bus_id": "EAL-0072",
+          "lat": 25.044188,
+          "lon": 121.521345,
+          "speed_kmh": 24.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:27+08:00"
+          "timestamp": "2026-12-17T22:02:01+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040205,
-          "lon": 121.505942,
-          "speed_kmh": 23.3,
+          "bus_id": "EAL-0077",
+          "lat": 25.060167,
+          "lon": 121.567683,
+          "speed_kmh": 7.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:27+08:00"
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.000652,
+          "lon": 121.481223,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007032,
+          "lon": 121.469802,
+          "speed_kmh": 29.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.048155,
+          "lon": 121.524328,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013062,
+          "lon": 121.463037,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997267,
+          "lon": 121.493738,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00282,
+          "lon": 121.496688,
+          "speed_kmh": 24.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.0618,
+          "lon": 121.56635,
+          "speed_kmh": 37.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997383,
+          "lon": 121.493757,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.034225,
+          "lon": 121.505777,
+          "speed_kmh": 37.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051485,
+          "lon": 121.557107,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.01148,
+          "lon": 121.461968,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:01+08:00"
         }
       ]
     },
@@ -476,28 +2142,124 @@
       "offset_s": 30.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013734,
-          "lon": 121.466869,
-          "speed_kmh": 18.2,
+          "bus_id": "266-U5",
+          "lat": 25.016822,
+          "lon": 121.456548,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:30+08:00"
+          "timestamp": "2026-12-17T22:02:04+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025105,
-          "lon": 121.488508,
-          "speed_kmh": 28.9,
+          "bus_id": "EAL-0072",
+          "lat": 25.043767,
+          "lon": 121.522022,
+          "speed_kmh": 22.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:30+08:00"
+          "timestamp": "2026-12-17T22:02:04+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040322,
-          "lon": 121.506044,
-          "speed_kmh": 19.8,
+          "bus_id": "EAL-0077",
+          "lat": 25.060678,
+          "lon": 121.567178,
+          "speed_kmh": 32.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:30+08:00"
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.000652,
+          "lon": 121.481223,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007005,
+          "lon": 121.469937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.048155,
+          "lon": 121.524328,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013057,
+          "lon": 121.463035,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997267,
+          "lon": 121.493738,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.003025,
+          "lon": 121.49672,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.0618,
+          "lon": 121.56635,
+          "speed_kmh": 37.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066143,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997428,
+          "lon": 121.493758,
+          "speed_kmh": 1.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.034982,
+          "lon": 121.506155,
+          "speed_kmh": 36.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051485,
+          "lon": 121.557107,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.01148,
+          "lon": 121.461968,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:04+08:00"
         }
       ]
     },
@@ -506,28 +2268,124 @@
       "offset_s": 33.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013825,
-          "lon": 121.467049,
-          "speed_kmh": 24.9,
+          "bus_id": "266-U5",
+          "lat": 25.016822,
+          "lon": 121.456548,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:33+08:00"
+          "timestamp": "2026-12-17T22:02:07+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025213,
-          "lon": 121.488659,
-          "speed_kmh": 23.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.043767,
+          "lon": 121.522022,
+          "speed_kmh": 22.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:33+08:00"
+          "timestamp": "2026-12-17T22:02:07+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.04043,
-          "lon": 121.506139,
-          "speed_kmh": 18.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.060678,
+          "lon": 121.567178,
+          "speed_kmh": 32.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:33+08:00"
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.000652,
+          "lon": 121.481223,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007005,
+          "lon": 121.469937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.048155,
+          "lon": 121.524328,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013057,
+          "lon": 121.463035,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997267,
+          "lon": 121.493738,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.003025,
+          "lon": 121.49672,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.0618,
+          "lon": 121.56635,
+          "speed_kmh": 37.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066143,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997428,
+          "lon": 121.493758,
+          "speed_kmh": 1.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.034982,
+          "lon": 121.506155,
+          "speed_kmh": 36.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051485,
+          "lon": 121.557107,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.01148,
+          "lon": 121.461968,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:07+08:00"
         }
       ]
     },
@@ -536,28 +2394,124 @@
       "offset_s": 36.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013886,
-          "lon": 121.467172,
-          "speed_kmh": 17.0,
+          "bus_id": "266-U5",
+          "lat": 25.016822,
+          "lon": 121.456548,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:36+08:00"
+          "timestamp": "2026-12-17T22:02:10+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025323,
-          "lon": 121.488812,
-          "speed_kmh": 23.6,
+          "bus_id": "EAL-0072",
+          "lat": 25.043767,
+          "lon": 121.522022,
+          "speed_kmh": 22.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:36+08:00"
+          "timestamp": "2026-12-17T22:02:10+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040533,
-          "lon": 121.506229,
-          "speed_kmh": 17.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.060678,
+          "lon": 121.567178,
+          "speed_kmh": 32.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:36+08:00"
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 25.000652,
+          "lon": 121.481223,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007005,
+          "lon": 121.469937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.048155,
+          "lon": 121.524328,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013057,
+          "lon": 121.463035,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997267,
+          "lon": 121.493738,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.003025,
+          "lon": 121.49672,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.0618,
+          "lon": 121.56635,
+          "speed_kmh": 37.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066143,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997428,
+          "lon": 121.493758,
+          "speed_kmh": 1.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.034982,
+          "lon": 121.506155,
+          "speed_kmh": 36.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051485,
+          "lon": 121.557107,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.01148,
+          "lon": 121.461968,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:10+08:00"
         }
       ]
     },
@@ -566,28 +2520,124 @@
       "offset_s": 39.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013886,
-          "lon": 121.467173,
-          "speed_kmh": 0.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:00:39+08:00"
+          "bus_id": "266-U5",
+          "lat": 25.016822,
+          "lon": 121.456548,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025423,
-          "lon": 121.488951,
-          "speed_kmh": 21.6,
+          "bus_id": "EAL-0072",
+          "lat": 25.043767,
+          "lon": 121.522022,
+          "speed_kmh": 22.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:39+08:00"
+          "timestamp": "2026-12-17T22:02:14+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040675,
-          "lon": 121.506353,
-          "speed_kmh": 24.1,
+          "bus_id": "EAL-0077",
+          "lat": 25.061593,
+          "lon": 121.566522,
+          "speed_kmh": 22.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:39+08:00"
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.999618,
+          "lon": 121.481283,
+          "speed_kmh": 36.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007005,
+          "lon": 121.469937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.048988,
+          "lon": 121.524542,
+          "speed_kmh": 24.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.013057,
+          "lon": 121.463035,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997325,
+          "lon": 121.493713,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.003025,
+          "lon": 121.49672,
+          "speed_kmh": 13.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.062792,
+          "lon": 121.566093,
+          "speed_kmh": 2.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066143,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997428,
+          "lon": 121.493758,
+          "speed_kmh": 1.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.034982,
+          "lon": 121.506155,
+          "speed_kmh": 36.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051497,
+          "lon": 121.557118,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.012552,
+          "lon": 121.460495,
+          "speed_kmh": 25.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:02:14+08:00"
         }
       ]
     },
@@ -596,28 +2646,124 @@
       "offset_s": 42.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.013904,
-          "lon": 121.467207,
-          "speed_kmh": 4.7,
+          "bus_id": "266-U5",
+          "lat": 25.01359,
+          "lon": 121.456325,
+          "speed_kmh": 38.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:42+08:00"
+          "timestamp": "2026-12-17T22:03:01+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025548,
-          "lon": 121.489124,
-          "speed_kmh": 26.7,
+          "bus_id": "EAL-0072",
+          "lat": 25.04365,
+          "lon": 121.522662,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:42+08:00"
+          "timestamp": "2026-12-17T22:03:01+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040818,
-          "lon": 121.506478,
-          "speed_kmh": 24.4,
+          "bus_id": "EAL-0077",
+          "lat": 25.061648,
+          "lon": 121.566455,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:42+08:00"
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.997757,
+          "lon": 121.481293,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.007005,
+          "lon": 121.46994,
+          "speed_kmh": 3.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.05072,
+          "lon": 121.525038,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.012117,
+          "lon": 121.464263,
+          "speed_kmh": 33.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997393,
+          "lon": 121.493767,
+          "speed_kmh": 6.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.003915,
+          "lon": 121.496652,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.064992,
+          "lon": 121.565743,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.997483,
+          "lon": 121.49392,
+          "speed_kmh": 7.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.036728,
+          "lon": 121.506843,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051527,
+          "lon": 121.55714,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013412,
+          "lon": 121.460937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:01+08:00"
         }
       ]
     },
@@ -626,28 +2772,124 @@
       "offset_s": 45.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014007,
-          "lon": 121.467414,
-          "speed_kmh": 28.6,
+          "bus_id": "266-U5",
+          "lat": 25.01299,
+          "lon": 121.456218,
+          "speed_kmh": 33.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:45+08:00"
+          "timestamp": "2026-12-17T22:03:04+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025652,
-          "lon": 121.489269,
-          "speed_kmh": 22.3,
+          "bus_id": "EAL-0072",
+          "lat": 25.043565,
+          "lon": 121.522963,
+          "speed_kmh": 2.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:45+08:00"
+          "timestamp": "2026-12-17T22:03:04+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.040954,
-          "lon": 121.506597,
-          "speed_kmh": 23.2,
+          "bus_id": "EAL-0077",
+          "lat": 25.06168,
+          "lon": 121.566428,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:45+08:00"
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.997757,
+          "lon": 121.481293,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006713,
+          "lon": 121.470617,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.05072,
+          "lon": 121.525038,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.011637,
+          "lon": 121.46461,
+          "speed_kmh": 34.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997733,
+          "lon": 121.494313,
+          "speed_kmh": 21.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.004385,
+          "lon": 121.496533,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.064992,
+          "lon": 121.565743,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.998025,
+          "lon": 121.494785,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03673,
+          "lon": 121.506852,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051527,
+          "lon": 121.55714,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013412,
+          "lon": 121.460937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:04+08:00"
         }
       ]
     },
@@ -656,28 +2898,124 @@
       "offset_s": 48.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014092,
-          "lon": 121.467584,
-          "speed_kmh": 23.4,
+          "bus_id": "266-U5",
+          "lat": 25.01299,
+          "lon": 121.456218,
+          "speed_kmh": 33.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:48+08:00"
+          "timestamp": "2026-12-17T22:03:07+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025783,
-          "lon": 121.489452,
-          "speed_kmh": 28.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.043565,
+          "lon": 121.522963,
+          "speed_kmh": 2.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:48+08:00"
+          "timestamp": "2026-12-17T22:03:07+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041078,
-          "lon": 121.506706,
-          "speed_kmh": 21.1,
+          "bus_id": "EAL-0077",
+          "lat": 25.06168,
+          "lon": 121.566428,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:48+08:00"
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.997757,
+          "lon": 121.481293,
+          "speed_kmh": 20.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006713,
+          "lon": 121.470617,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.05072,
+          "lon": 121.525038,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.011637,
+          "lon": 121.46461,
+          "speed_kmh": 34.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.997733,
+          "lon": 121.494313,
+          "speed_kmh": 21.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.004385,
+          "lon": 121.496533,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.064992,
+          "lon": 121.565743,
+          "speed_kmh": 31.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.998025,
+          "lon": 121.494785,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03673,
+          "lon": 121.506852,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051527,
+          "lon": 121.55714,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013412,
+          "lon": 121.460937,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:07+08:00"
         }
       ]
     },
@@ -686,28 +3024,124 @@
       "offset_s": 51.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014109,
-          "lon": 121.467618,
-          "speed_kmh": 4.7,
+          "bus_id": "266-U5",
+          "lat": 25.01299,
+          "lon": 121.456218,
+          "speed_kmh": 33.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:51+08:00"
+          "timestamp": "2026-12-17T22:03:11+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025888,
-          "lon": 121.489598,
-          "speed_kmh": 22.6,
+          "bus_id": "EAL-0072",
+          "lat": 25.043565,
+          "lon": 121.522963,
+          "speed_kmh": 2.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:51+08:00"
+          "timestamp": "2026-12-17T22:03:11+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041105,
-          "lon": 121.506729,
-          "speed_kmh": 4.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.06168,
+          "lon": 121.566428,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:51+08:00"
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.997488,
+          "lon": 121.481295,
+          "speed_kmh": 6.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006713,
+          "lon": 121.470617,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051265,
+          "lon": 121.52507,
+          "speed_kmh": 24.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.011298,
+          "lon": 121.464798,
+          "speed_kmh": 33.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99788,
+          "lon": 121.494572,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.004385,
+          "lon": 121.496533,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.065313,
+          "lon": 121.565663,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.998025,
+          "lon": 121.494785,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03673,
+          "lon": 121.506852,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051502,
+          "lon": 121.558118,
+          "speed_kmh": 43.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013658,
+          "lon": 121.461133,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:11+08:00"
         }
       ]
     },
@@ -716,28 +3150,124 @@
       "offset_s": 54.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014212,
-          "lon": 121.467823,
-          "speed_kmh": 28.4,
+          "bus_id": "266-U5",
+          "lat": 25.01299,
+          "lon": 121.456218,
+          "speed_kmh": 33.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:54+08:00"
+          "timestamp": "2026-12-17T22:03:14+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.025983,
-          "lon": 121.489729,
-          "speed_kmh": 20.3,
+          "bus_id": "EAL-0072",
+          "lat": 25.043565,
+          "lon": 121.522963,
+          "speed_kmh": 2.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:54+08:00"
+          "timestamp": "2026-12-17T22:03:14+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041186,
-          "lon": 121.5068,
-          "speed_kmh": 13.9,
+          "bus_id": "EAL-0077",
+          "lat": 25.06168,
+          "lon": 121.566428,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:54+08:00"
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.997488,
+          "lon": 121.481295,
+          "speed_kmh": 6.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006713,
+          "lon": 121.470617,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051265,
+          "lon": 121.52507,
+          "speed_kmh": 24.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.011298,
+          "lon": 121.464798,
+          "speed_kmh": 33.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99788,
+          "lon": 121.494572,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.004385,
+          "lon": 121.496533,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.065313,
+          "lon": 121.565663,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.565132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 24.998025,
+          "lon": 121.494785,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03673,
+          "lon": 121.506852,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051502,
+          "lon": 121.558118,
+          "speed_kmh": 43.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013658,
+          "lon": 121.461133,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:03:14+08:00"
         }
       ]
     },
@@ -746,28 +3276,124 @@
       "offset_s": 57.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014298,
-          "lon": 121.467996,
-          "speed_kmh": 23.9,
+          "bus_id": "266-U5",
+          "lat": 25.011507,
+          "lon": 121.455287,
+          "speed_kmh": 4.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:57+08:00"
+          "timestamp": "2026-12-17T22:04:01+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026099,
-          "lon": 121.489891,
-          "speed_kmh": 24.9,
+          "bus_id": "EAL-0072",
+          "lat": 25.044502,
+          "lon": 121.523222,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:57+08:00"
+          "timestamp": "2026-12-17T22:04:01+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041302,
-          "lon": 121.506902,
-          "speed_kmh": 19.7,
+          "bus_id": "EAL-0077",
+          "lat": 25.063035,
+          "lon": 121.566065,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:00:57+08:00"
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.99593,
+          "lon": 121.481062,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006488,
+          "lon": 121.471573,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051625,
+          "lon": 121.525232,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.010118,
+          "lon": 121.465423,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99939,
+          "lon": 121.496278,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00945,
+          "lon": 121.495483,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.06586,
+          "lon": 121.565575,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000467,
+          "lon": 121.496818,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03676,
+          "lon": 121.506823,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051468,
+          "lon": 121.560882,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013667,
+          "lon": 121.46113,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:01+08:00"
         }
       ]
     },
@@ -776,28 +3402,124 @@
       "offset_s": 60.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014388,
-          "lon": 121.468175,
-          "speed_kmh": 24.7,
+          "bus_id": "266-U5",
+          "lat": 25.011507,
+          "lon": 121.455287,
+          "speed_kmh": 4.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:00+08:00"
+          "timestamp": "2026-12-17T22:04:04+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026206,
-          "lon": 121.490039,
-          "speed_kmh": 22.9,
+          "bus_id": "EAL-0072",
+          "lat": 25.044502,
+          "lon": 121.523222,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:00+08:00"
+          "timestamp": "2026-12-17T22:04:04+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.04144,
-          "lon": 121.507022,
-          "speed_kmh": 23.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.063035,
+          "lon": 121.566065,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:00+08:00"
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.99593,
+          "lon": 121.481062,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006488,
+          "lon": 121.471573,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051625,
+          "lon": 121.525232,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.010118,
+          "lon": 121.465423,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99939,
+          "lon": 121.496278,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00945,
+          "lon": 121.495483,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.06586,
+          "lon": 121.565575,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000467,
+          "lon": 121.496818,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03676,
+          "lon": 121.506823,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051468,
+          "lon": 121.560882,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013667,
+          "lon": 121.46113,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:04+08:00"
         }
       ]
     },
@@ -806,28 +3528,124 @@
       "offset_s": 63.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014466,
-          "lon": 121.468333,
-          "speed_kmh": 21.8,
+          "bus_id": "266-U5",
+          "lat": 25.011507,
+          "lon": 121.455287,
+          "speed_kmh": 4.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:03+08:00"
+          "timestamp": "2026-12-17T22:04:07+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026294,
-          "lon": 121.490162,
-          "speed_kmh": 19.0,
+          "bus_id": "EAL-0072",
+          "lat": 25.044502,
+          "lon": 121.523222,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:03+08:00"
+          "timestamp": "2026-12-17T22:04:07+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041554,
-          "lon": 121.507123,
-          "speed_kmh": 19.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.063035,
+          "lon": 121.566065,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:03+08:00"
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.99593,
+          "lon": 121.481062,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006488,
+          "lon": 121.471573,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051625,
+          "lon": 121.525232,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.010118,
+          "lon": 121.465423,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99939,
+          "lon": 121.496278,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00945,
+          "lon": 121.495483,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.06586,
+          "lon": 121.565575,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000467,
+          "lon": 121.496818,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03676,
+          "lon": 121.506823,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051468,
+          "lon": 121.560882,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013667,
+          "lon": 121.46113,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:07+08:00"
         }
       ]
     },
@@ -836,28 +3654,124 @@
       "offset_s": 66.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014531,
-          "lon": 121.468463,
-          "speed_kmh": 17.9,
+          "bus_id": "266-U5",
+          "lat": 25.011507,
+          "lon": 121.455287,
+          "speed_kmh": 4.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:06+08:00"
+          "timestamp": "2026-12-17T22:04:11+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026384,
-          "lon": 121.490286,
-          "speed_kmh": 19.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.044502,
+          "lon": 121.523222,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:06+08:00"
+          "timestamp": "2026-12-17T22:04:11+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041726,
-          "lon": 121.507273,
-          "speed_kmh": 29.2,
+          "bus_id": "EAL-0077",
+          "lat": 25.063035,
+          "lon": 121.566065,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:06+08:00"
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.99593,
+          "lon": 121.481062,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006488,
+          "lon": 121.471573,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051625,
+          "lon": 121.525232,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.010118,
+          "lon": 121.465423,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 24.99939,
+          "lon": 121.496278,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00945,
+          "lon": 121.495483,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.06586,
+          "lon": 121.565575,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000467,
+          "lon": 121.496818,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03676,
+          "lon": 121.506823,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051468,
+          "lon": 121.560882,
+          "speed_kmh": 30.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013667,
+          "lon": 121.46113,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:11+08:00"
         }
       ]
     },
@@ -866,28 +3780,124 @@
       "offset_s": 69.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014547,
-          "lon": 121.468494,
-          "speed_kmh": 4.3,
+          "bus_id": "266-U5",
+          "lat": 25.011507,
+          "lon": 121.455287,
+          "speed_kmh": 4.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:09+08:00"
+          "timestamp": "2026-12-17T22:04:14+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026388,
-          "lon": 121.490293,
-          "speed_kmh": 1.0,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:01:09+08:00"
+          "bus_id": "EAL-0072",
+          "lat": 25.044502,
+          "lon": 121.523222,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.041851,
-          "lon": 121.507382,
-          "speed_kmh": 21.3,
+          "bus_id": "EAL-0077",
+          "lat": 25.063035,
+          "lon": 121.566065,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:09+08:00"
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995613,
+          "lon": 121.481073,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006488,
+          "lon": 121.471573,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051627,
+          "lon": 121.525235,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.010118,
+          "lon": 121.465423,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.0003,
+          "lon": 121.496788,
+          "speed_kmh": 14.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.00945,
+          "lon": 121.495483,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.06586,
+          "lon": 121.565575,
+          "speed_kmh": 9.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000467,
+          "lon": 121.496818,
+          "speed_kmh": 8.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.03676,
+          "lon": 121.506823,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051368,
+          "lon": 121.56203,
+          "speed_kmh": 43.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013668,
+          "lon": 121.461132,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:04:14+08:00"
         }
       ]
     },
@@ -896,28 +3906,124 @@
       "offset_s": 72.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014615,
-          "lon": 121.46863,
-          "speed_kmh": 18.8,
+          "bus_id": "266-U5",
+          "lat": 25.011267,
+          "lon": 121.456648,
+          "speed_kmh": 29.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:12+08:00"
+          "timestamp": "2026-12-17T22:05:01+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026483,
-          "lon": 121.490424,
-          "speed_kmh": 20.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.045677,
+          "lon": 121.523603,
+          "speed_kmh": 33.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:12+08:00"
+          "timestamp": "2026-12-17T22:05:01+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042018,
-          "lon": 121.507529,
-          "speed_kmh": 28.5,
+          "bus_id": "EAL-0077",
+          "lat": 25.06303,
+          "lon": 121.566022,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:12+08:00"
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995585,
+          "lon": 121.481047,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.006483,
+          "lon": 121.471577,
+          "speed_kmh": 1.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051627,
+          "lon": 121.525227,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.009392,
+          "lon": 121.4652,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.000427,
+          "lon": 121.496758,
+          "speed_kmh": 4.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.013462,
+          "lon": 121.495562,
+          "speed_kmh": 38.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.067575,
+          "lon": 121.565757,
+          "speed_kmh": 23.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.000943,
+          "lon": 121.497058,
+          "speed_kmh": 15.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.036753,
+          "lon": 121.506797,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051285,
+          "lon": 121.565188,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013968,
+          "lon": 121.461362,
+          "speed_kmh": 7.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:01+08:00"
         }
       ]
     },
@@ -926,28 +4032,124 @@
       "offset_s": 75.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.01468,
-          "lon": 121.468761,
-          "speed_kmh": 18.1,
+          "bus_id": "266-U5",
+          "lat": 25.01088,
+          "lon": 121.456923,
+          "speed_kmh": 11.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:15+08:00"
+          "timestamp": "2026-12-17T22:05:04+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.02659,
-          "lon": 121.490573,
-          "speed_kmh": 23.1,
+          "bus_id": "EAL-0072",
+          "lat": 25.046788,
+          "lon": 121.524038,
+          "speed_kmh": 6.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:15+08:00"
+          "timestamp": "2026-12-17T22:05:04+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042136,
-          "lon": 121.507667,
-          "speed_kmh": 23.3,
+          "bus_id": "EAL-0077",
+          "lat": 25.063077,
+          "lon": 121.566102,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:15+08:00"
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995585,
+          "lon": 121.481047,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.00649,
+          "lon": 121.471575,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051627,
+          "lon": 121.525227,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.008912,
+          "lon": 121.464973,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.000947,
+          "lon": 121.497113,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.015425,
+          "lon": 121.495593,
+          "speed_kmh": 40.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.067835,
+          "lon": 121.566795,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.001297,
+          "lon": 121.496933,
+          "speed_kmh": 26.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.037597,
+          "lon": 121.5071,
+          "speed_kmh": 32.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051285,
+          "lon": 121.565188,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013968,
+          "lon": 121.461362,
+          "speed_kmh": 7.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:04+08:00"
         }
       ]
     },
@@ -956,28 +4158,124 @@
       "offset_s": 78.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014768,
-          "lon": 121.468937,
-          "speed_kmh": 24.3,
+          "bus_id": "266-U5",
+          "lat": 25.01088,
+          "lon": 121.456923,
+          "speed_kmh": 11.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:18+08:00"
+          "timestamp": "2026-12-17T22:05:07+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.02669,
-          "lon": 121.490712,
-          "speed_kmh": 21.4,
+          "bus_id": "EAL-0072",
+          "lat": 25.046788,
+          "lon": 121.524038,
+          "speed_kmh": 6.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:18+08:00"
+          "timestamp": "2026-12-17T22:05:07+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042246,
-          "lon": 121.507875,
-          "speed_kmh": 29.2,
+          "bus_id": "EAL-0077",
+          "lat": 25.063077,
+          "lon": 121.566102,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:18+08:00"
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995585,
+          "lon": 121.481047,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.00649,
+          "lon": 121.471575,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051627,
+          "lon": 121.525227,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.008912,
+          "lon": 121.464973,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.000947,
+          "lon": 121.497113,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.015425,
+          "lon": 121.495593,
+          "speed_kmh": 40.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.067835,
+          "lon": 121.566795,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.001297,
+          "lon": 121.496933,
+          "speed_kmh": 26.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.037597,
+          "lon": 121.5071,
+          "speed_kmh": 32.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051285,
+          "lon": 121.565188,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013968,
+          "lon": 121.461362,
+          "speed_kmh": 7.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:07+08:00"
         }
       ]
     },
@@ -986,28 +4284,124 @@
       "offset_s": 81.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014851,
-          "lon": 121.469102,
-          "speed_kmh": 22.8,
+          "bus_id": "266-U5",
+          "lat": 25.01088,
+          "lon": 121.456923,
+          "speed_kmh": 11.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:21+08:00"
+          "timestamp": "2026-12-17T22:05:10+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026812,
-          "lon": 121.490882,
-          "speed_kmh": 26.2,
+          "bus_id": "EAL-0072",
+          "lat": 25.046788,
+          "lon": 121.524038,
+          "speed_kmh": 6.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:21+08:00"
+          "timestamp": "2026-12-17T22:05:10+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042327,
-          "lon": 121.508028,
-          "speed_kmh": 21.4,
+          "bus_id": "EAL-0077",
+          "lat": 25.063077,
+          "lon": 121.566102,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:21+08:00"
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995585,
+          "lon": 121.481047,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.00649,
+          "lon": 121.471575,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051627,
+          "lon": 121.525227,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.008912,
+          "lon": 121.464973,
+          "speed_kmh": 28.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.000947,
+          "lon": 121.497113,
+          "speed_kmh": 11.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.015425,
+          "lon": 121.495593,
+          "speed_kmh": 40.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.067835,
+          "lon": 121.566795,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.001297,
+          "lon": 121.496933,
+          "speed_kmh": 26.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.037597,
+          "lon": 121.5071,
+          "speed_kmh": 32.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051285,
+          "lon": 121.565188,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.013968,
+          "lon": 121.461362,
+          "speed_kmh": 7.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:10+08:00"
         }
       ]
     },
@@ -1016,28 +4410,124 @@
       "offset_s": 84.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014871,
-          "lon": 121.469141,
-          "speed_kmh": 5.4,
+          "bus_id": "266-U5",
+          "lat": 25.01088,
+          "lon": 121.456923,
+          "speed_kmh": 11.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:24+08:00"
+          "timestamp": "2026-12-17T22:05:14+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.026917,
-          "lon": 121.491028,
-          "speed_kmh": 22.6,
+          "bus_id": "EAL-0072",
+          "lat": 25.046788,
+          "lon": 121.524038,
+          "speed_kmh": 6.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:24+08:00"
+          "timestamp": "2026-12-17T22:05:14+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042403,
-          "lon": 121.508169,
-          "speed_kmh": 19.8,
+          "bus_id": "EAL-0077",
+          "lat": 25.063077,
+          "lon": 121.566102,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:24+08:00"
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0085",
+          "lat": 24.995573,
+          "lon": 121.481062,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0091",
+          "lat": 25.00649,
+          "lon": 121.471575,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0092",
+          "lat": 25.051628,
+          "lon": 121.525223,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0099",
+          "lat": 25.00856,
+          "lon": 121.465413,
+          "speed_kmh": 29.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-0237",
+          "lat": 25.00098,
+          "lon": 121.49706,
+          "speed_kmh": 6.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1158",
+          "lat": 25.015425,
+          "lon": 121.495593,
+          "speed_kmh": 40.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1170",
+          "lat": 25.067835,
+          "lon": 121.566795,
+          "speed_kmh": 12.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1173",
+          "lat": 25.001297,
+          "lon": 121.496933,
+          "speed_kmh": 26.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-1289",
+          "lat": 25.037597,
+          "lon": 121.5071,
+          "speed_kmh": 32.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-2268",
+          "lat": 25.051295,
+          "lon": 121.565202,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
+        },
+        {
+          "bus_id": "EAL-3132",
+          "lat": 25.01403,
+          "lon": 121.461413,
+          "speed_kmh": 0.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:05:14+08:00"
         }
       ]
     },
@@ -1046,1828 +4536,124 @@
       "offset_s": 87.0,
       "buses": [
         {
-          "bus_id": "307-A",
-          "lat": 25.014892,
-          "lon": 121.469184,
-          "speed_kmh": 5.9,
+          "bus_id": "266-U5",
+          "lat": 25.009853,
+          "lon": 121.457858,
+          "speed_kmh": 2.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:27+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.02702,
-          "lon": 121.491171,
-          "speed_kmh": 22.1,
+          "bus_id": "EAL-0072",
+          "lat": 25.047495,
+          "lon": 121.524188,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:27+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.04241,
-          "lon": 121.508184,
-          "speed_kmh": 2.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:01:27+08:00"
-        }
-      ]
-    },
-    {
-      "index": 30,
-      "offset_s": 90.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.014976,
-          "lon": 121.469351,
-          "speed_kmh": 23.1,
+          "bus_id": "EAL-0077",
+          "lat": 25.064447,
+          "lon": 121.565828,
+          "speed_kmh": 31.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:30+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027125,
-          "lon": 121.491316,
-          "speed_kmh": 22.4,
+          "bus_id": "EAL-0085",
+          "lat": 24.995592,
+          "lon": 121.482977,
+          "speed_kmh": 18.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:30+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042521,
-          "lon": 121.508392,
-          "speed_kmh": 29.1,
+          "bus_id": "EAL-0091",
+          "lat": 25.006237,
+          "lon": 121.473207,
+          "speed_kmh": 1.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:30+08:00"
-        }
-      ]
-    },
-    {
-      "index": 31,
-      "offset_s": 93.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.014997,
-          "lon": 121.469395,
-          "speed_kmh": 6.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:33+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027258,
-          "lon": 121.491502,
-          "speed_kmh": 28.6,
+          "bus_id": "EAL-0092",
+          "lat": 25.051945,
+          "lon": 121.52536,
+          "speed_kmh": 15.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:33+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042603,
-          "lon": 121.508548,
-          "speed_kmh": 21.8,
+          "bus_id": "EAL-0099",
+          "lat": 25.008035,
+          "lon": 121.466885,
+          "speed_kmh": 30.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:33+08:00"
-        }
-      ]
-    },
-    {
-      "index": 32,
-      "offset_s": 96.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015069,
-          "lon": 121.469539,
-          "speed_kmh": 19.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:36+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027259,
-          "lon": 121.491502,
-          "speed_kmh": 0.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:01:36+08:00"
+          "bus_id": "EAL-0237",
+          "lat": 25.003937,
+          "lon": 121.496617,
+          "speed_kmh": 41.0,
+          "status": "in_service",
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042699,
-          "lon": 121.508728,
-          "speed_kmh": 25.3,
+          "bus_id": "EAL-1158",
+          "lat": 25.019073,
+          "lon": 121.497183,
+          "speed_kmh": 36.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:36+08:00"
-        }
-      ]
-    },
-    {
-      "index": 33,
-      "offset_s": 99.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015166,
-          "lon": 121.469731,
-          "speed_kmh": 26.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:39+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027378,
-          "lon": 121.491669,
-          "speed_kmh": 25.7,
+          "bus_id": "EAL-1170",
+          "lat": 25.067523,
+          "lon": 121.566968,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:39+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.042779,
-          "lon": 121.508878,
-          "speed_kmh": 21.0,
+          "bus_id": "EAL-1171",
+          "lat": 25.066145,
+          "lon": 121.56513,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:01:39+08:00"
-        }
-      ]
-    },
-    {
-      "index": 34,
-      "offset_s": 102.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015252,
-          "lon": 121.469904,
-          "speed_kmh": 23.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:42+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027474,
-          "lon": 121.491802,
-          "speed_kmh": 20.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:42+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.042877,
-          "lon": 121.509062,
-          "speed_kmh": 25.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:42+08:00"
-        }
-      ]
-    },
-    {
-      "index": 35,
-      "offset_s": 105.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015327,
-          "lon": 121.470055,
-          "speed_kmh": 20.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:45+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.027475,
-          "lon": 121.491804,
-          "speed_kmh": 0.3,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:01:45+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.042965,
-          "lon": 121.509229,
-          "speed_kmh": 23.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:45+08:00"
-        }
-      ]
-    },
-    {
-      "index": 36,
-      "offset_s": 108.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01542,
-          "lon": 121.47024,
-          "speed_kmh": 25.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:48+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.027497,
-          "lon": 121.491833,
-          "speed_kmh": 4.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:48+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043064,
-          "lon": 121.509414,
-          "speed_kmh": 25.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:48+08:00"
-        }
-      ]
-    },
-    {
-      "index": 37,
-      "offset_s": 111.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015505,
-          "lon": 121.47041,
-          "speed_kmh": 23.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:51+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.027568,
-          "lon": 121.491933,
-          "speed_kmh": 15.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:51+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043075,
-          "lon": 121.509436,
-          "speed_kmh": 3.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:51+08:00"
-        }
-      ]
-    },
-    {
-      "index": 38,
-      "offset_s": 114.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015598,
-          "lon": 121.470597,
-          "speed_kmh": 25.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:54+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.027674,
-          "lon": 121.492079,
-          "speed_kmh": 22.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:54+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043167,
-          "lon": 121.509608,
-          "speed_kmh": 24.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:54+08:00"
-        }
-      ]
-    },
-    {
-      "index": 39,
-      "offset_s": 117.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015659,
-          "lon": 121.470718,
-          "speed_kmh": 16.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:57+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.02769,
-          "lon": 121.492102,
-          "speed_kmh": 3.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:57+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043239,
-          "lon": 121.509744,
-          "speed_kmh": 19.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:01:57+08:00"
-        }
-      ]
-    },
-    {
-      "index": 40,
-      "offset_s": 120.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015753,
-          "lon": 121.470906,
+          "bus_id": "EAL-1173",
+          "lat": 25.00294,
+          "lon": 121.496767,
           "speed_kmh": 26.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:02:00+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-B",
-          "lat": 25.027816,
-          "lon": 121.492278,
-          "speed_kmh": 27.2,
+          "bus_id": "EAL-1289",
+          "lat": 25.041333,
+          "lon": 121.508208,
+          "speed_kmh": 34.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:02:00+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.043321,
-          "lon": 121.509899,
-          "speed_kmh": 21.8,
+          "bus_id": "EAL-2268",
+          "lat": 25.0513,
+          "lon": 121.565238,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:02:00+08:00"
-        }
-      ]
-    },
-    {
-      "index": 41,
-      "offset_s": 123.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015848,
-          "lon": 121.471097,
-          "speed_kmh": 26.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:03+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.027924,
-          "lon": 121.492427,
-          "speed_kmh": 23.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:03+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043374,
-          "lon": 121.509998,
-          "speed_kmh": 13.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:03+08:00"
-        }
-      ]
-    },
-    {
-      "index": 42,
-      "offset_s": 126.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.015947,
-          "lon": 121.471295,
-          "speed_kmh": 27.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:06+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028016,
-          "lon": 121.492555,
-          "speed_kmh": 19.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:06+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043466,
-          "lon": 121.510171,
-          "speed_kmh": 24.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:06+08:00"
-        }
-      ]
-    },
-    {
-      "index": 43,
-      "offset_s": 129.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01603,
-          "lon": 121.47146,
-          "speed_kmh": 22.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:09+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028129,
-          "lon": 121.492712,
-          "speed_kmh": 24.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:09+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043555,
-          "lon": 121.510339,
-          "speed_kmh": 23.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:09+08:00"
-        }
-      ]
-    },
-    {
-      "index": 44,
-      "offset_s": 132.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016086,
-          "lon": 121.471573,
-          "speed_kmh": 15.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:12+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028139,
-          "lon": 121.492727,
-          "speed_kmh": 2.3,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:12+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043655,
-          "lon": 121.510526,
-          "speed_kmh": 26.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:12+08:00"
-        }
-      ]
-    },
-    {
-      "index": 45,
-      "offset_s": 135.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.0161,
-          "lon": 121.471601,
-          "speed_kmh": 3.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:15+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028268,
-          "lon": 121.492906,
-          "speed_kmh": 27.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:15+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043746,
-          "lon": 121.510699,
-          "speed_kmh": 24.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:15+08:00"
-        }
-      ]
-    },
-    {
-      "index": 46,
-      "offset_s": 138.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016171,
-          "lon": 121.471742,
-          "speed_kmh": 19.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:18+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028376,
-          "lon": 121.493055,
-          "speed_kmh": 23.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:18+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043834,
-          "lon": 121.510863,
-          "speed_kmh": 23.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:18+08:00"
-        }
-      ]
-    },
-    {
-      "index": 47,
-      "offset_s": 141.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016259,
-          "lon": 121.471918,
-          "speed_kmh": 24.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:21+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028507,
-          "lon": 121.493238,
-          "speed_kmh": 28.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:21+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043884,
-          "lon": 121.510957,
-          "speed_kmh": 13.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:21+08:00"
-        }
-      ]
-    },
-    {
-      "index": 48,
-      "offset_s": 144.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016333,
-          "lon": 121.472065,
-          "speed_kmh": 20.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:24+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028519,
-          "lon": 121.493255,
-          "speed_kmh": 2.6,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:24+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.043957,
-          "lon": 121.511096,
-          "speed_kmh": 19.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:24+08:00"
-        }
-      ]
-    },
-    {
-      "index": 49,
-      "offset_s": 147.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016421,
-          "lon": 121.472242,
-          "speed_kmh": 24.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:27+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028621,
-          "lon": 121.493396,
-          "speed_kmh": 21.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:27+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044041,
-          "lon": 121.511254,
-          "speed_kmh": 22.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:27+08:00"
-        }
-      ]
-    },
-    {
-      "index": 50,
-      "offset_s": 150.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016472,
-          "lon": 121.472344,
-          "speed_kmh": 14.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:30+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.02873,
-          "lon": 121.493547,
-          "speed_kmh": 23.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:30+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044047,
-          "lon": 121.511264,
-          "speed_kmh": 1.4,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:30+08:00"
-        }
-      ]
-    },
-    {
-      "index": 51,
-      "offset_s": 153.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016476,
-          "lon": 121.472352,
-          "speed_kmh": 1.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:33+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028825,
-          "lon": 121.493679,
-          "speed_kmh": 20.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:33+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044123,
-          "lon": 121.511408,
-          "speed_kmh": 20.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:33+08:00"
-        }
-      ]
-    },
-    {
-      "index": 52,
-      "offset_s": 156.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01655,
-          "lon": 121.472501,
-          "speed_kmh": 20.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:36+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.028953,
-          "lon": 121.493858,
-          "speed_kmh": 27.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:36+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044221,
-          "lon": 121.511593,
-          "speed_kmh": 25.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:36+08:00"
-        }
-      ]
-    },
-    {
-      "index": 53,
-      "offset_s": 159.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016628,
-          "lon": 121.472655,
-          "speed_kmh": 21.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:39+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.02904,
-          "lon": 121.493979,
-          "speed_kmh": 18.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:39+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044289,
-          "lon": 121.51172,
-          "speed_kmh": 17.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:39+08:00"
-        }
-      ]
-    },
-    {
-      "index": 54,
-      "offset_s": 162.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01669,
-          "lon": 121.472779,
-          "speed_kmh": 17.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:42+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029172,
-          "lon": 121.494163,
-          "speed_kmh": 28.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:42+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044365,
-          "lon": 121.511863,
-          "speed_kmh": 20.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:42+08:00"
-        }
-      ]
-    },
-    {
-      "index": 55,
-      "offset_s": 165.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016759,
-          "lon": 121.472919,
-          "speed_kmh": 19.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:45+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.02918,
-          "lon": 121.494173,
-          "speed_kmh": 1.6,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:45+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044379,
-          "lon": 121.511889,
-          "speed_kmh": 3.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:45+08:00"
-        }
-      ]
-    },
-    {
-      "index": 56,
-      "offset_s": 168.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016823,
-          "lon": 121.473046,
-          "speed_kmh": 17.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:48+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029277,
-          "lon": 121.494308,
-          "speed_kmh": 20.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:48+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044447,
-          "lon": 121.512018,
-          "speed_kmh": 18.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:48+08:00"
-        }
-      ]
-    },
-    {
-      "index": 57,
-      "offset_s": 171.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.016936,
-          "lon": 121.473273,
-          "speed_kmh": 31.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:51+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029396,
-          "lon": 121.494474,
-          "speed_kmh": 25.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:51+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.0445,
-          "lon": 121.512118,
-          "speed_kmh": 14.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:51+08:00"
-        }
-      ]
-    },
-    {
-      "index": 58,
-      "offset_s": 174.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017005,
-          "lon": 121.47341,
-          "speed_kmh": 19.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:54+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029507,
-          "lon": 121.494628,
-          "speed_kmh": 23.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:54+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044515,
-          "lon": 121.512146,
-          "speed_kmh": 3.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:54+08:00"
-        }
-      ]
-    },
-    {
-      "index": 59,
-      "offset_s": 177.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017007,
-          "lon": 121.473413,
-          "speed_kmh": 0.4,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:02:57+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029634,
-          "lon": 121.494804,
-          "speed_kmh": 27.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:57+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044602,
-          "lon": 121.51231,
-          "speed_kmh": 23.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:02:57+08:00"
-        }
-      ]
-    },
-    {
-      "index": 60,
-      "offset_s": 180.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017065,
-          "lon": 121.473531,
-          "speed_kmh": 16.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:00+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029644,
-          "lon": 121.494818,
-          "speed_kmh": 2.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:03:00+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044687,
-          "lon": 121.51247,
-          "speed_kmh": 22.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:00+08:00"
-        }
-      ]
-    },
-    {
-      "index": 61,
-      "offset_s": 183.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017149,
-          "lon": 121.473699,
-          "speed_kmh": 23.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:03+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029775,
-          "lon": 121.495001,
-          "speed_kmh": 28.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:03+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.0447,
-          "lon": 121.512494,
-          "speed_kmh": 3.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:03+08:00"
-        }
-      ]
-    },
-    {
-      "index": 62,
-      "offset_s": 186.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017233,
-          "lon": 121.473866,
-          "speed_kmh": 23.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:06+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029869,
-          "lon": 121.49513,
-          "speed_kmh": 20.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:06+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044794,
-          "lon": 121.512671,
-          "speed_kmh": 24.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:06+08:00"
-        }
-      ]
-    },
-    {
-      "index": 63,
-      "offset_s": 189.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017334,
-          "lon": 121.474069,
-          "speed_kmh": 28.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:09+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.029963,
-          "lon": 121.495262,
-          "speed_kmh": 20.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:09+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044878,
-          "lon": 121.51283,
-          "speed_kmh": 22.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:09+08:00"
-        }
-      ]
-    },
-    {
-      "index": 64,
-      "offset_s": 192.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017422,
-          "lon": 121.474245,
-          "speed_kmh": 24.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:12+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030064,
-          "lon": 121.495402,
-          "speed_kmh": 21.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:12+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.044963,
-          "lon": 121.51299,
-          "speed_kmh": 22.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:12+08:00"
-        }
-      ]
-    },
-    {
-      "index": 65,
-      "offset_s": 195.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017435,
-          "lon": 121.47427,
-          "speed_kmh": 3.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:15+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030158,
-          "lon": 121.495532,
-          "speed_kmh": 20.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:15+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045044,
-          "lon": 121.513142,
-          "speed_kmh": 21.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:15+08:00"
-        }
-      ]
-    },
-    {
-      "index": 66,
-      "offset_s": 198.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017491,
-          "lon": 121.474382,
-          "speed_kmh": 15.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:18+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030253,
-          "lon": 121.495664,
-          "speed_kmh": 20.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:18+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045156,
-          "lon": 121.513353,
-          "speed_kmh": 29.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:18+08:00"
-        }
-      ]
-    },
-    {
-      "index": 67,
-      "offset_s": 201.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017588,
-          "lon": 121.474576,
-          "speed_kmh": 26.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:21+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030364,
-          "lon": 121.49582,
-          "speed_kmh": 24.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:21+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045248,
-          "lon": 121.513526,
-          "speed_kmh": 24.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:21+08:00"
-        }
-      ]
-    },
-    {
-      "index": 68,
-      "offset_s": 204.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017674,
-          "lon": 121.474747,
-          "speed_kmh": 23.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:24+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030474,
-          "lon": 121.495972,
-          "speed_kmh": 23.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:24+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045309,
-          "lon": 121.513641,
-          "speed_kmh": 16.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:24+08:00"
-        }
-      ]
-    },
-    {
-      "index": 69,
-      "offset_s": 207.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017744,
-          "lon": 121.474888,
-          "speed_kmh": 19.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:27+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030607,
-          "lon": 121.496156,
-          "speed_kmh": 28.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:27+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045323,
-          "lon": 121.513667,
-          "speed_kmh": 3.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:27+08:00"
-        }
-      ]
-    },
-    {
-      "index": 70,
-      "offset_s": 210.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017762,
-          "lon": 121.474923,
-          "speed_kmh": 4.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:30+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030744,
-          "lon": 121.496347,
-          "speed_kmh": 29.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:30+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045404,
-          "lon": 121.513819,
-          "speed_kmh": 21.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:30+08:00"
-        }
-      ]
-    },
-    {
-      "index": 71,
-      "offset_s": 213.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017855,
-          "lon": 121.475109,
-          "speed_kmh": 25.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:33+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030844,
-          "lon": 121.496487,
-          "speed_kmh": 21.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:33+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045465,
-          "lon": 121.513934,
-          "speed_kmh": 16.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:33+08:00"
-        }
-      ]
-    },
-    {
-      "index": 72,
-      "offset_s": 216.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017941,
-          "lon": 121.475282,
-          "speed_kmh": 23.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:36+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030855,
-          "lon": 121.496502,
-          "speed_kmh": 2.3,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:03:36+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045485,
-          "lon": 121.513972,
-          "speed_kmh": 5.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:36+08:00"
-        }
-      ]
-    },
-    {
-      "index": 73,
-      "offset_s": 219.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.017982,
-          "lon": 121.475365,
-          "speed_kmh": 11.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:39+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.030943,
-          "lon": 121.496624,
-          "speed_kmh": 18.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:39+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045492,
-          "lon": 121.513984,
-          "speed_kmh": 1.7,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:03:39+08:00"
-        }
-      ]
-    },
-    {
-      "index": 74,
-      "offset_s": 222.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01809,
-          "lon": 121.475579,
-          "speed_kmh": 29.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:42+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031037,
-          "lon": 121.496754,
-          "speed_kmh": 20.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:42+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045498,
-          "lon": 121.513996,
-          "speed_kmh": 1.6,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:03:42+08:00"
-        }
-      ]
-    },
-    {
-      "index": 75,
-      "offset_s": 225.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018161,
-          "lon": 121.475721,
-          "speed_kmh": 19.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:45+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031042,
-          "lon": 121.496761,
-          "speed_kmh": 1.1,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:03:45+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045483,
-          "lon": 121.514171,
-          "speed_kmh": 21.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:45+08:00"
-        }
-      ]
-    },
-    {
-      "index": 76,
-      "offset_s": 228.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018237,
-          "lon": 121.475874,
-          "speed_kmh": 21.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:48+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031167,
-          "lon": 121.496936,
-          "speed_kmh": 26.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:48+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.04547,
-          "lon": 121.514304,
-          "speed_kmh": 16.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:48+08:00"
-        }
-      ]
-    },
-    {
-      "index": 77,
-      "offset_s": 231.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018302,
-          "lon": 121.476005,
-          "speed_kmh": 18.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:51+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031297,
-          "lon": 121.497116,
-          "speed_kmh": 27.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:51+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045465,
-          "lon": 121.51435,
-          "speed_kmh": 5.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:51+08:00"
-        }
-      ]
-    },
-    {
-      "index": 78,
-      "offset_s": 234.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01839,
-          "lon": 121.476181,
-          "speed_kmh": 24.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:54+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031382,
-          "lon": 121.497234,
-          "speed_kmh": 18.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:54+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.04545,
-          "lon": 121.514502,
-          "speed_kmh": 18.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:54+08:00"
-        }
-      ]
-    },
-    {
-      "index": 79,
-      "offset_s": 237.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018499,
-          "lon": 121.476397,
-          "speed_kmh": 29.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:57+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031477,
-          "lon": 121.497366,
-          "speed_kmh": 20.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:57+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045446,
-          "lon": 121.514538,
-          "speed_kmh": 4.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:03:57+08:00"
-        }
-      ]
-    },
-    {
-      "index": 80,
-      "offset_s": 240.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018569,
-          "lon": 121.476539,
-          "speed_kmh": 19.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:00+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031572,
-          "lon": 121.497499,
-          "speed_kmh": 20.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:00+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045432,
-          "lon": 121.514678,
-          "speed_kmh": 17.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:00+08:00"
-        }
-      ]
-    },
-    {
-      "index": 81,
-      "offset_s": 243.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018657,
-          "lon": 121.476714,
-          "speed_kmh": 24.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:03+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031583,
-          "lon": 121.497513,
-          "speed_kmh": 2.2,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:04:03+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045414,
-          "lon": 121.51486,
-          "speed_kmh": 22.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:03+08:00"
-        }
-      ]
-    },
-    {
-      "index": 82,
-      "offset_s": 246.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018713,
-          "lon": 121.476825,
-          "speed_kmh": 15.4,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:06+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031603,
-          "lon": 121.497541,
-          "speed_kmh": 4.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:06+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.04541,
-          "lon": 121.514903,
-          "speed_kmh": 5.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:06+08:00"
-        }
-      ]
-    },
-    {
-      "index": 83,
-      "offset_s": 249.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018723,
-          "lon": 121.476846,
-          "speed_kmh": 2.8,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:04:09+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031701,
-          "lon": 121.497677,
-          "speed_kmh": 21.0,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:09+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045407,
-          "lon": 121.514934,
-          "speed_kmh": 3.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:09+08:00"
-        }
-      ]
-    },
-    {
-      "index": 84,
-      "offset_s": 252.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01881,
-          "lon": 121.477021,
-          "speed_kmh": 24.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:12+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031711,
-          "lon": 121.497692,
-          "speed_kmh": 2.3,
-          "status": "at_stop",
-          "timestamp": "2026-12-17T08:04:12+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045402,
-          "lon": 121.514977,
-          "speed_kmh": 5.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:12+08:00"
-        }
-      ]
-    },
-    {
-      "index": 85,
-      "offset_s": 255.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018898,
-          "lon": 121.477197,
-          "speed_kmh": 24.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:15+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031843,
-          "lon": 121.497874,
-          "speed_kmh": 28.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:15+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045386,
-          "lon": 121.515142,
-          "speed_kmh": 20.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:15+08:00"
-        }
-      ]
-    },
-    {
-      "index": 86,
-      "offset_s": 258.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.018968,
-          "lon": 121.477337,
-          "speed_kmh": 19.3,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:18+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.031957,
-          "lon": 121.498033,
-          "speed_kmh": 24.5,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:18+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045367,
-          "lon": 121.515333,
-          "speed_kmh": 23.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:18+08:00"
-        }
-      ]
-    },
-    {
-      "index": 87,
-      "offset_s": 261.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.019037,
-          "lon": 121.477475,
-          "speed_kmh": 19.1,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:21+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.032039,
-          "lon": 121.498148,
-          "speed_kmh": 17.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:21+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.04535,
-          "lon": 121.515496,
-          "speed_kmh": 19.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:21+08:00"
-        }
-      ]
-    },
-    {
-      "index": 88,
-      "offset_s": 264.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.01905,
-          "lon": 121.477501,
-          "speed_kmh": 3.6,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:24+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.032123,
-          "lon": 121.498264,
-          "speed_kmh": 17.9,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:24+08:00"
-        },
-        {
-          "bus_id": "307-C",
-          "lat": 25.045331,
-          "lon": 121.515691,
-          "speed_kmh": 23.7,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:24+08:00"
-        }
-      ]
-    },
-    {
-      "index": 89,
-      "offset_s": 267.0,
-      "buses": [
-        {
-          "bus_id": "307-A",
-          "lat": 25.019145,
-          "lon": 121.477691,
-          "speed_kmh": 26.2,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:27+08:00"
-        },
-        {
-          "bus_id": "307-B",
-          "lat": 25.03222,
-          "lon": 121.498398,
-          "speed_kmh": 20.8,
-          "status": "in_service",
-          "timestamp": "2026-12-17T08:04:27+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         },
         {
-          "bus_id": "307-C",
-          "lat": 25.045308,
-          "lon": 121.515917,
-          "speed_kmh": 27.6,
+          "bus_id": "EAL-3132",
+          "lat": 25.014035,
+          "lon": 121.461413,
+          "speed_kmh": 0.0,
           "status": "in_service",
-          "timestamp": "2026-12-17T08:04:27+08:00"
+          "timestamp": "2026-12-17T22:06:00+08:00"
         }
       ]
     }

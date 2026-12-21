@@ -1,8 +1,8 @@
-[*] flooding http://127.0.0.1:52867/update for 2.0s with 20 workers ...
+[*] flooding http://127.0.0.1:60394/update for 2.0s with 20 workers ...
 
-    requests sent : 796  (395 req/s)
-    accepted      : 796
+    requests sent : 368  (178 req/s)
+    accepted      : 368
     throttled 429 : 0
     rejected      : 0
     errors        : 0
-    board latency : 32.0 ms -> 16.0 ms
+    board latency : 31.0 ms -> 0.0 ms

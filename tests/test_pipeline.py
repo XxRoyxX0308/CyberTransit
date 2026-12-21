@@ -68,3 +68,35 @@ def test_offroute_authenticated_request_rejected():
     off = destination_point((25.0417, 121.5436), 0.0, 300.0)
     d = _pipeline().evaluate(_req(_payload(lat=off[0], lon=off[1])))
     assert not d.ok and d.status == 422 and d.reason.startswith("off_route")
+
+
+def test_unauthenticated_flood_does_not_starve_buses_on_the_same_ip():
+    pipe = _pipeline()
+    flood = [pipe.evaluate(_req(_payload(), signed=False)).status for _ in range(100)]
+    assert flood.count(401) == SETTINGS.rate_limit_max_requests
+    assert flood.count(429) == 100 - SETTINGS.rate_limit_max_requests
+    assert pipe.evaluate(_req(_payload())).ok
+
+
+def test_many_buses_can_share_one_gateway():
+    pipe = _pipeline()
+    for _ in range(3):
+        for i in range(16):
+            assert pipe.evaluate(_req({**_payload(), "bus_id": f"bus-{i}"})).ok
+
+
+def test_one_bus_is_rate_limited_alone():
+    pipe = _pipeline()
+    n = SETTINGS.rate_limit_per_bus
+    got = [pipe.evaluate(_req(_payload())) for _ in range(n + 1)]
+    assert all(d.ok for d in got[:n])
+    assert got[n].status == 429 and got[n].reason == "bus_rate_limited"
+    assert pipe.evaluate(_req({**_payload(), "bus_id": "other"})).ok
+
+
+def test_stolen_credential_cannot_flood_by_inventing_buses():
+    pipe = _pipeline()
+    n = SETTINGS.rate_limit_per_gateway
+    got = [pipe.evaluate(_req({**_payload(), "bus_id": f"x{i}"})) for i in range(n + 20)]
+    assert sum(d.ok for d in got) == n
+    assert got[-1].reason == "gateway_rate_limited"

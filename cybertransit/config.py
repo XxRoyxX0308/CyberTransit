@@ -55,6 +55,7 @@ class Settings:
     route_name: str = "307"
     snapshot_path: Path = SNAPSHOT_PATH
     replay_interval_s: float = 3.0
+    bus_timeout_s: float = 90.0  # a bus silent for longer drops off the board
 
     # --- Server ---
     host: str = field(default_factory=lambda: _get("CYBERTRANSIT_HOST", "127.0.0.1"))
@@ -82,11 +83,25 @@ class Settings:
     kalman_gate_sigma: float = 4.0
 
     # --- Rate limiting defense ---
-    # Per-client (source IP) sliding window. Sized for the lab: the legitimate
-    # replayer drives all three buses from a single host (~12 requests / 10 s), so
-    # the budget sits above that but far below a flood (hundreds of requests / s).
-    rate_limit_max_requests: int = 30
+    # Sliding windows, all ``rate_limit_window_s`` long. Many buses can share one
+    # gateway IP, so who is counted depends on whether the request proves itself:
+    #   * unproven requests (bad token / signature) are counted per source IP;
+    #   * proven requests are counted per bus, so one bus cannot starve another;
+    #   * all proven requests from one IP share a ceiling, so a stolen credential
+    #     cannot flood by inventing bus IDs.
     rate_limit_window_s: float = 10.0
+    rate_limit_max_requests: int = 30
+    rate_limit_per_bus: int = 20
+    rate_limit_per_gateway: int = 150
+
+    # --- Motion timing (sampled feeds) ---
+    # Longest silence that may be used to explain a position change.
+    max_silence_s: float = 60.0
+    # Above this, reported (instant) and implied (average) speed are not directly
+    # comparable, so single mismatches are accumulated instead of rejected.
+    direct_speed_check_s: float = 5.0
+    # Accumulated "moving but claims to crawl" evidence that triggers a rejection.
+    speed_lie_limit: float = 5.0
 
     # --- Authentication defense ---
     api_token: str = field(

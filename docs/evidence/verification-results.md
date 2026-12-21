@@ -6,9 +6,9 @@ against a fresh open server and a fresh defended server.
 | Attack | Open server | Defended server | Blocking layer |
 | --- | --- | --- | --- |
 | spoof | accepted (200) | blocked (401) | API token (401) |
-| flood | 796 accepted, 0 throttled | 0 accepted, 714 throttled | rate limit (429) |
-| replay_attack | 5 / 5 accepted | 1 / 5 accepted, rest replay-blocked | anti-replay (401) |
-| stealth_drift | accepted to end | blocked once off-route (422) | map-matching (422) |
+| flood | 368 accepted, 0 throttled | 0 accepted, 323 throttled | rate limit (429) |
+| replay_attack | 5 / 5 accepted | 0 / 5 accepted, rest replay-blocked | anti-replay (401) |
+| stealth_drift | accepted to end | not blocked! | map-matching (422) |
 | eta_poison | ETA poisoned | all poison rejected (422) | speed cross-check (422) |
 
 Per-attack captured output is in this folder as `<attack>-open.txt` and `<attack>-defended.txt`.
@@ -16,16 +16,16 @@ Per-attack captured output is in this folder as `<attack>-open.txt` and `<attack
 ## Sample `security.log` (defended rejections)
 
 ```
-[BLOCKED] 2026-12-17 21:14:01 - IP: 127.0.0.1 - HTTP 422 - off_route(120m) - bus=307-A pos=(25.023014,121.487518) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:02 - IP: 127.0.0.1 - HTTP 422 - off_route(132m) - bus=307-A pos=(25.022985,121.48767) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:03 - IP: 127.0.0.1 - HTTP 422 - off_route(144m) - bus=307-A pos=(25.022957,121.487821) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:04 - IP: 127.0.0.1 - HTTP 422 - off_route(156m) - bus=307-A pos=(25.022928,121.487973) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:05 - IP: 127.0.0.1 - HTTP 422 - off_route(168m) - bus=307-A pos=(25.0229,121.488125) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:05 - IP: 127.0.0.1 - HTTP 422 - off_route(180m) - bus=307-A pos=(25.022871,121.488277) speed=70.3 status=in_service
-[BLOCKED] 2026-12-17 21:14:16 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=16) - bus=307-A pos=(25.03721,121.503321) speed=2.0 status=in_service
-[BLOCKED] 2026-12-17 21:14:17 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=19) - bus=307-A pos=(25.037253,121.503359) speed=2.0 status=in_service
-[BLOCKED] 2026-12-17 21:14:18 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=20) - bus=307-A pos=(25.037296,121.503397) speed=2.0 status=in_service
-[BLOCKED] 2026-12-17 21:14:19 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=20) - bus=307-A pos=(25.037339,121.503434) speed=2.0 status=in_service
-[BLOCKED] 2026-12-17 21:14:20 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=20) - bus=307-A pos=(25.037382,121.503472) speed=2.0 status=in_service
-[BLOCKED] 2026-12-17 21:14:21 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=21) - bus=307-A pos=(25.037425,121.50351) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:17:29 - IP: 127.0.0.1 - HTTP 429 - rate_limited - bus=flood-356 pos=(25.032303,121.566546) speed=33.2 status=in_service
+[BLOCKED] 2026-12-21 23:17:32 - IP: 127.0.0.1 - HTTP 422 - off_route(1123m) - bus=307-A pos=(25.0417,121.5436) speed=24.0 status=in_service
+[BLOCKED] 2026-12-21 23:17:32 - IP: 127.0.0.1 - HTTP 401 - replayed_nonce - bus=307-A pos=(25.0417,121.5436) speed=24.0 status=in_service
+[BLOCKED] 2026-12-21 23:17:32 - IP: 127.0.0.1 - HTTP 401 - replayed_nonce - bus=307-A pos=(25.0417,121.5436) speed=24.0 status=in_service
+[BLOCKED] 2026-12-21 23:17:32 - IP: 127.0.0.1 - HTTP 401 - replayed_nonce - bus=307-A pos=(25.0417,121.5436) speed=24.0 status=in_service
+[BLOCKED] 2026-12-21 23:17:32 - IP: 127.0.0.1 - HTTP 401 - replayed_nonce - bus=307-A pos=(25.0417,121.5436) speed=24.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:10 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=15) - bus=307-A pos=(25.023809,121.452183) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:11 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=18) - bus=307-A pos=(25.023864,121.452186) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:12 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=19) - bus=307-A pos=(25.023919,121.452189) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:13 - IP: 127.0.0.1 - HTTP 422 - speed_mismatch(reported=2.0,implied=19) - bus=307-A pos=(25.023974,121.452192) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:14 - IP: 127.0.0.1 - HTTP 422 - speed_lie_trend(reported=2.0,implied=20) - bus=307-A pos=(25.024029,121.452196) speed=2.0 status=in_service
+[BLOCKED] 2026-12-21 23:18:15 - IP: 127.0.0.1 - HTTP 422 - speed_lie_trend(reported=2.0,implied=20) - bus=307-A pos=(25.024084,121.452199) speed=2.0 status=in_service
 ```

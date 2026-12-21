@@ -1,12 +1,11 @@
 """Sliding-window rate limiter (per client).
 
-Keeps a deque of recent request timestamps per client key (source IP). If more
-than ``max_requests`` fall inside the trailing ``window_s`` seconds, the request
-is throttled. Runs first in the pipeline so a flood is shed before it can reach
-the authentication layer.
+Keeps a deque of recent request timestamps per key. If more than ``max_requests``
+fall inside the trailing ``window_s`` seconds, the request is throttled.
 
-The default budget is sized to comfortably pass multi-bus legitimate replay from a
-single host while still shedding a high-rate flood.
+The pipeline uses three of these: per source IP for requests that fail
+authentication, per bus for authenticated ones, and a ceiling per gateway IP. A flood
+is shed without using up the budget of honest buses behind the same address.
 """
 
 from __future__ import annotations

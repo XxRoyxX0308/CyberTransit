@@ -10,7 +10,7 @@ that each attack and defense maps onto a real-world counterpart.
 | Snapshot | `data/tdx_route_307.json` | Cached, offline-replayable Route 307 stops + bus motion frames. |
 | Fetcher | `scripts/fetch_snapshot.py` | Pulls a fresh snapshot from live TDX (OAuth2). |
 | Generator | `scripts/generate_snapshot.py` | Builds the bundled snapshot from the real Route 307 corridor. |
-| Replayer | `cybertransit/replayer.py` | Posts each frame's bus positions to `POST /update` every 3 s. |
+| Replayer | `cybertransit/replayer.py` | Posts each frame's bus positions to `POST /update` at the pace they were recorded (3 s when bundled). |
 | Transport server | `cybertransit/server.py` | FastAPI app: ingests telemetry, serves the board. |
 | ETA engine | `cybertransit/eta.py` | Haversine remaining distance ÷ recent average speed. |
 | State store | `cybertransit/state.py` | In-memory latest/recent bus state and per-stop ETA. |
@@ -47,9 +47,9 @@ In the defended configuration the request also carries security headers:
 ```
 POST /update
   │
-  ├─ 1. Authentication     token present & valid?            → 401
-  ├─ 2. Signature          HMAC valid, fresh, nonce unused?  → 401 (replay)
-  ├─ 3. Rate limit         within sliding window?            → 429
+  ├─ 1. Authentication     token present & valid?            → 401 (429 if repeated)
+  ├─ 2. Signature          HMAC valid, fresh, nonce unused?  → 401 (429 if repeated)
+  ├─ 3. Rate limit         within the bus's own window?      → 429
   ├─ 4. Schema/status      well-formed, status allow-listed? → 422
   ├─ 5. Geofence           inside Taipei bounding box?       → 422
   ├─ 6. Map-matching       near the Route 307 polyline?      → 422 (off-route)

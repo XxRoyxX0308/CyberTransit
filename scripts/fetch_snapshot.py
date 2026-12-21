@@ -165,9 +165,13 @@ def main() -> None:
 
     print(f"Polling live positions: {args.frames} frames every {args.interval}s ...")
     frames = []
+    start = None
     for f in range(args.frames):
         buses = fetch_positions(token, args.direction)
-        frames.append({"index": f, "offset_s": f * args.interval, "buses": buses})
+        # Measured, not assumed: a 429 back-off can stretch the gap to 30+ s.
+        polled = time.monotonic()
+        start = polled if start is None else start
+        frames.append({"index": f, "offset_s": round(polled - start, 1), "buses": buses})
         print(f"  frame {f + 1}/{args.frames}: {len(buses)} buses", end="\r", flush=True)
         if f < args.frames - 1:
             time.sleep(args.interval)

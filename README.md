@@ -126,7 +126,7 @@ cybertransit/            core package
   server.py  state.py  eta.py  board.py  replayer.py  cli.py
   geo.py  signing.py  config.py  models.py
   security/              defense pipeline
-    pipeline.py  auth.py  plausibility.py  mapmatch.py  kalman.py  ratelimit.py  audit.py
+    pipeline.py  auth.py  ratelimit.py  motion.py  plausibility.py  mapmatch.py  kalman.py  audit.py
 attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison
 scripts/                 generate_snapshot  fetch_snapshot  run_verification
 data/tdx_route_307.json  bundled offline Route 307 snapshot

@@ -5,8 +5,8 @@ the usual transport server but hands each packet to the board over USB and obeys
 verdict, so the replayer, stop board, and attack scripts work unchanged.
 
 ```
-replay / attacks ──HTTP──► server (PC) ──USB──► Pico: token → HMAC → nonce
-                              ▲                    │  LED, button
+replay / attacks ──HTTP──► server (PC) ──USB──► Pico: token → HMAC/nonce → rate
+                              ▲                    │  → plausibility → speed → route
                               └── 200 / 401 ───────┘
 ```
 
@@ -21,8 +21,10 @@ pip install -r requirements.txt
 python scripts/pico_deploy.py
 ```
 
-Rerun step 3 after changing the token or secret in `.env`. The secret is stored
-readable on the board, so use lab secrets only.
+The installer also copies the route, the limits from `config.py`, and the token and
+secret from `.env`. Rerun it after changing any of them; the server warns when the board
+is out of date, except for a changed token or secret, which shows up as every packet
+being refused with 401. The secret is stored readable on the board, so use lab secrets only.
 
 ## Run
 
@@ -39,17 +41,38 @@ python attacks/replay_attack.py --count 5
 | Onboard LED on / off | defense on / off |
 | External LED, very short blink | packet accepted |
 | 2 flashes, repeating | 401: bad token, bad signature, or replay |
-| 3 flashes, repeating | malformed packet, or the clock is not set |
-| Continuous fast flashing | 429: nonce cache full |
+| 3 flashes, repeating | 422: impossible position, speed, or status; also malformed packets |
+| Continuous fast flashing | 429: flood |
 
-Short press: defense on/off. Hold 2 s: clear the alarm and the stop board. Used nonces
+Short press: defense on/off. Hold 2 s: clear the alarm, the tracked buses, and the stop board. Used nonces
 are kept, so a reset does not let old packets back in.
+
+## Check it against the PC defense
+
+```bash
+python scripts/pico_parity.py     # stop the server first: it needs the USB port
+```
+
+This runs one scenario, the recorded feed mixed with attacks on every layer, on the
+board and compares each verdict with the Python defense (Kalman switched off). Measured
+on 2026-12-22 on a Pico 2 W with MicroPython 1.29.0:
+
+| Packets | Different verdicts | Mean check | Worst check | Free memory |
+| --- | --- | --- | --- | --- |
+| 850 | 0 | 6.8 ms | 20.6 ms | 377 KB |
 
 ## Limits
 
-- **Checks so far:** token, HMAC, freshness, nonce. A compromised device with valid
-  credentials still gets through, and there is no rate limit yet, so the flood,
-  stealth-drift, and ETA-poisoning attacks are not covered by this version.
+- **No Kalman layer yet.** All other layers of the PC defense are on the board.
+- **First report of a bus:** there is nothing to compare it with, so a false speed in it
+  is accepted. Later ones are refused.
+- **Stealth drift:** refused beyond 120 m off the route. A shorter drift passes, as with
+  the PC defense.
+- **Throughput:** roughly 45 packets/s over USB. Under a flood, honest packets wait their
+  turn; the rate limit protects the board's data, not the cable.
+- **One source:** everything arrives over one cable, so the per-IP limits count all
+  senders together.
+- **Memory:** 64 buses and 512 nonces. When full, new ones are refused.
 - **Replay:** the first copy of a captured packet passes if the original never reached
   the board. Every later copy is refused.
 - **Clock:** the board has no battery clock. The PC sets it once after each power-up;

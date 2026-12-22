@@ -14,13 +14,13 @@ import time
 from machine import Pin
 
 from ct_device import Device
-from device_config import HMAC_SECRET, TOKEN
+from device_config import BUILD, HMAC_SECRET, LIMITS, ROUTE, TOKEN
 
 MAX_LINE = 4096
 
 
 def run(button, mode_led, alert_led):
-    device = Device(TOKEN, HMAC_SECRET)
+    device = Device(TOKEN, HMAC_SECRET, ROUTE, LIMITS, BUILD)
     stdin = sys.stdin.buffer
     poller = select.poll()
     poller.register(sys.stdin, select.POLLIN)

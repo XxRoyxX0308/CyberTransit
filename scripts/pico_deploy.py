@@ -3,8 +3,9 @@
 
     python scripts/pico_deploy.py [--port COM3]
 
-Copies ``firmware/pico/*.py`` plus a ``device_config.py`` holding the token and HMAC
-secret from ``.env``. That file exists only on the board, never in the repository.
+Copies ``firmware/pico/*.py`` plus a generated ``device_config.py``: the route, the
+defense limits, and the token and HMAC secret from ``.env``. That file exists only on
+the board, never in the repository.
 Anyone holding the board can read it back, so use lab secrets only.
 """
 
@@ -18,8 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from cybertransit.config import SETTINGS  # noqa: E402
-from cybertransit.pico import FIRMWARE_DIR, PicoError, find_port  # noqa: E402
+from cybertransit.pico import FIRMWARE_DIR, PicoError, device_config, find_port  # noqa: E402
+from cybertransit.state import RouteModel  # noqa: E402
 
 
 def main() -> int:
@@ -35,7 +36,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         config = Path(tmp) / "device_config.py"
         config.write_text(
-            f"TOKEN = {SETTINGS.api_token!r}\nHMAC_SECRET = {SETTINGS.hmac_secret!r}\n",
+            "".join(f"{k} = {v!r}\n" for k, v in device_config(RouteModel.from_file()).items()),
             encoding="utf-8",
         )
         # main.py goes last: an interrupted copy then leaves no half-working program.

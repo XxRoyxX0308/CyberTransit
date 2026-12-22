@@ -13,6 +13,7 @@ refused (503): losing the guard must not open the door.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import queue
 import sys
@@ -20,9 +21,10 @@ import threading
 import time
 from typing import Callable
 
-from .config import REPO_ROOT, SETTINGS
+from .config import REPO_ROOT, SETTINGS, Settings
 from .security import Decision, RequestInfo
 from .signing import NONCE_HEADER, SIGNATURE_HEADER, TIMESTAMP_HEADER, TOKEN_HEADER
+from .state import RouteModel
 
 FIRMWARE_DIR = REPO_ROOT / "firmware" / "pico"
 USB_VENDOR_RASPBERRY_PI = 0x2E8A
@@ -31,6 +33,42 @@ SIGNED_HEADERS = (TOKEN_HEADER, TIMESTAMP_HEADER, NONCE_HEADER, SIGNATURE_HEADER
 
 class PicoError(RuntimeError):
     """The Pico is missing or did not answer."""
+
+
+def device_config(route: RouteModel, settings: Settings = SETTINGS) -> dict:
+    """What the firmware needs to know, taken from the same settings as the PC defense."""
+    fence = settings.geofence
+    limits = {
+        "max_age_ms": int(settings.signature_max_age_s * 1000),
+        "max_nonces": 512,
+        "rate_window_ms": int(settings.rate_limit_window_s * 1000),
+        "rate_unproven": settings.rate_limit_max_requests,
+        "rate_per_bus": settings.rate_limit_per_bus,
+        "rate_per_gateway": settings.rate_limit_per_gateway,
+        "max_speed_kmh": settings.max_speed_kmh,
+        "geofence": (fence.lat_min, fence.lat_max, fence.lon_min, fence.lon_max),
+        "allowed_status": tuple(settings.allowed_status),
+        "max_offroute_m": settings.max_offroute_m,
+        "direct_check_s": settings.direct_speed_check_s,
+        "lie_limit": settings.speed_lie_limit,
+        "nominal_interval_ms": int(settings.replay_interval_s * 1000),
+        "max_silence_ms": int(settings.max_silence_s * 1000),
+        "max_buses": 64,
+        "bus_timeout_ms": int(settings.bus_timeout_s * 1000),
+    }
+    points = [(round(lat, 6), round(lon, 6)) for lat, lon in route.polyline]
+    # Identifies code + route + limits (no secrets), so the PC can tell when the board
+    # still runs an older install.
+    digest = hashlib.sha256(repr((points, limits)).encode())
+    for source in sorted(FIRMWARE_DIR.glob("*.py")):
+        digest.update(source.read_text(encoding="utf-8").encode())
+    return {
+        "TOKEN": settings.api_token,
+        "HMAC_SECRET": settings.hmac_secret,
+        "ROUTE": points,
+        "LIMITS": limits,
+        "BUILD": digest.hexdigest()[:12],
+    }
 
 
 def find_port() -> str:
@@ -96,12 +134,15 @@ class SimLink:
     name = "simulator"
     closed = False
 
-    def __init__(self) -> None:
+    def __init__(self, route: RouteModel | None = None) -> None:
         if str(FIRMWARE_DIR) not in sys.path:
             sys.path.append(str(FIRMWARE_DIR))
         from ct_device import Device
 
-        self.device = Device(SETTINGS.api_token, SETTINGS.hmac_secret)
+        cfg = device_config(route or RouteModel.from_file())
+        self.device = Device(
+            cfg["TOKEN"], cfg["HMAC_SECRET"], cfg["ROUTE"], cfg["LIMITS"], cfg["BUILD"]
+        )
         self._start = time.monotonic()
         self._on_line: Callable[[bytes], None] = lambda line: None
 
@@ -137,6 +178,8 @@ class PicoPipeline:
         self.on_verdict = on_verdict
         self.timeout_s = timeout_s
         self.defended: bool | None = None
+        self.build: str | None = None
+        self._greeted = False
         self.link: SerialLink | SimLink | None = None
         self._lock = threading.Lock()
         self._replies: queue.Queue[dict] = queue.Queue()
@@ -175,7 +218,12 @@ class PicoPipeline:
         self._drop_link()
         self.link = self._connect()
         self.link.start(self._on_line)
-        hello = self._request({"op": "hello", "epoch_ms": time.time_ns() // 1_000_000})
+        # The first hello starts a new session. A reconnect keeps the tracked buses.
+        hello = self._request(
+            {"op": "hello", "epoch_ms": time.time_ns() // 1_000_000, "new": not self._greeted}
+        )
+        self._greeted = True
+        self.build = hello.get("build")
         self.defended = bool(hello.get("defended"))
 
     def _drop_link(self) -> None:
@@ -235,7 +283,10 @@ def create_pico_app(port: str | None = None, sim: bool = False):
     pipeline = PicoPipeline(
         (lambda: SimLink()) if sim else (lambda: SerialLink(port)), on_event, on_verdict
     )
-    app = create_app(pipeline=pipeline)
+    route = RouteModel.from_file()
+    app = create_app(route, pipeline=pipeline)
     pipeline.connect()
     say(f"Pico 已連線 ({pipeline.link.name})，防禦{'開啟' if pipeline.defended else '關閉'}")
+    if pipeline.build != device_config(route)["BUILD"]:
+        say("注意：板子上的程式、路線或設定和電腦不同，請重跑 python scripts/pico_deploy.py")
     return app

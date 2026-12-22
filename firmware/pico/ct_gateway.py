@@ -1,6 +1,9 @@
-"""Packet checks that run on the Pico: token, then HMAC signature and anti-replay.
+"""The packet checks, in order: token, signature and anti-replay, rate limits, motion.
 
-A port of ``cybertransit/security/auth.py`` with the same reasons and status codes.
+A port of ``cybertransit/security/pipeline.py`` and ``auth.py`` with the same reasons
+and status codes, except the Kalman layer. Every packet arrives over one USB cable, so
+per-IP limits treat the cable as a single source.
+
 Runs on MicroPython and on CPython (tests, simulator), so it sticks to what both
 have: MicroPython ships no ``hmac`` module, and times are integer milliseconds
 because its floats are single precision and cannot hold an epoch time.
@@ -10,7 +13,11 @@ import binascii
 import hashlib
 import json
 
+from ct_motion import MotionChecker
+from ct_rate import RateLimiter
+
 BLOCK = 64  # SHA-256 block size, bytes
+USB = "usb"  # the one source
 
 
 def hmac_sha256_hex(key, message):
@@ -57,14 +64,27 @@ def valid_schema(p):
 
 
 class Gateway:
-    def __init__(self, token, secret, max_age_ms=15000, max_nonces=256):
+    def __init__(self, token, secret, route, limits):
         self.token = token
         self.secret = secret.encode()
-        self.max_age_ms = max_age_ms
-        self.max_nonces = max_nonces
+        self.max_age_ms = limits["max_age_ms"]
+        self.max_nonces = limits["max_nonces"]
+        window = limits["rate_window_ms"]
+        self.unproven_rate = RateLimiter(limits["rate_unproven"], window)
+        self.bus_rate = RateLimiter(limits["rate_per_bus"], window)
+        self.gateway_rate = RateLimiter(limits["rate_per_gateway"], window)
+        self.motion = MotionChecker(route, limits)
         self.defended = True
         self._epoch_offset = None  # epoch ms at uptime 0
         self._nonces = {}  # nonce -> epoch ms after which its timestamp is stale
+        self._next_prune = 0
+
+    def reset(self):
+        """Forget the buses, but not used nonces: that would let old packets back in."""
+        self.unproven_rate.reset()
+        self.bus_rate.reset()
+        self.gateway_rate.reset()
+        self.motion.reset()
 
     # -- clock -----------------------------------------------------------------
 
@@ -90,8 +110,21 @@ class Gateway:
 
         token, ts, nonce, sig = headers
         if not same(token, self.token):
-            return 401, "missing_or_invalid_token"
-        return self._check_signature(body, ts, nonce, sig, uptime_ms)
+            status, reason = 401, "missing_or_invalid_token"
+        else:
+            status, reason = self._check_signature(body, ts, nonce, sig, uptime_ms)
+        if status == 401 and not self.unproven_rate.allow(USB, uptime_ms):
+            return 429, "rate_limited"
+        if status != 200:
+            return status, reason
+
+        bus_id = payload["bus_id"]
+        if not self.bus_rate.ready(bus_id, uptime_ms):
+            return 429, "bus_rate_limited"
+        if not self.gateway_rate.allow(USB, uptime_ms):
+            return 429, "gateway_rate_limited"
+        self.bus_rate.add(bus_id, uptime_ms)
+        return self.motion.check(payload, uptime_ms)
 
     def _check_signature(self, body, ts, nonce, sig, uptime_ms):
         if not (ts and nonce and sig):
@@ -109,8 +142,10 @@ class Gateway:
         if not same(hmac_sha256_hex(self.secret, message), sig):
             return 401, "bad_signature"
 
-        for old in [n for n, expires in self._nonces.items() if expires < now]:
-            del self._nonces[old]
+        if now >= self._next_prune or len(self._nonces) >= self.max_nonces:
+            self._next_prune = now + 1000
+            for old in [n for n, expires in self._nonces.items() if expires < now]:
+                del self._nonces[old]
         if nonce in self._nonces:
             return 401, "replayed_nonce"
         if len(self._nonces) >= self.max_nonces:

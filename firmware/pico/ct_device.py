@@ -4,8 +4,9 @@
 
 Protocol: one JSON object per line, in both directions.
 
-    -> {"op":"hello","id":1,"epoch_ms":...}            sets the clock (once per boot)
-    <- {"id":1,"ok":true,"defended":true,"clock":true}  clock = this one was used
+    -> {"op":"hello","id":1,"epoch_ms":...,"new":true}   sets the clock (once per boot);
+                                                        new = forget the buses
+    <- {"id":1,"build":"...","defended":true}
     -> {"op":"packet","id":2,"h":[token,ts,nonce,sig],"body":"<base64>"}
     <- {"id":2,"status":401,"reason":"replayed_nonce"}
     <- {"ev":"mode","defended":false}   button, short press
@@ -22,8 +23,9 @@ from ct_panel import Alert, Button
 
 
 class Device:
-    def __init__(self, token, secret):
-        self.gateway = Gateway(token, secret)
+    def __init__(self, token, secret, route, limits, build):
+        self.build = build
+        self.gateway = Gateway(token, secret, route, limits)
         self.alert = Alert()
         self.button = Button()
 
@@ -37,8 +39,10 @@ class Device:
             return None
         op, msg_id = msg.get("op"), msg.get("id")
         if op == "hello" and isinstance(msg.get("epoch_ms"), int):
-            clock = self.gateway.set_clock(msg["epoch_ms"], now)
-            return {"id": msg_id, "ok": True, "defended": self.gateway.defended, "clock": clock}
+            self.gateway.set_clock(msg["epoch_ms"], now)
+            if msg.get("new"):
+                self.gateway.reset()
+            return {"id": msg_id, "build": self.build, "defended": self.gateway.defended}
         if op == "packet":
             status, reason = self._packet(msg, now)
             return {"id": msg_id, "status": status, "reason": reason}
@@ -72,7 +76,7 @@ class Device:
             self.alert.clear()
             return {"ev": "mode", "defended": self.gateway.defended}
         if press == "long":
-            # Used nonces are kept: forgetting them would let old packets back in.
+            self.gateway.reset()
             self.alert.clear()
             return {"ev": "reset"}
         return None

@@ -8,10 +8,13 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cybertransit.config import SETTINGS
-from cybertransit.pico import FIRMWARE_DIR, PicoError, PicoPipeline, SimLink
+from cybertransit.geo import destination_point, point_at_distance
+from cybertransit.pico import FIRMWARE_DIR, PicoError, PicoPipeline, SimLink, device_config
+from cybertransit.pico_vectors import build_vectors, reason_key
 from cybertransit.security.auth import Authenticator
 from cybertransit.server import create_app
 from cybertransit.signing import sign, signed_headers
+from cybertransit.state import RouteModel
 
 sys.path.append(str(FIRMWARE_DIR))
 
@@ -20,10 +23,17 @@ from ct_panel import HOLD_MS, Alert, Button  # noqa: E402
 
 NOW_S = 1_800_000_000
 TOKEN, SECRET = "token", "secret"
+ROUTE = RouteModel.from_file()
+ON_ROUTE = tuple(round(v, 6) for v in point_at_distance(ROUTE.polyline, 2000.0))
+
+
+def _gateway(**limits):
+    cfg = device_config(ROUTE)
+    return Gateway(TOKEN, SECRET, cfg["ROUTE"], {**cfg["LIMITS"], **limits})
 
 
 def _body(**changes) -> bytes:
-    payload = {"bus_id": "307-A", "lat": 25.0417, "lon": 121.5436, "speed_kmh": 22.0,
+    payload = {"bus_id": "307-A", "lat": ON_ROUTE[0], "lon": ON_ROUTE[1], "speed_kmh": 22.0,
                "status": "in_service", "timestamp": None}
     return json.dumps({**payload, **changes}).encode()
 
@@ -34,7 +44,7 @@ def _headers(body, ts=NOW_S, nonce="n1", secret=SECRET, token=TOKEN):
 
 @pytest.fixture
 def gateway():
-    g = Gateway(TOKEN, SECRET, max_nonces=4)
+    g = _gateway(max_nonces=4)
     g.set_clock(NOW_S * 1000, 0)
     return g
 
@@ -94,7 +104,7 @@ def test_full_nonce_cache_refuses_then_recovers(gateway):
 
 
 def test_clock_is_needed_and_set_only_once():
-    g = Gateway(TOKEN, SECRET)
+    g = _gateway()
     body = _body()
     assert g.check(body, _headers(body), 0) == (503, "clock_not_set")
     assert g.set_clock(NOW_S * 1000, 0)
@@ -109,6 +119,53 @@ def test_clock_is_needed_and_set_only_once():
 def test_malformed_packets_are_refused_even_when_open(gateway, body, status):
     gateway.defended = False
     assert gateway.check(body, ["", "", "", ""], 0)[0] == status
+
+
+def test_whole_scenario_matches_the_python_defense():
+    vectors = build_vectors(ROUTE)
+    cfg = device_config(ROUTE)
+    g = Gateway(cfg["TOKEN"], cfg["HMAC_SECRET"], cfg["ROUTE"], cfg["LIMITS"])
+    g.set_clock(vectors[0]["t"], 0)
+    start = vectors[0]["t"]
+    wrong = []
+    for v in vectors:
+        status, reason = g.check(v["body"].encode(), v["h"], v["t"] - start)
+        if [status, reason_key(reason)] != v["expect"]:
+            wrong.append((v["name"], v["expect"], status, reason))
+    assert not wrong
+    # The scenario must actually exercise every layer it claims to compare.
+    assert {v["expect"][1] for v in vectors} >= {
+        "ok", "missing_or_invalid_token", "bad_signature", "replayed_nonce", "stale_signature",
+        "rate_limited", "bus_rate_limited", "gateway_rate_limited", "status_not_allowed",
+        "reported_speed_over_limit", "outside_geofence", "implied_speed_over_limit",
+        "speed_mismatch", "speed_lie_trend", "off_route",
+    }
+
+
+def _send(g, t_ms, n, **changes):
+    g.set_clock(NOW_S * 1000, 0)  # only the first call counts
+    body = _body(**changes)
+    return g.check(body, _headers(body, ts=NOW_S + t_ms // 1000, nonce=f"m{n}"), t_ms)
+
+
+def test_bus_table_is_bounded_and_frees_silent_buses():
+    g = _gateway(max_buses=2)
+    assert _send(g, 0, 1, bus_id="a")[0] == 200
+    assert _send(g, 0, 2, bus_id="b")[0] == 200
+    assert _send(g, 1000, 3, bus_id="c") == (429, "bus_table_full")
+    assert _send(g, 1000, 4, bus_id="a")[0] == 200
+    assert _send(g, 91_000, 5, bus_id="c")[0] == 200  # "b" went silent
+
+
+def test_rejected_and_invented_ids_do_not_use_memory():
+    g = _gateway(rate_per_gateway=5)
+    for i in range(50):
+        _send(g, 0, i, bus_id=f"x{i}")
+    assert len(g.bus_rate._hits) == 5
+    lat, lon = destination_point(ON_ROUTE, 0.0, 3000.0)
+    g = _gateway()
+    assert _send(g, 0, 1, lat=lat, lon=lon)[1].startswith("off_route")
+    assert not g.motion._tracks
 
 
 # -- LED and button ----------------------------------------------------------------
@@ -176,7 +233,7 @@ def test_spoof_and_replay_are_blocked(bridge):
     assert client.post("/update", content=body, headers=headers).status_code == 200
     assert client.post("/update", content=body, headers=headers).status_code == 401
     assert client.post("/update", content=_body(lat=22.6, speed_kmh=850)).status_code == 401
-    assert store.get("307-A").lat == 25.0417
+    assert store.get("307-A").lat == ON_ROUTE[0]
 
 
 def test_button_turns_the_defense_off_and_on(bridge):
@@ -201,6 +258,18 @@ def test_reset_event_reaches_the_pc_but_keeps_nonces(bridge):
     _press_sim(link, 2500)
     assert events == [{"ev": "reset"}]
     assert client.post("/update", content=body, headers=headers).status_code == 401
+
+
+def test_new_server_session_forgets_buses_but_a_reconnect_does_not():
+    link = SimLink()
+    pipeline = PicoPipeline(lambda: link)
+    pipeline.connect()
+    link.device.gateway.motion._tracks["a"] = None
+    pipeline.close()
+    pipeline.connect()
+    assert "a" in link.device.gateway.motion._tracks
+    PicoPipeline(lambda: link).connect()
+    assert not link.device.gateway.motion._tracks
 
 
 def test_missing_pico_refuses_packets():

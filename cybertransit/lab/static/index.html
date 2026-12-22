@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyberTransit 攻防實驗室 · Route 307</title>
+<link rel="stylesheet" href="/lab/static/lab.css" />
+</head>
+<body>
+<div class="viz-root">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">CT</div>
+    <div>
+      <h1>CyberTransit 攻防實驗室</h1>
+      <div class="sub">台北 <b id="route-name">307</b> 路公車遙測 · 同一份流量同時送進「防禦關閉」與「防禦開啟」兩台伺服器</div>
+    </div>
+  </div>
+  <div class="feed">
+    <div class="feed-item"><span class="live-dot"></span>真實回放 <b id="feed-frame">–</b></div>
+    <div class="feed-item">第 <b id="feed-trip">1</b> 趟 · 下一畫面 <b id="feed-next">–</b></div>
+    <div class="feed-item">真實公車 <b id="truth-buses">–</b> 台</div>
+    <button id="reset" class="btn ghost" title="清除所有狀態並重新開始回放">↺ 重置實驗</button>
+  </div>
+</header>
+
+<section class="panel attacks-panel">
+  <div class="panel-head">
+    <h2>① 發動攻擊</h2>
+    <div class="target" role="radiogroup" aria-label="攻擊目標">
+      <span class="muted">攻擊目標：</span>
+      <label><input type="radio" name="target" value="both" checked /> 兩台同時 (對照)</label>
+      <label><input type="radio" name="target" value="open" /> 只打防禦關閉</label>
+      <label><input type="radio" name="target" value="defended" /> 只打防禦開啟</label>
+    </div>
+  </div>
+  <div id="attack-cards" class="attack-cards"></div>
+  <div id="toast" class="toast" hidden></div>
+</section>
+
+<p class="hint lanes-hint">怎麼看：左右兩台伺服器收到<b>完全相同</b>的合法回放與攻擊封包。左邊沒有防禦，攻擊直接改寫看板；右邊每個封包都要通過 7 層檢查，被擋下的封包在地圖上標 ✕、在「請求紀錄」可點開看內容與原因。
+進階攻擊 (隱匿漂移、ETA 下毒) 來自擁有合法金鑰的被入侵車機：防禦開啟時仍會漏掉「看起來完全正常」的前幾筆，這是刻意保留的真實結果。</p>
+<section class="lanes">
+  <article class="panel lane" id="lane-open" data-lane="open"></article>
+  <article class="panel lane" id="lane-defended" data-lane="defended"></article>
+</section>
+
+<section class="row-2">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>③ 看板失真程度：站牌 ETA 平均誤差</h2>
+      <div class="legend" id="eta-legend"></div>
+    </div>
+    <p class="hint">與「真實值」(只接收合法回放的第三台伺服器) 比較，每秒取樣。攻擊成功時曲線會跳起來。</p>
+    <div id="eta-chart" class="chart"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>④ 攻擊封包：通過 vs 被擋</h2>
+      <div class="legend">
+        <span class="lg"><i class="sw st-critical"></i>✕ 通過 (寫進看板)</span>
+        <span class="lg"><i class="sw st-good"></i>✓ 被防禦擋下</span>
+      </div>
+    </div>
+    <p class="hint">每 3 秒一格，近 2 分鐘。兩台收到完全相同的攻擊封包，所以柱高相同，只有顏色不同。</p>
+    <div id="traffic-chart" class="chart"></div>
+  </div>
+</section>
+
+<section class="row-log">
+  <div class="panel log-panel">
+    <div class="panel-head">
+      <h2>⑤ 請求紀錄</h2>
+      <div class="filters">
+        <select id="f-lane" aria-label="伺服器">
+          <option value="all">兩台伺服器</option>
+          <option value="open">防禦關閉</option>
+          <option value="defended">防禦開啟</option>
+        </select>
+        <select id="f-kind" aria-label="種類">
+          <option value="attack">只看攻擊流量</option>
+          <option value="blocked">只看被擋下的</option>
+          <option value="all">全部 (含合法回放)</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="log">
+        <thead><tr>
+          <th>時間</th><th>伺服器</th><th>來源</th><th>車輛</th><th>回報內容</th><th>結果</th><th>防禦層 / 原因</th>
+        </tr></thead>
+        <tbody id="log-rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <aside class="panel detail-panel">
+    <div class="panel-head"><h2>封包內容</h2></div>
+    <div id="detail" class="detail"><p class="muted">點選左邊任一筆紀錄，查看它送了什麼、被哪一層防禦擋下、為什麼。</p></div>
+  </aside>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>⑥ 攻擊結果總表</h2></div>
+  <div class="table-wrap">
+    <table class="runs">
+      <thead><tr>
+        <th>#</th><th>攻擊</th><th>目標車輛</th><th>狀態</th>
+        <th>防禦關閉：通過 / 送出</th><th>防禦開啟：通過 / 送出</th><th>攔截的防禦層</th><th>觀察</th>
+      </tr></thead>
+      <tbody id="run-rows"><tr><td colspan="8" class="muted">尚未發動攻擊</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <span id="attribution"></span>
+  <span>所有流量只在本機 127.0.0.1 內模擬，不接觸任何真實系統。</span>
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+</div>
+<script src="/lab/static/lab.js"></script>
+</body>
+</html>

@@ -28,6 +28,9 @@ cybertransit = "cybertransit.cli:main"
 [tool.setuptools.packages.find]
 include = ["cybertransit*"]
 
+[tool.setuptools.package-data]
+"cybertransit.lab" = ["static/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"

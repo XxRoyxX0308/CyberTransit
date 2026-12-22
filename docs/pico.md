@@ -26,7 +26,21 @@ secret from `.env`. Rerun it after changing any of them; the server warns when t
 is out of date, except for a changed token or secret, which shows up as every packet
 being refused with 401. The secret is stored readable on the board, so use lab secrets only.
 
-## Run
+## Run in the lab console (recommended)
+
+```bash
+python -m cybertransit.cli lab --pico        # or --pico COM3, or --pico sim (no board)
+# open http://127.0.0.1:8000/lab
+```
+
+The board becomes a third lane beside the open and defended ones and receives the same
+packets, so its LED reacts to the attack buttons on the page. The page shows whether the
+defense is on, and a short press of the button switches it live.
+
+Packets wait in a queue on the PC, one queue per source IP, served in turn, so a flood
+does not hold up the real buses. The Pico itself is not told the source.
+
+## Run as a plain server
 
 ```bash
 python -m cybertransit.cli pico           # terminal 1 (--sim runs without a board)
@@ -68,8 +82,11 @@ on 2026-12-22 on a Pico 2 W with MicroPython 1.29.0:
   is accepted. Later ones are refused.
 - **Stealth drift:** refused beyond 120 m off the route. A shorter drift passes, as with
   the PC defense.
-- **Throughput:** roughly 45 packets/s over USB. Under a flood, honest packets wait their
-  turn; the rate limit protects the board's data, not the cable.
+- **Throughput:** a signed packet takes about 13 ms over USB and an unsigned one about
+  5 ms, so roughly 80 and 200 per second. A faster flood makes packets wait: the rate
+  limit protects the board's data, not the cable.
+- **Precision:** positions are accurate to about 0.4 m, so a report that close to the
+  120 m limit can be judged differently from the PC defense.
 - **One source:** everything arrives over one cable, so the per-IP limits count all
   senders together.
 - **Memory:** 64 buses and 512 nonces. When full, new ones are refused.

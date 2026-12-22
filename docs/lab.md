@@ -3,6 +3,7 @@
 ```bash
 python -m cybertransit.cli lab            # http://127.0.0.1:8000/lab
 python -m cybertransit.cli lab --port 8811
+python -m cybertransit.cli lab --pico         # adds a lane judged by a Pico 2 W
 ```
 
 One process, three in-memory servers, all fed the same real Route 307 replay:
@@ -13,8 +14,11 @@ One process, three in-memory servers, all fed the same real Route 307 replay:
 | **Open lane** (防禦關閉) | legit feed + attacks, no checks | shows what each attack does |
 | **Defended lane** (防禦開啟) | legit feed + attacks, full 7-layer pipeline | shows what gets blocked, by which layer, and why |
 
-Attacks launched from the page go to both lanes byte for byte (or to one lane, by
-the target switch), so any difference between the two is the defense's doing.
+With `--pico` there is a fourth server, the **Pico lane** (Pico 實體板): the same traffic,
+judged by a board on USB with six of the seven layers. See [Pico gateway](pico.md).
+
+Attacks launched from the page go to every lane byte for byte (or to one lane, by
+the target switch), so any difference between them is the defense's doing.
 
 ## What is on the page
 
@@ -77,7 +81,7 @@ python attacks/stealth_drift.py --server http://127.0.0.1:8000/lanes/defended
 | Route | |
 | --- | --- |
 | `GET /lab/api/meta` | route geometry, layers, attack catalog |
-| `GET /lab/api/state?since=N` | truth, both lanes (buses, stops, metrics, layer counts), runs, events after id N |
-| `POST /lab/api/attacks` | `{"kind": "teleport\|status\|flood\|replay\|drift\|poison", "target": "both\|open\|defended"}` |
+| `GET /lab/api/state?since=N` | truth, every lane (buses, stops, metrics, layer counts), runs, events after id N |
+| `POST /lab/api/attacks` | `{"kind": "teleport\|status\|flood\|replay\|drift\|poison", "target": "both\|open\|defended\|pico"}`; `both` means every lane |
 | `POST /lab/api/reset` | clear everything and restart the replay |
-| `/lanes/{open\|defended}/update`, `/api/board`, `/health` | each lane as a transport server |
+| `/lanes/{open\|defended\|pico}/update`, `/api/board`, `/health` | each lane as a transport server |

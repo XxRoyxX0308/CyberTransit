@@ -112,7 +112,7 @@ python -m cybertransit.cli replay             # terminal 2 (auto-signs)
 ```
 
 **Put a real device in the loop (optional):** a Raspberry Pi Pico 2 W can check every
-packet and flash an LED when it blocks one. See [`docs/pico.md`](docs/pico.md).
+packet and flash an LED when it blocks one: `python -m cybertransit.cli lab --pico`. See [`docs/pico.md`](docs/pico.md).
 
 **Prove the defenses — one command:**
 ```bash

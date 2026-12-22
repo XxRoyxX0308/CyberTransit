@@ -179,7 +179,9 @@ class PicoPipeline:
         self.timeout_s = timeout_s
         self.defended: bool | None = None
         self.build: str | None = None
-        self._greeted = False
+        self.expected_build: str | None = None  # what an up-to-date board reports
+        self.port_name: str | None = None
+        self._new_session = True
         self.link: SerialLink | SimLink | None = None
         self._lock = threading.Lock()
         self._replies: queue.Queue[dict] = queue.Queue()
@@ -192,6 +194,23 @@ class PicoPipeline:
     def close(self) -> None:
         with self._lock:
             self._drop_link()
+
+    @property
+    def connected(self) -> bool:
+        link = self.link
+        return link is not None and not link.closed
+
+    def new_session(self) -> None:
+        """Make the Pico forget the buses it tracks. If it is away, on its return."""
+        with self._lock:
+            self._new_session = True
+            try:
+                if self.connected:
+                    self._hello()
+                else:
+                    self._ensure_link()
+            except PicoError:
+                pass
 
     def evaluate(self, req: RequestInfo) -> Decision:
         message = {
@@ -217,12 +236,16 @@ class PicoPipeline:
             return
         self._drop_link()
         self.link = self._connect()
+        self.port_name = self.link.name
         self.link.start(self._on_line)
-        # The first hello starts a new session. A reconnect keeps the tracked buses.
+        self._hello()
+
+    def _hello(self) -> None:
+        # A reconnect is not a new session: the tracked buses are kept.
         hello = self._request(
-            {"op": "hello", "epoch_ms": time.time_ns() // 1_000_000, "new": not self._greeted}
+            {"op": "hello", "epoch_ms": time.time_ns() // 1_000_000, "new": self._new_session}
         )
-        self._greeted = True
+        self._new_session = False
         self.build = hello.get("build")
         self.defended = bool(hello.get("defended"))
 
@@ -259,6 +282,19 @@ class PicoPipeline:
         self.on_event(message)
 
 
+def connect_pico(
+    route: RouteModel, port: str | None = None, sim: bool = False
+) -> PicoPipeline:
+    """A connected gateway; raises ``PicoError`` if there is none."""
+    pipeline = PicoPipeline((lambda: SimLink(route)) if sim else (lambda: SerialLink(port)))
+    pipeline.expected_build = device_config(route)["BUILD"]
+    pipeline.connect()
+    return pipeline
+
+
+OUTDATED = "注意：板子上的程式、路線或設定和電腦不同，請重跑 python scripts/pico_deploy.py"
+
+
 def create_pico_app(port: str | None = None, sim: bool = False):
     """The transport server with the Pico as its defense, printing what happens."""
     from datetime import datetime
@@ -280,13 +316,11 @@ def create_pico_app(port: str | None = None, sim: bool = False):
         if not decision.ok:
             say(f"擋下 {decision.status}  {req.payload['bus_id']}  {explain(decision.reason)}")
 
-    pipeline = PicoPipeline(
-        (lambda: SimLink()) if sim else (lambda: SerialLink(port)), on_event, on_verdict
-    )
     route = RouteModel.from_file()
+    pipeline = connect_pico(route, port, sim)
     app = create_app(route, pipeline=pipeline)
-    pipeline.connect()
+    pipeline.on_event, pipeline.on_verdict = on_event, on_verdict
     say(f"Pico 已連線 ({pipeline.link.name})，防禦{'開啟' if pipeline.defended else '關閉'}")
-    if pipeline.build != device_config(route)["BUILD"]:
-        say("注意：板子上的程式、路線或設定和電腦不同，請重跑 python scripts/pico_deploy.py")
+    if pipeline.build != pipeline.expected_build:
+        say(OUTDATED)
     return app

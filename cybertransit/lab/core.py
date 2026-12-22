@@ -1,4 +1,6 @@
-"""The lab: ground truth, two lanes, the legit feed, and running attacks.
+"""The lab: ground truth, the lanes, the legit feed, and running attacks.
+
+There are two lanes, or three with a Pico attached.
 
 Everything runs on one asyncio event loop, so the feed, the attacks and the HTTP
 handlers never touch the stores at the same time.
@@ -16,15 +18,19 @@ from ..geo import distance_to_polyline_m, haversine_m
 from ..state import BusState, RouteModel, StateStore
 from .attacks import KINDS, RUNNERS, AttackError, AttackRun
 from .feed import LegitFeed, Packet
+from ..pico import PicoPipeline
 from .lanes import LAYERS, Lane
+from .pico_lane import PicoLane
 
 TAMPER_M = 25.0  # a bus this far from its true position has been tampered with
 ETA_DIFF_MIN = 1.0  # an ETA this far off the truth counts as affected
 
 
 class Lab:
-    def __init__(self, route: RouteModel | None = None):
+    def __init__(self, route: RouteModel | None = None, pico: PicoPipeline | None = None):
         self.route = route or RouteModel.from_file()
+        self.pico = pico
+        self.pico_task: asyncio.Task | None = None
         self.runs: list[AttackRun] = []
         self.tasks: dict[int, asyncio.Task] = {}
         self.feed_task: asyncio.Task | None = None
@@ -38,18 +44,34 @@ class Lab:
             "open": Lane("open", defended=False, route=self.route),
             "defended": Lane("defended", defended=True, route=self.route),
         }
+        if self.pico:
+            self.lanes["pico"] = PicoLane("pico", True, self.route, pico=self.pico)
         self.feed = LegitFeed(self.truth, list(self.lanes.values()))
 
     def start(self) -> None:
+        self.start_pico()
         self.feed_task = asyncio.get_running_loop().create_task(self.feed.run())
 
+    def start_pico(self) -> None:
+        if not self.pico:
+            return
+        loop = asyncio.get_running_loop()
+        lane = self.lanes["pico"]
+
+        def on_event(event: dict) -> None:  # called from the USB reader thread
+            if event.get("ev") == "reset":
+                loop.call_soon_threadsafe(lane.clear)
+
+        self.pico.on_event = on_event
+        self.pico_task = loop.create_task(lane.work())
+
     async def stop(self) -> None:
-        tasks = [t for t in [self.feed_task, *self.tasks.values()] if t]
+        tasks = [t for t in [self.feed_task, self.pico_task, *self.tasks.values()] if t]
         for t in tasks:
             t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         self.tasks.clear()
-        self.feed_task = None
+        self.feed_task = self.pico_task = None
 
     async def reset(self) -> None:
         await self.stop()
@@ -67,7 +89,7 @@ class Lab:
             raise AttackError(f"未知的攻擊：{kind}")
         if any(r.kind == kind and r.state == "running" for r in self.runs):
             raise AttackError(f"「{KINDS[kind]['name']}」正在執行中")
-        names = ["open", "defended"] if target == "both" else [target]
+        names = list(self.lanes) if target in ("both", "all") else [target]
         if any(n not in self.lanes for n in names):
             raise AttackError(f"未知的目標：{target}")
         run = AttackRun(kind, [self.lanes[n] for n in names])
@@ -77,6 +99,7 @@ class Lab:
         async def go() -> None:
             try:
                 await RUNNERS[kind](self, run)
+                await run.settle()
                 run.state = "done"
             except AttackError as exc:
                 run.state = "failed"
@@ -204,7 +227,9 @@ class Lab:
 
         c = lane.counts
         return {
-            "defended": lane.defended,
+            "defended": lane.protected,
+            "active_layers": lane.active_layers(),
+            "device": lane.device() if isinstance(lane, PicoLane) else None,
             "buses": bus_rows,
             "stops": stops,
             "metrics": {
@@ -231,7 +256,7 @@ class Lab:
             "reasons": dict(lane.reason_counts.most_common()),
         }
 
-    def state(self, since: int = 0, max_events: int = 400) -> dict:
+    def state(self, since: int = 0, max_events: int = 1500) -> dict:
         truth_buses = self.truth.buses()
         truth = {b.bus_id: b for b in truth_buses}
         truth_etas = compute_etas(self.route, truth_buses)
@@ -270,6 +295,7 @@ class Lab:
                  "lat": s.lat, "lon": s.lon}
                 for s in self.route.stops
             ],
+            "lanes": list(self.lanes),
             "layers": LAYERS,
             "attacks": list(KINDS.values()),
             "max_offroute_m": SETTINGS.max_offroute_m,

@@ -13,7 +13,7 @@ import itertools
 import time
 from collections import Counter, deque
 from dataclasses import dataclass, field
-from typing import Mapping
+from typing import Callable, Mapping
 
 from ..config import SETTINGS, Settings
 from ..ingest import IngestResult, ingest
@@ -49,6 +49,9 @@ _REASON_LAYER = {
     "speed_lie_trend": "dynamic",
     "off_route": "route",
     "physics_anomaly": "physics",
+    "pico_unavailable": "link",
+    "pico_busy": "link",
+    "clock_not_set": "link",
     "nonce_cache_full": "rate",
     "bus_table_full": "rate",
     "invalid_json": "schema",
@@ -76,6 +79,7 @@ _EXPLAIN = {
     "nonce_cache_full": "短時間內簽章封包太多，Pico 的 nonce 紀錄已滿",
     "bus_table_full": "追蹤中的車輛已達 Pico 上限，拒絕新的車號",
     "clock_not_set": "Pico 還沒對時，無法判斷簽章是否過期",
+    "pico_busy": "等待 Pico 檢查的封包太多，先拒絕",
     "pico_unavailable": "Pico 沒有回應，為了安全先拒絕",
     "invalid_json": "封包不是合法 JSON",
     "schema_invalid": "欄位格式不正確",
@@ -111,6 +115,7 @@ class Event:
     http: int
     reason: str
     layer: str | None  # None when accepted
+    layers_on: int     # defense layers active when it was judged
 
     @property
     def accepted(self) -> bool:
@@ -133,6 +138,7 @@ class Event:
             "accepted": self.accepted,
             "reason": self.reason,
             "layer": self.layer,
+            "layers_on": self.layers_on,
             "explain": None if self.accepted else explain(self.reason),
         }
 
@@ -175,6 +181,34 @@ class Lane:
     ) -> IngestResult:
         now = time.time() if now is None else now
         result = ingest(self.store, self.pipeline, raw, headers, ip, now)
+        self.record(result, ip, source, run_id, now)
+        return result
+
+    def submit(
+        self,
+        raw: bytes,
+        headers: Mapping[str, str],
+        ip: str,
+        source: str,
+        run_id: int | None = None,
+        now: float | None = None,
+        done: Callable[[IngestResult], None] | None = None,
+    ) -> None:
+        """Like ``ingest``, but the result goes to ``done``, possibly later."""
+        result = self.ingest(raw, headers, ip, source, run_id, now)
+        if done:
+            done(result)
+
+    @property
+    def protected(self) -> bool:
+        return self.defended
+
+    def active_layers(self) -> list[str]:
+        return [layer["id"] for layer in LAYERS] if self.defended else []
+
+    def record(
+        self, result: IngestResult, ip: str, source: str, run_id: int | None, now: float
+    ) -> None:
         p = result.payload if result.payload and "bus_id" in result.payload else {}
         layer = None if result.accepted else layer_of(result.reason)
         self.events.append(
@@ -193,6 +227,7 @@ class Lane:
                 http=result.status,
                 reason=result.reason,
                 layer=layer,
+                layers_on=len(self.active_layers()),
             )
         )
         traffic = "legit" if source == "legit" else "attack"
@@ -202,7 +237,6 @@ class Lane:
         else:
             self.layer_counts[layer] += 1
             self.reason_counts[reason_key(result.reason)] += 1
-        return result
 
     def events_since(self, after_id: int) -> list[Event]:
         return [e for e in self.events if e.id > after_id]

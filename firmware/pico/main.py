@@ -32,8 +32,7 @@ def run(button, mode_led, alert_led):
     # ticks_ms() wraps after some days, so uptime is added up from differences.
     uptime = 0
     last_tick = time.ticks_ms()
-    line = bytearray()
-    too_long = False
+    skipping = False
 
     while True:
         tick = time.ticks_ms()
@@ -46,21 +45,13 @@ def run(button, mode_led, alert_led):
 
         if not poller.poll(1):
             continue
-        # Bounded, so a steady stream cannot starve the button and LEDs.
-        for _ in range(256):
-            c = stdin.read(1)
-            if c == b"\n":
-                if not too_long:
-                    send(device.handle_line(bytes(line), uptime))
-                line = bytearray()
-                too_long = False
-                break
-            if len(line) < MAX_LINE:
-                line.extend(c)
-            else:
-                too_long = True
-            if not poller.poll(0):
-                break
+        # readline() runs in C, far faster than byte by byte. It waits for the rest of
+        # a line, which is fine because the PC always writes whole lines.
+        line = stdin.readline(MAX_LINE)
+        complete = line.endswith(b"\n")
+        if complete and not skipping:
+            send(device.handle_line(line, uptime))
+        skipping = not complete  # drop the tail of an overlong line too
 
 
 def main():

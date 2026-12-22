@@ -1,8 +1,8 @@
 """Attacks the lab console can launch.
 
 Each attack mirrors a script in ``attacks/`` (same payloads, same pacing), but
-sends in process to the chosen lanes at once, so the open and defended lanes see
-byte-for-byte the same traffic. Every attack records, per lane, what was sent,
+sends in process to the chosen lanes at once, so every lane sees byte-for-byte the
+same traffic. A lane may answer later (the Pico does); ``settle`` waits for that. Every attack records, per lane, what was sent,
 what got through, and which layer stopped the rest.
 """
 
@@ -15,6 +15,7 @@ import random
 import time
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import partial
 from typing import TYPE_CHECKING, Awaitable, Callable
 
 from ..config import SETTINGS
@@ -26,6 +27,7 @@ from ..geo import (
     haversine_m,
     point_at_distance,
 )
+from ..ingest import IngestResult
 from ..signing import signed_headers
 from .lanes import Lane, layer_of, reason_key
 
@@ -140,17 +142,27 @@ class AttackRun:
     result: dict = field(default_factory=dict)
     stats: dict[str, LaneStats] = field(default_factory=dict)
     keep_trail: bool = True
+    _pending: int = 0
+    _settled: asyncio.Event = field(default_factory=asyncio.Event)
 
     def __post_init__(self) -> None:
         self.stats = {lane.name: LaneStats() for lane in self.lanes}
 
-    def deliver(self, body: bytes, headers: dict[str, str], ip: str) -> dict[str, int]:
-        """Send one request to every target lane; return HTTP status per lane."""
-        codes = {}
-        for lane in self.lanes:
-            res = lane.ingest(body, headers, ip, self.kind, self.id)
-            st = self.stats[lane.name]
-            st.sent += 1
+    def deliver(
+        self,
+        body: bytes,
+        headers: dict[str, str],
+        ip: str,
+        on_result: Callable[[str, bool], None] | None = None,
+    ) -> None:
+        """Send one request to every target lane. ``on_result(lane, accepted)``."""
+        step, now = self.step, time.time()
+
+        def finish(name: str, res: IngestResult) -> None:
+            self._pending -= 1
+            if not self._pending:
+                self._settled.set()
+            st = self.stats[name]
             if res.accepted:
                 st.accepted += 1
             else:
@@ -159,10 +171,21 @@ class AttackRun:
                 st.layers[layer_of(res.reason)] += 1
             if self.keep_trail and res.payload and "lat" in res.payload:
                 st.trail.append(
-                    [res.payload["lat"], res.payload["lon"], res.accepted, self.step]
+                    [res.payload["lat"], res.payload["lon"], res.accepted, step]
                 )
-            codes[lane.name] = res.status
-        return codes
+            if on_result:
+                on_result(name, res.accepted)
+
+        for lane in self.lanes:
+            self.stats[lane.name].sent += 1
+            self._pending += 1
+            lane.submit(body, headers, ip, self.kind, self.id, now, partial(finish, lane.name))
+
+    async def settle(self) -> None:
+        """Wait until every lane has answered every request."""
+        while self._pending:
+            self._settled.clear()
+            await self._settled.wait()
 
     def note(self, text: str) -> None:
         self.notes.append(text)
@@ -316,15 +339,18 @@ async def drift(
             "bus_id": bus, "lat": round(pos[0], 6), "lon": round(pos[1], 6),
             "speed_kmh": speed, "status": "in_service", "timestamp": None,
         })
-        codes = run.deliver(body, _signed(body), COMPROMISED_IP)
-        for name, code in codes.items():
-            if code < 400:
+
+        def judged(name: str, accepted: bool, i: int = i, off: float = off) -> None:
+            if accepted:
                 max_ok[name] = max(max_ok[name], off)
             elif name not in first_block:
                 first_block[name] = i
                 run.note(f"[{name}] 第 {i} 步 (偏離 {off:.0f} m) 開始被擋")
+
+        run.deliver(body, _signed(body), COMPROMISED_IP, judged)
         prev = pos
         await asyncio.sleep(dt)
+    await run.settle()
     run.result = {
         "max_accepted_offroute_m": {k: round(v) for k, v in max_ok.items()},
         "first_blocked_step": first_block,
@@ -362,6 +388,7 @@ async def poison(
         run.deliver(body, _signed(body), COMPROMISED_IP)
         await asyncio.sleep(dt)
 
+    await run.settle()
     remaining = max(0.0, stop.offset_m - offset)
     honest = round(remaining / 1000.0 / real_speed * 60.0, 1)
     shown = {}

@@ -1,21 +1,23 @@
 """Lab console web app.
 
     python -m cybertransit.cli lab          # then open http://127.0.0.1:8000/lab
+    python -m cybertransit.cli lab --pico   # adds a lane judged by a Pico over USB
 
 Routes:
 
 * ``/lab``                     the visual console
 * ``/lab/api/meta``            route geometry, defense layers, attack catalog
-* ``/lab/api/state?since=N``   live state of truth + both lanes, new events
-* ``/lab/api/attacks``         POST ``{"kind": ..., "target": "both|open|defended"}``
+* ``/lab/api/state?since=N``   live state of truth + every lane, new events
+* ``/lab/api/attacks``         POST ``{"kind": ..., "target": "both|open|defended|pico"}`` (both = every lane)
 * ``/lab/api/reset``           POST: clear everything and restart the feed
-* ``/lanes/{open|defended}/``  each lane as a normal transport server
+* ``/lanes/{open|defended|pico}/``  each lane as a normal transport server
   (``/update``, ``/api/board``, ``/health``), so the scripts in ``attacks/``
   work against it too: ``python attacks/spoof.py --server http://127.0.0.1:8000/lanes/open``
 """
 
 from __future__ import annotations
 
+import asyncio
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -48,6 +50,8 @@ def create_lab_app(lab: Lab | None = None, autostart: bool = True) -> FastAPI:
             lab.start()
         yield
         await lab.stop()
+        if lab.pico:
+            lab.pico.close()
 
     app = FastAPI(title="CyberTransit Lab Console", version=__version__, lifespan=lifespan)
     app.state.lab = lab
@@ -94,7 +98,14 @@ def create_lab_app(lab: Lab | None = None, autostart: bool = True) -> FastAPI:
         lane = lane_or_404(name)
         raw = await request.body()
         ip = request.client.host if request.client else "unknown"
-        return ingest_response(lane.ingest(raw, request.headers, ip, "external", now=time.time()))
+        answer = asyncio.get_running_loop().create_future()
+
+        def done(result) -> None:
+            if not answer.done():  # the client may have given up
+                answer.set_result(result)
+
+        lane.submit(raw, request.headers, ip, "external", now=time.time(), done=done)
+        return ingest_response(await answer)
 
     @app.get("/lanes/{name}/api/board")
     async def lane_board(name: str):
@@ -107,7 +118,7 @@ def create_lab_app(lab: Lab | None = None, autostart: bool = True) -> FastAPI:
         return {
             "status": "ok",
             "route": lab.route.route_name,
-            "defended": lane.defended,
+            "defended": lane.defended,  # the Pico lane always wants signed traffic
             "active_buses": len(lane.store.buses()),
         }
 

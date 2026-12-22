@@ -4,6 +4,7 @@
     python -m cybertransit.cli replay  [--once] [--server URL]
     python -m cybertransit.cli board   [--server URL]
     python -m cybertransit.cli lab     [--host H] [--port P]   (visual attack/defense console)
+    python -m cybertransit.cli pico    [--port COM3 | --sim]   (a Pico 2 W does the checking)
 """
 
 from __future__ import annotations
@@ -45,6 +46,21 @@ def _cmd_lab(args: argparse.Namespace) -> int:
         port=args.port,
         log_level="warning",
     )
+    return 0
+
+
+def _cmd_pico(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from .pico import PicoError, create_pico_app
+
+    try:
+        app = create_pico_app(args.serial_port, args.sim)
+    except PicoError as exc:
+        print(f"Pico: {exc}", file=sys.stderr)
+        return 1
+    print(f"CyberTransit transport server [PICO]  http://{args.host}:{args.http_port}/board")
+    uvicorn.run(app, host=args.host, port=args.http_port, log_level="warning")
     return 0
 
 
@@ -111,6 +127,13 @@ def build_parser() -> argparse.ArgumentParser:
     lab.add_argument("--host", default=SETTINGS.host)
     lab.add_argument("--port", type=int, default=SETTINGS.port)
     lab.set_defaults(func=_cmd_lab)
+
+    pico = sub.add_parser("pico", help="transport server guarded by a Pico over USB")
+    pico.add_argument("--port", dest="serial_port", default=None, help="serial port, e.g. COM3")
+    pico.add_argument("--sim", action="store_true", help="simulate the Pico, no hardware")
+    pico.add_argument("--host", default=SETTINGS.host)
+    pico.add_argument("--http-port", type=int, default=SETTINGS.port)
+    pico.set_defaults(func=_cmd_pico)
 
     v = sub.add_parser("verify", help="rerun all attacks on open vs defended servers")
     v.set_defaults(func=_cmd_verify)

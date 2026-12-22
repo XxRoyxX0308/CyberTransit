@@ -57,16 +57,24 @@ def _defense_default() -> bool:
     return os.environ.get("CYBERTRANSIT_DEFENSE", "off").lower() in {"on", "1", "true"}
 
 
-def create_app(route: RouteModel | None = None, defended: bool | None = None) -> FastAPI:
+def create_app(
+    route: RouteModel | None = None, defended: bool | None = None, pipeline=None
+) -> FastAPI:
+    """``pipeline`` replaces the built-in defense, e.g. with the Pico gateway."""
     route = route or RouteModel.from_file()
     store = StateStore(route)
-    defended = _defense_default() if defended is None else defended
+    if pipeline is not None:
+        defended = True
+    elif defended is None:
+        defended = _defense_default()
+    if defended and pipeline is None:
+        pipeline = SecurityPipeline(route, SETTINGS)
 
     app = FastAPI(title="CyberTransit Transport Server", version=__version__)
     app.state.store = store
     app.state.route = route
     app.state.defended = defended
-    app.state.pipeline = SecurityPipeline(route, SETTINGS) if defended else None
+    app.state.pipeline = pipeline
 
     @app.get("/", include_in_schema=False)
     def root() -> RedirectResponse:

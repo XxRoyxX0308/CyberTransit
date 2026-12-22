@@ -49,6 +49,7 @@ _REASON_LAYER = {
     "speed_lie_trend": "dynamic",
     "off_route": "route",
     "physics_anomaly": "physics",
+    "nonce_cache_full": "rate",
     "invalid_json": "schema",
     "schema_invalid": "schema",
 }
@@ -71,6 +72,9 @@ _EXPLAIN = {
     "speed_lie_trend": "長期回報速度與位移不符",
     "off_route": f"位置偏離 307 路線超過 {SETTINGS.max_offroute_m:.0f} m",
     "physics_anomaly": "位置不符合車輛運動模型 (Kalman 異常)",
+    "nonce_cache_full": "短時間內簽章封包太多，Pico 的 nonce 紀錄已滿",
+    "clock_not_set": "Pico 還沒對時，無法判斷簽章是否過期",
+    "pico_unavailable": "Pico 沒有回應，為了安全先拒絕",
     "invalid_json": "封包不是合法 JSON",
     "schema_invalid": "欄位格式不正確",
 }

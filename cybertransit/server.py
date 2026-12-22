@@ -10,24 +10,47 @@ The ingestion contract is identical in both modes; only the checks differ:
 
 from __future__ import annotations
 
-import json
 import os
 import time
 from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from pydantic import ValidationError
 
 from . import ATTRIBUTION, __version__
 from .board import BOARD_HTML
 from .config import SETTINGS
 from .eta import compute_etas
-from .models import BoardResponse, StopETA, TelemetryUpdate, UpdateAccepted
-from .security import RequestInfo, SecurityPipeline
+from .ingest import ingest, ingest_response
+from .models import BoardResponse, StopETA
+from .security import SecurityPipeline
 from .state import RouteModel, StateStore
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
+
+
+def build_board(route: RouteModel, store: StateStore) -> BoardResponse:
+    """The smart stop board for the current bus states."""
+    etas = compute_etas(route, store.buses())
+    stops = [
+        StopETA(
+            sequence=e.sequence,
+            stop_id=e.stop_id,
+            name_zh=e.name_zh,
+            name_en=e.name_en,
+            eta_minutes=e.eta_minutes,
+            serving_bus=e.serving_bus,
+        )
+        for e in etas
+    ]
+    return BoardResponse(
+        route_name=route.route_name,
+        direction_label=route.direction_label,
+        updated_at=datetime.now(TAIPEI_TZ).isoformat(timespec="seconds"),
+        attribution=route.attribution or ATTRIBUTION,
+        stops=stops,
+        active_buses=len(store.buses()),
+    )
 
 
 def _defense_default() -> bool:
@@ -61,64 +84,19 @@ def create_app(route: RouteModel | None = None, defended: bool | None = None) ->
     @app.post("/update")
     async def update(request: Request) -> JSONResponse:
         raw = await request.body()
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
-            return JSONResponse({"detail": "invalid_json"}, status_code=400)
-        try:
-            model = TelemetryUpdate(**data)
-        except ValidationError as exc:
-            return JSONResponse({"detail": exc.errors()}, status_code=422)
-
-        payload = model.model_dump()
-        now = time.time()
-
-        if app.state.pipeline is not None:
-            req = RequestInfo(
-                client_ip=request.client.host if request.client else "unknown",
-                headers=request.headers,
-                raw_body=raw,
-                payload=payload,
-                received_at=now,
-            )
-            decision = app.state.pipeline.evaluate(req)
-            if not decision.ok:
-                return JSONResponse(
-                    {"detail": decision.reason}, status_code=decision.status
-                )
-
-        store.apply_update(
-            bus_id=payload["bus_id"],
-            lat=payload["lat"],
-            lon=payload["lon"],
-            speed_kmh=payload["speed_kmh"],
-            status=payload["status"],
-            timestamp=payload["timestamp"],
+        result = ingest(
+            store,
+            app.state.pipeline,
+            raw,
+            request.headers,
+            request.client.host if request.client else "unknown",
+            time.time(),
         )
-        return JSONResponse(UpdateAccepted(bus_id=payload["bus_id"]).model_dump())
+        return ingest_response(result)
 
     @app.get("/api/board", response_model=BoardResponse)
     def api_board() -> BoardResponse:
-        etas = compute_etas(route, store.buses())
-        stops = [
-            StopETA(
-                sequence=e.sequence,
-                stop_id=e.stop_id,
-                name_zh=e.name_zh,
-                name_en=e.name_en,
-                eta_minutes=e.eta_minutes,
-                serving_bus=e.serving_bus,
-            )
-            for e in etas
-        ]
-        return BoardResponse(
-            route_name=route.route_name,
-            direction_label=route.direction_label,
-            updated_at=datetime.now(TAIPEI_TZ).isoformat(timespec="seconds"),
-            attribution=route.attribution or ATTRIBUTION,
-            stops=stops,
-            active_buses=len(store.buses()),
-        )
+        return build_board(route, store)
 
     @app.get("/board", response_class=HTMLResponse, include_in_schema=False)
     def board() -> str:

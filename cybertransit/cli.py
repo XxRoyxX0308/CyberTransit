@@ -3,6 +3,7 @@
     python -m cybertransit.cli serve   [--defended] [--host H] [--port P]
     python -m cybertransit.cli replay  [--once] [--server URL]
     python -m cybertransit.cli board   [--server URL]
+    python -m cybertransit.cli lab     [--host H] [--port P]   (visual attack/defense console)
 """
 
 from __future__ import annotations
@@ -23,6 +24,22 @@ def _cmd_serve(args: argparse.Namespace) -> int:
     print(f"CyberTransit transport server [{mode}]  http://{args.host}:{args.port}")
     uvicorn.run(
         "cybertransit.server:create_app",
+        factory=True,
+        host=args.host,
+        port=args.port,
+        log_level="warning",
+    )
+    return 0
+
+
+def _cmd_lab(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    print(f"CyberTransit lab console  http://{args.host}:{args.port}/lab")
+    print("  open lane     : defense OFF   (scripts: --server http://HOST:PORT/lanes/open)")
+    print("  defended lane : defense ON    (scripts: --server http://HOST:PORT/lanes/defended)")
+    uvicorn.run(
+        "cybertransit.lab.app:create_lab_app",
         factory=True,
         host=args.host,
         port=args.port,
@@ -89,6 +106,11 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser("board", help="terminal smart-stop board view")
     b.add_argument("--server", default=None, help="server base URL")
     b.set_defaults(func=_cmd_board)
+
+    lab = sub.add_parser("lab", help="visual console: attacks vs open and defended lanes")
+    lab.add_argument("--host", default=SETTINGS.host)
+    lab.add_argument("--port", type=int, default=SETTINGS.port)
+    lab.set_defaults(func=_cmd_lab)
 
     v = sub.add_parser("verify", help="rerun all attacks on open vs defended servers")
     v.set_defaults(func=_cmd_verify)

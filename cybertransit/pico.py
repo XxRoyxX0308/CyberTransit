@@ -23,6 +23,7 @@ from typing import Callable
 
 from .config import REPO_ROOT, SETTINGS, Settings
 from .security import Decision, RequestInfo
+from .security.kalman import KalmanBank
 from .signing import NONCE_HEADER, SIGNATURE_HEADER, TIMESTAMP_HEADER, TOKEN_HEADER
 from .state import RouteModel
 
@@ -38,6 +39,7 @@ class PicoError(RuntimeError):
 def device_config(route: RouteModel, settings: Settings = SETTINGS) -> dict:
     """What the firmware needs to know, taken from the same settings as the PC defense."""
     fence = settings.geofence
+    kalman = KalmanBank(route.polyline[0])  # for its noise defaults
     limits = {
         "max_age_ms": int(settings.signature_max_age_s * 1000),
         "max_nonces": 512,
@@ -49,6 +51,9 @@ def device_config(route: RouteModel, settings: Settings = SETTINGS) -> dict:
         "geofence": (fence.lat_min, fence.lat_max, fence.lon_min, fence.lon_max),
         "allowed_status": tuple(settings.allowed_status),
         "max_offroute_m": settings.max_offroute_m,
+        "gate_sigma": settings.kalman_gate_sigma,
+        "kalman_r_std": kalman.r_std,
+        "kalman_q_accel": kalman.q_accel,
         "direct_check_s": settings.direct_speed_check_s,
         "lie_limit": settings.speed_lie_limit,
         "nominal_interval_ms": int(settings.replay_interval_s * 1000),

@@ -1,6 +1,7 @@
 """Tests for the Pico gateway: firmware logic, LED/button timing, and the PC bridge."""
 
 import json
+import random
 import sys
 import time
 
@@ -12,6 +13,7 @@ from cybertransit.geo import destination_point, point_at_distance
 from cybertransit.pico import FIRMWARE_DIR, PicoError, PicoPipeline, SimLink, device_config
 from cybertransit.pico_vectors import build_vectors, reason_key
 from cybertransit.security.auth import Authenticator
+from cybertransit.security.kalman import BusKalman
 from cybertransit.server import create_app
 from cybertransit.signing import sign, signed_headers
 from cybertransit.state import RouteModel
@@ -19,6 +21,7 @@ from cybertransit.state import RouteModel
 sys.path.append(str(FIRMWARE_DIR))
 
 from ct_gateway import Gateway, hmac_sha256_hex  # noqa: E402
+from ct_kalman import Kalman  # noqa: E402
 from ct_panel import HOLD_MS, Alert, Button  # noqa: E402
 
 NOW_S = 1_800_000_000
@@ -138,8 +141,22 @@ def test_whole_scenario_matches_the_python_defense():
         "ok", "missing_or_invalid_token", "bad_signature", "replayed_nonce", "stale_signature",
         "rate_limited", "bus_rate_limited", "gateway_rate_limited", "status_not_allowed",
         "reported_speed_over_limit", "outside_geofence", "implied_speed_over_limit",
-        "speed_mismatch", "speed_lie_trend", "off_route",
+        "speed_mismatch", "speed_lie_trend", "off_route", "physics_anomaly",
     }
+
+
+def test_kalman_matches_the_numpy_filter():
+    rng = random.Random(307)
+    ours, theirs = Kalman(0.0, 0.0, 6.0, 0.5), BusKalman((0.0, 0.0), 0.0, 6.0, 0.5)
+    x = y = t = 0.0
+    for _ in range(200):
+        dt, spread = rng.uniform(0.0, 60.0), rng.choice([0.0, 15.0])
+        x, y, t = x + rng.uniform(-9, 20) * dt, y + rng.uniform(-5, 5) * dt, t + dt
+        nis, step = ours.innovate(x, y, dt, spread)
+        assert nis == pytest.approx(theirs.nis((x, y), t, spread), rel=1e-6)
+        ours.update(step)
+        theirs.update((x, y), t, spread)
+        assert [ours.x, ours.y, ours.vx, ours.vy] == pytest.approx(list(theirs.x), abs=1e-6)
 
 
 def _send(g, t_ms, n, **changes):

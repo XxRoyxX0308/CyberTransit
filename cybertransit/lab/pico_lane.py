@@ -19,10 +19,9 @@ from typing import Callable, Mapping
 from ..ingest import IngestResult, ingest
 from ..pico import PicoPipeline
 from ..security import Decision, RequestInfo
-from .lanes import LAYERS, Lane
+from .lanes import Lane
 
 MAX_QUEUED_PER_IP = 2000
-MISSING_LAYERS = {"physics"}  # the firmware has no Kalman filter
 
 
 class _Decided:
@@ -59,9 +58,7 @@ class PicoLane(Lane):
         return self.pico.defended is not False
 
     def active_layers(self) -> list[str]:
-        if not self.protected:
-            return []
-        return [layer["id"] for layer in LAYERS if layer["id"] not in MISSING_LAYERS]
+        return super().active_layers() if self.protected else []
 
     def device(self) -> dict:
         return {

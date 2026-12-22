@@ -404,7 +404,7 @@ function renderLaneStats(name) {
     const on = lane.active_layers.includes(id);
     box.classList.toggle("off", !on);
     if (!on && !n) {
-      box.querySelector(".lc").textContent = lane.defended ? "未實作" : "已關閉";
+      box.querySelector(".lc").textContent = "已關閉";
       prev[id] = n;
       return;
     }

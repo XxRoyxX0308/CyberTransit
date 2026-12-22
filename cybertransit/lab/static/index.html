@@ -39,7 +39,7 @@
 
 <p class="hint lanes-hint">怎麼看：每台伺服器收到<b>完全相同</b>的合法回放與攻擊封包。「防禦關閉」沒有檢查，攻擊直接改寫看板；「防禦開啟」的每個封包都要通過 7 層檢查，被擋下的封包在地圖上標 ✕、在「請求紀錄」可點開看內容與原因。
 進階攻擊 (隱匿漂移、ETA 下毒) 來自擁有合法金鑰的被入侵車機：防禦開啟時仍會漏掉「看起來完全正常」的前幾筆，這是刻意保留的真實結果。
-<span id="pico-hint" hidden>「Pico 實體板」由 USB 上的板子判定，目前沒有 Kalman 物理模型這一層；板子收到的封包不含來源資訊，外接 LED 會同步閃爍。</span></p>
+<span id="pico-hint" hidden>「Pico 實體板」由 USB 上的板子跑同樣的 7 層檢查；板子收到的封包不含來源資訊，外接 LED 會同步閃爍。</span></p>
 <section class="lanes" id="lanes"></section>
 
 <section class="row-2">

@@ -1,7 +1,6 @@
 """One scripted scenario, judged by the Python defense, to compare the Pico against.
 
-It mixes the recorded Route 307 feed with attacks on every layer the Pico implements.
-The Kalman layer is switched off because the firmware does not have it. Each vector
+It mixes the recorded Route 307 feed with attacks on every defense layer. Each vector
 carries its own time, so minutes of traffic can be checked in seconds.
 """
 
@@ -79,6 +78,13 @@ def build_vectors(route: RouteModel) -> list[dict]:
         s.add("slow poison", 10 + 6 * i, "poison-6s", on_route(2000 + 36.7 * i), 2.0)
         s.add("honest", 10 + 6 * i, "honest-6s", on_route(2000 + 36.7 * i), 22.0)
 
+    # A steady bus, then hops back: under every speed limit and on the route, but not a
+    # movement a bus going the other way can make.
+    for i in range(12):
+        s.add("steady", 20 + 3 * i, "hopper", on_route(2000 + 17 * i), 20.0)
+    s.add("hop", 56, "hopper", on_route(2187 - 70), 60.0)
+    s.add("steady", 59, "hopper", on_route(2000 + 17 * 13), 20.0)
+
     # Floods, after the feed so their shared limits do not blur the cases above.
     end = offsets[-1] + 30
     for i in range(60):
@@ -90,7 +96,6 @@ def build_vectors(route: RouteModel) -> list[dict]:
     vectors = sorted(s.packets, key=lambda p: p["t"])
     pipe = SecurityPipeline(route, replace(SETTINGS))
     pipe.audit.record = lambda *args: None
-    pipe.kalman.check = lambda *args: (True, "ok")
     for v in vectors:
         d = pipe.evaluate(RequestInfo(
             "usb", dict(zip(HEADER_NAMES, v["h"])), v["body"].encode(),

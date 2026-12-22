@@ -1,7 +1,7 @@
 """The packet checks, in order: token, signature and anti-replay, rate limits, motion.
 
 A port of ``cybertransit/security/pipeline.py`` and ``auth.py`` with the same reasons
-and status codes, except the Kalman layer. Every packet arrives over one USB cable, so
+and status codes. Every packet arrives over one USB cable, so
 per-IP limits treat the cable as a single source.
 
 Runs on MicroPython and on CPython (tests, simulator), so it sticks to what both

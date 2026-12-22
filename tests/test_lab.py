@@ -155,7 +155,7 @@ def test_pico_lane_agrees_with_the_defended_lane(pico_lab, no_sleep, kind):
     assert _verdicts(run, "pico") == _verdicts(run, "defended")
     lanes = pico_lab.state()["lanes"]
     assert lanes["pico"]["counts"] == lanes["defended"]["counts"]
-    assert "physics" not in lanes["pico"]["active_layers"]
+    assert lanes["pico"]["active_layers"] == lanes["defended"]["active_layers"]
 
 
 def test_flood_does_not_delay_real_buses_on_the_pico_lane(pico_lab, no_sleep):

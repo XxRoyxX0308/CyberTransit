@@ -1,7 +1,7 @@
-"""Is this a believable bus? Static limits, speed cross-check, and route matching.
+"""Is this a believable bus? Static limits, speed, route matching, and physics.
 
-A port of ``security/plausibility.py``, ``motion.py`` and ``mapmatch.py``; those
-explain the reasoning. Differences:
+A port of ``security/plausibility.py``, ``motion.py``, ``mapmatch.py`` and the Kalman
+step of ``pipeline.py``; those explain the reasoning. Differences:
 
 * Positions become metres from the start of the route as soon as they arrive.
   MicroPython floats are single precision, about 0.4 m at Taipei's longitude, but
@@ -12,6 +12,8 @@ explain the reasoning. Differences:
 
 import math
 
+from ct_kalman import Kalman
+
 EARTH_RADIUS_M = 6371000.0
 SAME_FIX_M = 0.5
 MIN_GAP_S = 0.2
@@ -19,12 +21,13 @@ MIN_SPEED_FOR_RATIO = 5.0
 
 
 class _Track:
-    def __init__(self, x, y, now, silence_ms):
+    def __init__(self, x, y, now, silence_ms, kalman):
         self.x = x
         self.y = y
         self.first_seen = now
         self.last_seen = now
         self.silence_ms = silence_ms
+        self.kalman = kalman
         self.lies = (0.0, 0.0)  # (claims too slow, claims too fast)
 
 
@@ -57,7 +60,7 @@ class MotionChecker:
         x, y = self._to_xy(p["lat"], p["lon"])
         track = self._tracks.get(bus_id)
         dist = 0.0
-        lies = None
+        lies = step = None
         if track is not None:
             dist = math.sqrt((x - track.x) ** 2 + (y - track.y) ** 2)
             dt_min = (now - track.last_seen) / 1000
@@ -77,9 +80,16 @@ class MotionChecker:
         if off_route > self.limits["max_offroute_m"]:
             return 422, "off_route({:.0f}m)".format(off_route)
 
-        if track is None and not self._make_room(now):
-            return 429, "bus_table_full"
-        self._commit(bus_id, track, x, y, dist, lies, now)
+        if track is None:
+            if not self._make_room(now):
+                return 429, "bus_table_full"
+        elif dist > SAME_FIX_M:
+            # Uncertain timing becomes uncertain position at the bus's average speed.
+            spread = dist / dt_max * (dt_max - dt_min) if dt_max > 0 else 0.0
+            nis, step = track.kalman.innovate(x, y, dt_max, spread)
+            if nis > self.limits["gate_sigma"] ** 2:
+                return 422, "physics_anomaly(sigma={:.1f})".format(math.sqrt(nis))
+        self._commit(bus_id, track, x, y, step, lies, now)
         return 200, "ok"
 
     def _check_static(self, p):
@@ -133,15 +143,17 @@ class MotionChecker:
             del self._tracks[bus_id]
         return len(self._tracks) < self.limits["max_buses"]
 
-    def _commit(self, bus_id, track, x, y, dist, lies, now):
+    def _commit(self, bus_id, track, x, y, step, lies, now):
         if track is None:
-            self._tracks[bus_id] = _Track(x, y, now, 0)
+            kalman = Kalman(x, y, self.limits["kalman_r_std"], self.limits["kalman_q_accel"])
+            self._tracks[bus_id] = _Track(x, y, now, 0, kalman)
             return
         if lies is not None:
             track.lies = self._next_scores(track, lies)
-        if dist <= SAME_FIX_M:
+        if step is None:  # the same fix again
             track.last_seen = now
             return
+        track.kalman.update(step)
         quiet = now - track.last_seen - self.limits["nominal_interval_ms"]
         track.silence_ms = min(max(0, quiet), self.limits["max_silence_ms"])
         track.x, track.y = x, y

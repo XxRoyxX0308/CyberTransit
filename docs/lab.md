@@ -15,7 +15,7 @@ One process, three in-memory servers, all fed the same real Route 307 replay:
 | **Defended lane** (防禦開啟) | legit feed + attacks, full 7-layer pipeline | shows what gets blocked, by which layer, and why |
 
 With `--pico` there is a fourth server, the **Pico lane** (Pico 實體板): the same traffic,
-judged by a board on USB with six of the seven layers. See [Pico gateway](pico.md).
+judged by a board on USB running the same seven layers. See [Pico gateway](pico.md).
 
 Attacks launched from the page go to every lane byte for byte (or to one lane, by
 the target switch), so any difference between them is the defense's doing.

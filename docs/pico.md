@@ -6,7 +6,7 @@ verdict, so the replayer, stop board, and attack scripts work unchanged.
 
 ```
 replay / attacks ──HTTP──► server (PC) ──USB──► Pico: token → HMAC/nonce → rate
-                              ▲                    │  → plausibility → speed → route
+                              ▲                    │  → plausibility → speed → route → Kalman
                               └── 200 / 401 ───────┘
 ```
 
@@ -68,16 +68,15 @@ python scripts/pico_parity.py     # stop the server first: it needs the USB port
 ```
 
 This runs one scenario, the recorded feed mixed with attacks on every layer, on the
-board and compares each verdict with the Python defense (Kalman switched off). Measured
+board and compares each verdict with the Python defense. Measured
 on 2026-12-22 on a Pico 2 W with MicroPython 1.29.0:
 
 | Packets | Different verdicts | Mean check | Worst check | Free memory |
 | --- | --- | --- | --- | --- |
-| 850 | 0 | 6.8 ms | 20.6 ms | 377 KB |
+| 864 | 0 | 7.0 ms | 20.4 ms | 364 KB |
 
 ## Limits
 
-- **No Kalman layer yet.** All other layers of the PC defense are on the board.
 - **First report of a bus:** there is nothing to compare it with, so a false speed in it
   is accepted. Later ones are refused.
 - **Stealth drift:** refused beyond 120 m off the route. A shorter drift passes, as with

@@ -3,7 +3,8 @@
     python -m cybertransit.cli serve   [--defended] [--host H] [--port P]
     python -m cybertransit.cli replay  [--once] [--server URL]
     python -m cybertransit.cli board   [--server URL]
-    python -m cybertransit.cli lab     [--host H] [--port P]   (visual attack/defense console)
+    python -m cybertransit.cli lab     [--pico [COM3|sim]] [--host H] [--port P]   (visual console)
+    python -m cybertransit.cli pico    [--port COM3 | --sim]   (a Pico 2 W does the checking)
 """
 
 from __future__ import annotations
@@ -35,16 +36,49 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 def _cmd_lab(args: argparse.Namespace) -> int:
     import uvicorn
 
+    from .lab import Lab
+    from .lab.app import create_lab_app
+    from .pico import OUTDATED, PicoError, connect_pico
+    from .state import RouteModel
+
+    route = RouteModel.from_file()
+    pico = None
+    if args.pico:
+        sim = args.pico == "sim"
+        try:
+            pico = connect_pico(route, None if args.pico in ("auto", "sim") else args.pico, sim)
+        except PicoError as exc:
+            print(f"Pico: {exc}", file=sys.stderr)
+            return 1
+        if pico.build != pico.expected_build:
+            print(OUTDATED)
+
     print(f"CyberTransit lab console  http://{args.host}:{args.port}/lab")
     print("  open lane     : defense OFF   (scripts: --server http://HOST:PORT/lanes/open)")
     print("  defended lane : defense ON    (scripts: --server http://HOST:PORT/lanes/defended)")
+    if pico:
+        print(f"  pico lane     : {pico.port_name}   (scripts: --server http://HOST:PORT/lanes/pico)")
     uvicorn.run(
-        "cybertransit.lab.app:create_lab_app",
-        factory=True,
+        create_lab_app(Lab(route, pico)),
         host=args.host,
         port=args.port,
         log_level="warning",
     )
+    return 0
+
+
+def _cmd_pico(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from .pico import PicoError, create_pico_app
+
+    try:
+        app = create_pico_app(args.serial_port, args.sim)
+    except PicoError as exc:
+        print(f"Pico: {exc}", file=sys.stderr)
+        return 1
+    print(f"CyberTransit transport server [PICO]  http://{args.host}:{args.http_port}/board")
+    uvicorn.run(app, host=args.host, port=args.http_port, log_level="warning")
     return 0
 
 
@@ -110,7 +144,18 @@ def build_parser() -> argparse.ArgumentParser:
     lab = sub.add_parser("lab", help="visual console: attacks vs open and defended lanes")
     lab.add_argument("--host", default=SETTINGS.host)
     lab.add_argument("--port", type=int, default=SETTINGS.port)
+    lab.add_argument(
+        "--pico", nargs="?", const="auto", default=None, metavar="PORT",
+        help="add a lane judged by a Pico: --pico, --pico COM3, or --pico sim",
+    )
     lab.set_defaults(func=_cmd_lab)
+
+    pico = sub.add_parser("pico", help="transport server guarded by a Pico over USB")
+    pico.add_argument("--port", dest="serial_port", default=None, help="serial port, e.g. COM3")
+    pico.add_argument("--sim", action="store_true", help="simulate the Pico, no hardware")
+    pico.add_argument("--host", default=SETTINGS.host)
+    pico.add_argument("--http-port", type=int, default=SETTINGS.port)
+    pico.set_defaults(func=_cmd_pico)
 
     v = sub.add_parser("verify", help="rerun all attacks on open vs defended servers")
     v.set_defaults(func=_cmd_verify)

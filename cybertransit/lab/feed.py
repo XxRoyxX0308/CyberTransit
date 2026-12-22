@@ -67,7 +67,7 @@ class LegitFeed:
             payload["speed_kmh"], payload["status"], payload["timestamp"],
         )
         for lane in self.lanes:
-            lane.ingest(body, headers, GATEWAY_IP, "legit", now=now)
+            lane.submit(body, headers, GATEWAY_IP, "legit", now=now)
         self.captured[payload["bus_id"]].append(Packet(now, body, headers, payload))
 
     async def run(self) -> None:

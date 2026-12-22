@@ -14,7 +14,7 @@
     <div class="logo">CT</div>
     <div>
       <h1>CyberTransit 攻防實驗室</h1>
-      <div class="sub">台北 <b id="route-name">307</b> 路公車遙測 · 同一份流量同時送進「防禦關閉」與「防禦開啟」兩台伺服器</div>
+      <div class="sub">台北 <b id="route-name">307</b> 路公車遙測 · 同一份流量同時送進有防禦和沒有防禦的伺服器</div>
     </div>
   </div>
   <div class="feed">
@@ -30,21 +30,17 @@
     <h2>① 發動攻擊</h2>
     <div class="target" role="radiogroup" aria-label="攻擊目標">
       <span class="muted">攻擊目標：</span>
-      <label><input type="radio" name="target" value="both" checked /> 兩台同時 (對照)</label>
-      <label><input type="radio" name="target" value="open" /> 只打防禦關閉</label>
-      <label><input type="radio" name="target" value="defended" /> 只打防禦開啟</label>
+      <span id="targets"></span>
     </div>
   </div>
   <div id="attack-cards" class="attack-cards"></div>
   <div id="toast" class="toast" hidden></div>
 </section>
 
-<p class="hint lanes-hint">怎麼看：左右兩台伺服器收到<b>完全相同</b>的合法回放與攻擊封包。左邊沒有防禦，攻擊直接改寫看板；右邊每個封包都要通過 7 層檢查，被擋下的封包在地圖上標 ✕、在「請求紀錄」可點開看內容與原因。
-進階攻擊 (隱匿漂移、ETA 下毒) 來自擁有合法金鑰的被入侵車機：防禦開啟時仍會漏掉「看起來完全正常」的前幾筆，這是刻意保留的真實結果。</p>
-<section class="lanes">
-  <article class="panel lane" id="lane-open" data-lane="open"></article>
-  <article class="panel lane" id="lane-defended" data-lane="defended"></article>
-</section>
+<p class="hint lanes-hint">怎麼看：每台伺服器收到<b>完全相同</b>的合法回放與攻擊封包。「防禦關閉」沒有檢查，攻擊直接改寫看板；「防禦開啟」的每個封包都要通過 7 層檢查，被擋下的封包在地圖上標 ✕、在「請求紀錄」可點開看內容與原因。
+進階攻擊 (隱匿漂移、ETA 下毒) 來自擁有合法金鑰的被入侵車機：防禦開啟時仍會漏掉「看起來完全正常」的前幾筆，這是刻意保留的真實結果。
+<span id="pico-hint" hidden>「Pico 實體板」由 USB 上的板子跑同樣的 7 層檢查；板子收到的封包不含來源資訊，外接 LED 會同步閃爍。</span></p>
+<section class="lanes" id="lanes"></section>
 
 <section class="row-2">
   <div class="panel">
@@ -52,7 +48,7 @@
       <h2>③ 看板失真程度：站牌 ETA 平均誤差</h2>
       <div class="legend" id="eta-legend"></div>
     </div>
-    <p class="hint">與「真實值」(只接收合法回放的第三台伺服器) 比較，每秒取樣。攻擊成功時曲線會跳起來。</p>
+    <p class="hint">與「真實值」(只接收合法回放的伺服器) 比較，每秒取樣。攻擊成功時曲線會跳起來。</p>
     <div id="eta-chart" class="chart"></div>
   </div>
   <div class="panel">
@@ -63,7 +59,7 @@
         <span class="lg"><i class="sw st-good"></i>✓ 被防禦擋下</span>
       </div>
     </div>
-    <p class="hint">每 3 秒一格，近 2 分鐘。兩台收到完全相同的攻擊封包，所以柱高相同，只有顏色不同。</p>
+    <p class="hint">每 3 秒一格，近 2 分鐘。全部同時攻擊時，每台收到的封包相同，所以柱高相同，只有顏色不同。</p>
     <div id="traffic-chart" class="chart"></div>
   </div>
 </section>
@@ -73,11 +69,7 @@
     <div class="panel-head">
       <h2>⑤ 請求紀錄</h2>
       <div class="filters">
-        <select id="f-lane" aria-label="伺服器">
-          <option value="all">兩台伺服器</option>
-          <option value="open">防禦關閉</option>
-          <option value="defended">防禦開啟</option>
-        </select>
+        <select id="f-lane" aria-label="伺服器"></select>
         <select id="f-kind" aria-label="種類">
           <option value="attack">只看攻擊流量</option>
           <option value="blocked">只看被擋下的</option>
@@ -104,11 +96,8 @@
   <div class="panel-head"><h2>⑥ 攻擊結果總表</h2></div>
   <div class="table-wrap">
     <table class="runs">
-      <thead><tr>
-        <th>#</th><th>攻擊</th><th>目標車輛</th><th>狀態</th>
-        <th>防禦關閉：通過 / 送出</th><th>防禦開啟：通過 / 送出</th><th>攔截的防禦層</th><th>觀察</th>
-      </tr></thead>
-      <tbody id="run-rows"><tr><td colspan="8" class="muted">尚未發動攻擊</td></tr></tbody>
+      <thead><tr id="runs-head"></tr></thead>
+      <tbody id="run-rows"></tbody>
     </table>
   </div>
 </section>

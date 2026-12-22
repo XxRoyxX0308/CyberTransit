@@ -8,25 +8,26 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 const fmtTime = (t) => new Date(t * 1000).toLocaleTimeString("zh-TW", { hour12: false });
 const fmtEta = (m) => (m === null || m === undefined ? "--" : m < 0.5 ? "進站中" : `${m.toFixed(1)} 分`);
 
-const LANES = ["open", "defended"];
+let LANES = ["open", "defended"]; // the server adds "pico" when a board is attached
 const LANE = {
   open: { label: "防禦關閉", en: "Defense OFF · 脆弱基準", color: "var(--series-2)" },
   defended: { label: "防禦開啟", en: "Defense ON · 7 層防禦", color: "var(--series-1)" },
+  pico: { label: "Pico 實體板", en: "由 USB 上的 Pico 2 W 逐包判定", color: "var(--series-3)" },
 };
 const C = {
   critical: "#dc3c3d", warning: "#fbb315", serious: "#f18a59", good: "#0aac23",
   neutral: "#383838", legit: "#d0d0d0", route: "#5d6470", surface: "#121212",
-  open: "#e76624", defended: "#338ced", axis: "#474747", text2: "#9c9c9c",
+  open: "#e76624", defended: "#338ced", pico: "#00a888", axis: "#474747", text2: "#9c9c9c",
 };
 
 let META = null;
 let STATE = null;
 let cursor = 0;
 let events = [];
-const history = [];       // [{t, open, defended}]
+const history = [];       // [{t, <lane>: mean ETA error}]
 let selected = null;      // selected event
 let target = "both";
-const prevLayers = { open: {}, defended: {} };
+const prevLayers = { open: {}, defended: {}, pico: {} };
 const LAYER_NAME = {};
 const ATTACK_NAME = { legit: "合法回放", external: "外部腳本" };
 
@@ -97,13 +98,16 @@ function place(lat, lon) {
 /* --------------------------------------------------------------- startup */
 async function init() {
   META = await (await fetch("/lab/api/meta")).json();
+  LANES = META.lanes;
   PROJ = makeProjection(META.polyline);
   META.layers.forEach((l) => (LAYER_NAME[l.id] = l.name));
   LAYER_NAME.schema = "格式檢查";
+  LAYER_NAME.link = "Pico 連線";
   LAYER_NAME.other = "其他";
   META.attacks.forEach((a) => (ATTACK_NAME[a.kind] = a.name));
   $("#route-name").textContent = META.route_name;
   $("#attribution").textContent = META.attribution;
+  buildLaneSlots();
   buildAttackCards();
   LANES.forEach(buildLane);
   $("#eta-legend").innerHTML = LANES.map(
@@ -124,6 +128,20 @@ async function init() {
     LANES.forEach((n) => renderMap(n));
   });
   poll();
+}
+
+/** Everything on the page that lists the lanes. */
+function buildLaneSlots() {
+  $("#lanes").classList.toggle("three", LANES.length > 2);
+  $("#lanes").innerHTML = LANES.map((n) =>
+    `<article class="panel lane" id="lane-${n}" data-lane="${n}"></article>`).join("");
+  $("#targets").innerHTML = `<label><input type="radio" name="target" value="both" checked /> 全部同時 (對照)</label>` +
+    LANES.map((n) => `<label><input type="radio" name="target" value="${n}" /> 只打${LANE[n].label}</label>`).join("");
+  $("#f-lane").innerHTML = `<option value="all">全部伺服器</option>` +
+    LANES.map((n) => `<option value="${n}">${LANE[n].label}</option>`).join("");
+  $("#runs-head").innerHTML = `<th>#</th><th>攻擊</th><th>目標車輛</th><th>狀態</th>` +
+    LANES.map((n) => `<th>${LANE[n].label}：通過 / 送出</th>`).join("") + `<th>攔截的防禦層</th><th>觀察</th>`;
+  $("#pico-hint").hidden = !LANES.includes("pico");
 }
 
 function buildAttackCards() {
@@ -177,6 +195,7 @@ function buildLane(name) {
       </div>
       <div class="integrity" data-role="integrity"></div>
     </div>
+    ${name === "pico" ? '<div class="device" data-role="device"></div>' : ""}
     <div class="kpis" data-role="kpis"></div>
     <h3>防禦管線 ${name === "open" ? "(關閉：所有封包直接寫入看板)" : "(數字 = 這一層擋下的封包數，亮綠 = 剛剛擋下)"}</h3>
     <div class="pipeline">${layers}<span class="arrow">›</span>
@@ -246,9 +265,9 @@ async function poll() {
     cursor = s.cursor;
     if (s.events.length) {
       events.push(...s.events);
-      if (events.length > 4000) events = events.slice(-4000);
+      if (events.length > 6000) events = events.slice(-6000);
     }
-    history.push({ t: s.now, open: s.lanes.open.metrics.eta_err_mean, defended: s.lanes.defended.metrics.eta_err_mean });
+    history.push({ t: s.now, ...Object.fromEntries(LANES.map((n) => [n, s.lanes[n].metrics.eta_err_mean])) });
     while (history.length && history[0].t < s.now - 180) history.shift();
     render();
   } catch (err) {
@@ -331,9 +350,18 @@ function kpi(label, value, unit, hot, cool, tipText, flag = "") {
     <div class="v">${value}<small>${unit}</small>${flag ? `<span class="flag">${flag}</span>` : ""}</div></div>`;
 }
 
+function renderDevice(el, d) {
+  const text = !d.connected ? ["bad", "✕", "Pico 未連線：封包一律拒絕，插回後會自動重連"]
+    : d.outdated ? ["warn", "!", "板子上的程式或設定較舊，請重跑 scripts/pico_deploy.py"]
+      : d.defended ? ["ok", "✓", "防禦開啟"] : ["bad", "✕", "防禦已用按鈕關閉：封包全部放行"];
+  el.innerHTML = `<span class="integrity ${text[0]}"><span class="ic">${text[1]}</span>${esc(d.port || "Pico")} · ${text[2]}</span>
+    <span class="muted">短按按鈕切換防禦 · 按住 2 秒重置${d.queued ? ` · 等待檢查 <b>${d.queued}</b> 筆` : ""}</span>`;
+}
+
 function renderLaneStats(name) {
   const lane = STATE.lanes[name];
   const el = $(`#lane-${name}`);
+  if (lane.device) renderDevice(el.querySelector('[data-role="device"]'), lane.device);
   const m = lane.metrics, c = lane.counts;
   const forged = m.phantom + m.tampered;
   const bad = forged > 0 || m.suspended_stops > 0 || m.hijacked_stops > 0;
@@ -373,6 +401,13 @@ function renderLaneStats(name) {
     if (name === "open") return;
     const id = box.dataset.layer;
     const n = lane.layers[id] || 0;
+    const on = lane.active_layers.includes(id);
+    box.classList.toggle("off", !on);
+    if (!on && !n) {
+      box.querySelector(".lc").textContent = "已關閉";
+      prev[id] = n;
+      return;
+    }
     box.querySelector(".lc").innerHTML = `${n} <small>擋</small>`;
     box.classList.toggle("has", n > 0);
     if (n > (prev[id] || 0)) {
@@ -570,7 +605,7 @@ function renderEtaChart() {
   const W = 640, H = 220, ml = 48, mr = 118, mt = 12, mb = 24;
   const pw = W - ml - mr, ph = H - mt - mb;
   const now = STATE.now, t0 = now - 180;
-  const { step, top: ymax } = niceTicks(Math.max(1, ...history.map((h) => Math.max(h.open, h.defended))) * 1.05);
+  const { step, top: ymax } = niceTicks(Math.max(1, ...history.flatMap((h) => LANES.map((n) => h[n]))) * 1.05);
   const x = (t) => ml + ((t - t0) / 180) * pw;
   const y = (v) => mt + ph - (v / ymax) * ph;
   const parts = [];
@@ -585,19 +620,21 @@ function renderEtaChart() {
   const ends = [];
   for (const n of LANES) {
     const pts = history.filter((h) => h.t >= t0).map((h) => `${x(h.t).toFixed(1)},${y(h[n]).toFixed(1)}`);
-    if (pts.length > 1) parts.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${C[n]}" stroke-width="2" stroke-linejoin="round"/>`);
+    if (pts.length > 1) parts.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${C[n]}" stroke-width="2" stroke-linejoin="round"${n === "pico" ? ' stroke-dasharray="6 5"' : ""}/>`); // dashed: it often lies exactly on the defended line
     const last = history[history.length - 1];
     if (last) ends.push({ n, v: last[n], y: y(last[n]) });
   }
   // keep end labels apart
   ends.sort((a, b) => a.y - b.y);
-  if (ends.length === 2 && ends[1].y - ends[0].y < 14) {
-    const mid = (ends[0].y + ends[1].y) / 2;
-    ends[0].ly = mid - 7; ends[1].ly = mid + 7;
+  ends.forEach((e, i) => (e.ly = i ? Math.max(e.y, ends[i - 1].ly + 14) : e.y));
+  const over = ends.length ? ends[ends.length - 1].ly - (mt + ph) : 0;
+  if (over > 0) {
+    // pushed below the axis: move the crowded ones back up
+    for (let i = ends.length - 1, limit = mt + ph; i >= 0; i--, limit -= 14) ends[i].ly = Math.min(ends[i].ly, limit);
   }
   for (const e of ends) {
     parts.push(`<circle cx="${ml + pw}" cy="${e.y}" r="4" fill="${C[e.n]}" stroke="#191919" stroke-width="2"/>
-      <text class="end-label" x="${ml + pw + 8}" y="${(e.ly ?? e.y) + 4}">${LANE[e.n].label} ${e.v.toFixed(1)} 分</text>`);
+      <text class="end-label" x="${ml + pw + 8}" y="${e.ly + 4}">${LANE[e.n].label} ${e.v.toFixed(1)} 分</text>`);
   }
   parts.push(`<line class="crosshair" data-role="xh" x1="0" x2="0" y1="${mt}" y2="${mt + ph}" visibility="hidden"/>
     <rect data-role="hit" x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="transparent"/>`);
@@ -612,7 +649,7 @@ function renderEtaChart() {
     for (const h of history) if (!best || Math.abs(h.t - t) < Math.abs(best.t - t)) best = h;
     if (!best) return;
     xh.setAttribute("x1", x(best.t)); xh.setAttribute("x2", x(best.t)); xh.setAttribute("visibility", "visible");
-    tip.textContent = `${fmtTime(best.t)}\n${LANE.open.label}：${best.open.toFixed(2)} 分\n${LANE.defended.label}：${best.defended.toFixed(2)} 分`;
+    tip.textContent = `${fmtTime(best.t)}\n${LANES.map((n) => `${LANE[n].label}：${best[n].toFixed(2)} 分`).join("\n")}`;
     tip.hidden = false;
   });
   hit.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); tip.hidden = true; });
@@ -684,7 +721,7 @@ function renderLog() {
     const result = e.accepted
       ? `<span class="res-ok ${legit ? "legit" : ""}">${legit ? "✓ 接受" : "✕ 通過"} 200</span>`
       : `<span class="res-block">✓ 擋下 ${e.http}</span>`;
-    const why = e.accepted ? (legit ? "" : `<span class="muted">${STATE.lanes[e.lane].defended ? "通過全部 7 層檢查" : "無防禦，直接寫入"}</span>`)
+    const why = e.accepted ? (legit ? "" : `<span class="muted">${e.layers_on ? `通過全部 ${e.layers_on} 層檢查` : "無防禦，直接寫入"}</span>`)
       : `<b>${esc(LAYER_NAME[e.layer] || e.layer)}</b> <span class="muted">${esc(e.explain)}</span>`;
     return `<tr class="${cls}" data-id="${e.id}"><td>${fmtTime(e.t)}</td>
       <td><span class="lane-pill ${e.lane}">${LANE[e.lane].label}</span></td>
@@ -700,14 +737,14 @@ function renderDetail() {
     el.innerHTML = `<p class="muted">點選左邊任一筆紀錄，查看它送了什麼、被哪一層防禦擋下、為什麼。</p>`;
     return;
   }
-  const defended = e.lane === "defended";
+  const defended = e.layers_on > 0;
   const verdict = e.accepted
     ? `<div class="verdict pass">✕ 通過：這筆內容已寫入${LANE[e.lane].label}的看板</div>`
     : `<div class="verdict block">✓ 被擋下 (HTTP ${e.http})：看板沒有被改變</div>`;
   let ladder = "";
   if (defended) {
     const idx = META.layers.findIndex((l) => l.id === e.layer);
-    ladder = `<div class="layers-mini">${META.layers.map((l, i) => {
+    ladder = `<div class="layers-mini">${META.layers.slice(0, e.layers_on).map((l, i) => {
       const cls = e.accepted || (idx >= 0 && i < idx) ? "passed" : i === idx ? "stop" : "";
       return `<span class="${cls}">L${i + 1} ${esc(l.name)}</span>`;
     }).join("")}</div>`;
@@ -732,7 +769,7 @@ function renderDetail() {
 
 function renderRuns() {
   if (!STATE.runs.length) {
-    $("#run-rows").innerHTML = `<tr><td colspan="8" class="muted">尚未發動攻擊</td></tr>`;
+    $("#run-rows").innerHTML = `<tr><td colspan="${6 + LANES.length}" class="muted">尚未發動攻擊</td></tr>`;
     return;
   }
   const stateLabel = { running: "執行中", done: "完成", failed: "失敗", cancelled: "已取消" };
@@ -743,11 +780,11 @@ function renderRuns() {
       const cls = st.accepted === 0 && st.sent ? "good" : st.accepted ? "crit" : "dim";
       return `<span class="tag ${cls}">${st.accepted === 0 && st.sent ? "✓" : st.accepted ? "✕" : ""} ${st.accepted} / ${st.sent}</span>`;
     };
-    const d = r.stats.defended;
-    const layers = d ? Object.entries(d.layers).map(([k, v]) => `${esc(LAYER_NAME[k] || k)} ×${v}`).join("、") : "";
+    const layers = LANES.filter((n) => r.stats[n] && Object.keys(r.stats[n].layers).length).map((n) =>
+      `<div><span class="muted">${LANE[n].label}</span> ${Object.entries(r.stats[n].layers).map(([k, v]) => `${esc(LAYER_NAME[k] || k)} ×${v}`).join("、")}</div>`).join("");
     return `<tr><td>${r.id}</td><td><b>${esc(r.name)}</b> <span class="muted">${esc(r.tier)}</span></td>
       <td class="mono">${esc(r.target || "")}</td><td>${stateLabel[r.state] || r.state}${r.state === "running" ? ` ${r.step}/${r.steps}` : ""}</td>
-      <td>${cell("open")}</td><td>${cell("defended")}</td><td>${layers || '<span class="muted">—</span>'}</td>
+      ${LANES.map((n) => `<td>${cell(n)}</td>`).join("")}<td>${layers || '<span class="muted">—</span>'}</td>
       <td class="notes">${r.notes.map((n) => `<div>${esc(n)}</div>`).join("")}</td></tr>`;
   }).join("");
 }

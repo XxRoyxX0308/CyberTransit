@@ -8,7 +8,7 @@ estimated arrival times (ETA) and drives a smart stop board — then it shows, w
 working code, how that telemetry can be attacked and how a layered defense stops
 each attack.
 
-> Everything runs on `127.0.0.1`. No hardware, no external targets, no impact on
+> Everything runs on `127.0.0.1`. No hardware required, no external targets, no impact on
 > any real transit system. See [Ethics & Data Governance](#ethics--data-governance).
 
 > 資料來源：交通部運輸資料流通服務平臺 (TDX)
@@ -111,6 +111,9 @@ python -m cybertransit.cli serve --defended   # terminal 1
 python -m cybertransit.cli replay             # terminal 2 (auto-signs)
 ```
 
+**Put a real device in the loop (optional):** a Raspberry Pi Pico 2 W can check every
+packet and flash an LED when it blocks one: `python -m cybertransit.cli lab --pico`. See [`docs/pico.md`](docs/pico.md).
+
 **Prove the defenses — one command:**
 ```bash
 python -m cybertransit.cli verify
@@ -145,6 +148,7 @@ cybertransit/            core package
     app.py  core.py  lanes.py  feed.py  attacks.py  static/
   security/              defense pipeline
     pipeline.py  auth.py  ratelimit.py  motion.py  plausibility.py  mapmatch.py  kalman.py  audit.py
+firmware/pico/           MicroPython gateway for the Pico 2 W
 attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison
 scripts/                 generate_snapshot  fetch_snapshot  run_verification
 data/tdx_route_307.json  offline Route 307 snapshot (live TDX capture)

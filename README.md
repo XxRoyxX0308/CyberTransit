@@ -81,6 +81,17 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+**Watch it in the lab console (recommended):**
+```bash
+python -m cybertransit.cli lab
+# open http://127.0.0.1:8000/lab
+```
+One page shows the same Route 307 feed going into an **open** server and a
+**defended** server side by side. Launch any of the six attacks with a button and
+watch what it does to the map and the stop board without the defense, and which
+layer stops it with the defense on. Every blocked packet can be opened to see its
+content and the reason. See [`docs/lab.md`](docs/lab.md).
+
 **See it work (open baseline):**
 ```bash
 python -m cybertransit.cli serve          # terminal 1
@@ -129,7 +140,9 @@ short run never leaves the 120 m corridor; longer runs are blocked. On the synth
 ```
 cybertransit/            core package
   server.py  state.py  eta.py  board.py  replayer.py  cli.py
-  geo.py  signing.py  config.py  models.py
+  geo.py  signing.py  config.py  models.py  ingest.py
+  lab/                   visual console: open vs defended lanes, attacks, UI
+    app.py  core.py  lanes.py  feed.py  attacks.py  static/
   security/              defense pipeline
     pipeline.py  auth.py  ratelimit.py  motion.py  plausibility.py  mapmatch.py  kalman.py  audit.py
 attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison

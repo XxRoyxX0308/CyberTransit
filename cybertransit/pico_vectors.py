@@ -1,6 +1,6 @@
 """One scripted scenario, judged by the Python defense, to compare the Pico against.
 
-It mixes the recorded Route 307 feed with attacks on every defense layer. Each vector
+It mixes the recorded Route 307 feed (harder to judge than the synthetic one) with attacks on every defense layer. Each vector
 carries its own time, so minutes of traffic can be checked in seconds.
 """
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 
-from .config import SETTINGS
+from .config import LIVE_SNAPSHOT_PATH, SETTINGS
 from .geo import bearing_deg, destination_point, point_at_distance
 from .replayer import frame_offsets
 from .security import RequestInfo, SecurityPipeline
@@ -51,7 +51,7 @@ def build_vectors(route: RouteModel) -> list[dict]:
     def on_route(metres):
         return point_at_distance(route.polyline, metres)
 
-    snap = json.loads(SETTINGS.snapshot_path.read_text(encoding="utf-8"))
+    snap = json.loads(LIVE_SNAPSHOT_PATH.read_text(encoding="utf-8"))
     offsets = frame_offsets(snap["frames"], SETTINGS.replay_interval_s)
     for frame, offset in zip(snap["frames"], offsets):
         for bus in frame["buses"]:

@@ -10,9 +10,9 @@ const fmtEta = (m) => (m === null || m === undefined ? "--" : m < 0.5 ? "進站�
 
 let LANES = ["open", "defended"]; // the server adds "pico" when a board is attached
 const LANE = {
-  open: { label: "防禦關閉", en: "Defense OFF · 脆弱基準", color: "var(--series-2)" },
-  defended: { label: "防禦開啟", en: "Defense ON · 7 層防禦", color: "var(--series-1)" },
-  pico: { label: "Pico 實體板", en: "由 USB 上的 Pico 2 W 逐包判定", color: "var(--series-3)" },
+  open: { label: "防禦關閉", color: "var(--series-2)" },
+  defended: { label: "防禦開啟", color: "var(--series-1)" },
+  pico: { label: "Pico 實體板", color: "var(--series-3)" },
 };
 const C = {
   critical: "#dc3c3d", warning: "#fbb315", serious: "#f18a59", good: "#0aac23",
@@ -27,6 +27,7 @@ let events = [];
 const history = [];       // [{t, <lane>: mean ETA error}]
 let selected = null;      // selected event
 let target = "both";
+let shownLane = "open";    // the one lane whose map and numbers are on screen
 const prevLayers = { open: {}, defended: {}, pico: {} };
 const LAYER_NAME = {};
 const ATTACK_NAME = { legit: "合法回放", external: "外部腳本" };
@@ -84,15 +85,230 @@ function haversineKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+/* What the maps show: the whole route, or a window around one bus. All lanes share it. */
+const FULL = { k: 1, cx: MAP_W / 2, cy: MAP_H / 2, id: null };
+const FOLLOW_ZOOM = 8;
+const ZOOM_ATTACKS = ["replay", "drift", "poison"]; // too small to see on the whole route
+let VIEW = FULL;
+let viewChoice = "auto"; // "auto", "full", or a bus id
+
+const viewX = (lat, lon) => (PROJ.x(lat, lon) - VIEW.cx) * VIEW.k + MAP_W / 2;
+const viewY = (lat, lon) => (PROJ.y(lat, lon) - VIEW.cy) * VIEW.k + MAP_H / 2;
+const onRouteMap = (lat, lon) => {
+  const x = PROJ.x(lat, lon), y = PROJ.y(lat, lon);
+  return x >= 0 && x <= MAP_W && y >= 0 && y <= MAP_H;
+};
+
 /** Screen position; points off the map are pinned to its edge. */
 function place(lat, lon) {
-  const x = PROJ.x(lat, lon), y = PROJ.y(lat, lon);
+  const x = viewX(lat, lon), y = viewY(lat, lon);
   const m = 6;
   if (x >= m && x <= MAP_W - m && y >= m && y <= MAP_H - m) return { x, y, off: false };
   const cx = MAP_W / 2, cy = MAP_H / 2;
   const dx = x - cx, dy = y - cy;
   const t = Math.min((cx - m) / Math.abs(dx || 1e-9), (cy - m) / Math.abs(dy || 1e-9));
   return { x: cx + dx * t, y: cy + dy * t, off: true, angle: Math.atan2(dy, dx) };
+}
+
+function followedBus() {
+  if (viewChoice === "full") return null;
+  if (viewChoice !== "auto") return viewChoice;
+  const run = STATE.runs.find((r) => ZOOM_ATTACKS.includes(r.kind) && r.target &&
+    (r.state === "running" || (r.finished_at && STATE.now - r.finished_at < 8)));
+  return run ? run.target : null;
+}
+
+/** Follow the bus's true position, or where a lane shows it if it does not exist. */
+function busPosition(id) {
+  const real = STATE.truth.buses.find((b) => b.id === id);
+  if (real) return real;
+  for (const n of LANES) {
+    const b = STATE.lanes[n].buses.find((x) => x.id === id);
+    if (b && onRouteMap(b.lat, b.lon)) return b;
+  }
+  return null;
+}
+
+function updateView() {
+  const id = followedBus();
+  const at = id && busPosition(id);
+  if (!at) {
+    if (VIEW === FULL) return;
+    VIEW = FULL;
+  } else {
+    // Move the window only when the bus nears its edge, so motion stays visible.
+    if (VIEW.id === id && Math.abs(viewX(at.lat, at.lon) - MAP_W / 2) < MAP_W * 0.35 &&
+        Math.abs(viewY(at.lat, at.lon) - MAP_H / 2) < MAP_H * 0.35) return;
+    VIEW = { k: FOLLOW_ZOOM, cx: PROJ.x(at.lat, at.lon), cy: PROJ.y(at.lat, at.lon), id };
+  }
+  LANES.forEach((n) => ($(`#lane-${n} [data-role="base"]`).innerHTML = mapBase()));
+}
+
+function renderViewPicker() {
+  const ids = STATE.truth.buses.map((b) => b.id).sort();
+  if (!["auto", "full", ...ids].includes(viewChoice)) viewChoice = "auto"; // it left the route
+  const key = ids.join();
+  document.querySelectorAll(".pick-view").forEach((sel) => {
+    if (sel.dataset.ids !== key) {
+      sel.dataset.ids = key;
+      sel.innerHTML = `<option value="auto">自動視角</option><option value="full">整條路線</option>` +
+        ids.map((id) => `<option value="${esc(id)}">跟隨 ${esc(id)}</option>`).join("");
+    }
+    sel.value = viewChoice;
+  });
+}
+
+function chooseView(value) {
+  viewChoice = value;
+  if (STATE) renderMaps();
+}
+
+/* ---------------------------------------------------------- moving buses */
+/* Each lane draws a bus where its last accepted report put it. Between two reports the
+   marker glides, taking as long as the reports are apart; a jump is played quickly. */
+const JUMP_M = 150;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const markers = {};      // lane -> Map(bus id -> marker)
+const trueMotion = new Map(); // bus id -> motion of the real bus
+
+function moveTo(m, lat, lon, now) {
+  if (m.to && m.to[0] === lat && m.to[1] === lon) return;
+  if (!m.to) {
+    m.from = m.to = [lat, lon];
+    m.start = m.changed = now;
+    m.ms = 0;
+    return;
+  }
+  const from = positionOf(m, now);
+  const jump = haversineKm(from, [lat, lon]) * 1000 > JUMP_M;
+  m.ms = calm.matches ? 0 : jump ? 700 : Math.min(3500, Math.max(900, now - m.changed));
+  m.from = from;
+  m.to = [lat, lon];
+  m.start = m.changed = now;
+}
+
+function positionOf(m, now) {
+  const t = m.ms ? Math.min(1, (now - m.start) / m.ms) : 1;
+  return [m.from[0] + (m.to[0] - m.from[0]) * t, m.from[1] + (m.to[1] - m.from[1]) * t];
+}
+
+/** Far-away reports are shown at the map's edge, so the marker can be seen leaving. */
+function edgeOfMap(lat, lon) {
+  if (onRouteMap(lat, lon)) return { at: [lat, lon], km: null };
+  const c = PROJ.center;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const t = (lo + hi) / 2;
+    if (onRouteMap(c[0] + (lat - c[0]) * t, c[1] + (lon - c[1]) * t)) lo = t; else hi = t;
+  }
+  return { at: [c[0] + (lat - c[0]) * lo, c[1] + (lon - c[1]) * lo], km: haversineKm(c, [lat, lon]) };
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+
+function busShape(b, km, label) {
+  const susp = b.status === "service_suspended" || b.status === "out_of_service";
+  const tipText = `${b.id} · ${kindLabel(b.kind)}\n收到的位置 ${b.lat.toFixed(5)}, ${b.lon.toFixed(5)}\n速度 ${b.speed} km/h · 狀態 ${b.status}\n離路線 ${b.offroute_m} m` +
+    (b.dev_m !== null && b.kind !== "legit" ? `\n與真實位置相差 ${b.dev_m} m` : "") + "\n點一下放大跟隨";
+  const ring = `stroke="${C.surface}" stroke-width="1.5"`;
+  const shape = {
+    legit: `<circle r="4.5" fill="${C.legit}" ${ring}/>`,
+    stale: `<circle r="4.5" fill="${C.surface}" stroke="${C.legit}" stroke-width="1.5" stroke-dasharray="2 2"/>`,
+    phantom: `<rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="${C.critical}" ${ring}/>`,
+    tampered: `<circle r="6" fill="${C.critical}" ${ring}/>`,
+  }[b.kind];
+  const text = `${b.id}${susp ? " · 停駛" : ""}${km === null ? "" : ` · 地圖外 ${km.toFixed(0)} km`}`;
+  return [`<circle r="11" fill="transparent"/>${shape}` +
+    (susp ? `<circle r="10" fill="none" stroke="${C.warning}" stroke-width="2"/>` : "") +
+    (label ? `<text data-role="name" y="4" fill="${b.kind === "legit" ? C.text2 : "#ffb3b3"}" font-size="11">${esc(text)}</text>` : ""), tipText];
+}
+
+/** Take over the buses of the latest state; drawBuses() then moves the markers. */
+function syncBuses(name, now) {
+  const layer = $(`#lane-${name} [data-role="buses"]`);
+  const known = (markers[name] ??= new Map());
+  const buses = STATE.lanes[name].buses;
+  const crowded = buses.filter((b) => b.kind === "phantom").length > 8;
+  const seen = new Set();
+  for (const b of buses) {
+    seen.add(b.id);
+    let m = known.get(b.id);
+    if (!m) {
+      m = { link: document.createElementNS(SVG, "g"), el: document.createElementNS(SVG, "g") };
+      m.link.innerHTML = `<line stroke-width="1.2" stroke-dasharray="3 3"/><circle r="4.5" fill="none" stroke="${C.legit}" stroke-width="1.2"/>`;
+      m.el.style.cursor = "pointer";
+      m.el.dataset.bus = b.id;
+      layer.prepend(m.link);
+      layer.append(m.el);
+      known.set(b.id, m);
+    }
+    m.kind = b.kind;
+    m.linked = !!b.true && b.kind !== "legit";
+    m.pinned = b.kind === "tampered" || (b.kind === "phantom" && !crowded);
+    const edge = edgeOfMap(b.lat, b.lon);
+    moveTo(m, edge.at[0], edge.at[1], now);
+    const [html, tipText] = busShape(b, edge.km, m.pinned || b.id === VIEW.id);
+    if (m.html !== html) m.el.innerHTML = m.html = html;
+    m.el.setAttribute("data-tip", tipText);
+    m.link.firstChild.setAttribute("stroke", b.kind === "stale" ? C.text2 : C.critical);
+    if (b.kind === "tampered") layer.append(m.el); // on top
+  }
+  for (const [id, m] of known) {
+    if (seen.has(id)) continue;
+    m.el.remove();
+    m.link.remove();
+    known.delete(id);
+  }
+}
+
+function drawBuses(name, now) {
+  for (const [id, m] of markers[name] || []) {
+    const pos = positionOf(m, now), p = place(pos[0], pos[1]);
+    // In a zoomed view, buses elsewhere on the route are simply out of sight.
+    const show = !p.off || VIEW.k === 1 || (m.pinned && id === VIEW.id);
+    m.el.setAttribute("display", show ? "inline" : "none");
+    m.el.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+    const label = m.el.querySelector('[data-role="name"]');
+    if (label) {
+      const right = p.x < MAP_W * 0.6;
+      label.setAttribute("x", right ? 10 : -10);
+      label.setAttribute("text-anchor", right ? "start" : "end");
+    }
+    const real = m.linked && trueMotion.get(id);
+    m.link.setAttribute("display", real && show ? "inline" : "none");
+    if (!real || !show) continue;
+    const at = positionOf(real, now), x = viewX(at[0], at[1]), y = viewY(at[0], at[1]);
+    const [line, ghost] = m.link.children;
+    line.setAttribute("x1", x); line.setAttribute("y1", y);
+    line.setAttribute("x2", p.x); line.setAttribute("y2", p.y);
+    ghost.setAttribute("cx", x); ghost.setAttribute("cy", y);
+  }
+}
+
+let lastDraw = 0;
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (!STATE || now - lastDraw < 40) return; // 25 per second is smooth enough
+  lastDraw = now;
+  drawBuses(shownLane, now);
+}
+
+function renderMaps() {
+  const now = performance.now();
+  renderViewPicker();
+  updateView();
+  const real = new Set();
+  for (const b of STATE.truth.buses) {
+    real.add(b.id);
+    if (!trueMotion.has(b.id)) trueMotion.set(b.id, {});
+    moveTo(trueMotion.get(b.id), b.lat, b.lon, now);
+  }
+  for (const id of trueMotion.keys()) if (!real.has(id)) trueMotion.delete(id);
+  LANES.forEach((n) => {
+    renderMap(n);
+    syncBuses(n, now);
+    drawBuses(n, now);
+  });
 }
 
 /* --------------------------------------------------------------- startup */
@@ -106,16 +322,15 @@ async function init() {
   LAYER_NAME.other = "其他";
   META.attacks.forEach((a) => (ATTACK_NAME[a.kind] = a.name));
   $("#route-name").textContent = META.route_name;
-  $("#attribution").textContent = META.attribution;
+  $("#attribution").textContent = META.attribution + (META.synthetic ? "（站牌位置為真實資料，公車為模擬資料）" : "");
+  $("#feed-kind").textContent = META.synthetic ? "模擬車流" : "真實錄影";
   buildLaneSlots();
   buildAttackCards();
   LANES.forEach(buildLane);
   $("#eta-legend").innerHTML = LANES.map(
     (n) => `<span class="lg"><i class="sw" style="background:${C[n]}"></i>${LANE[n].label}</span>`
   ).join("");
-  document.querySelectorAll('input[name="target"]').forEach((r) =>
-    r.addEventListener("change", () => (target = r.value))
-  );
+  $("#target").addEventListener("change", (e) => (target = e.target.value));
   $("#reset").addEventListener("click", resetLab);
   $("#f-lane").addEventListener("change", renderLog);
   $("#f-kind").addEventListener("change", renderLog);
@@ -127,40 +342,50 @@ async function init() {
     renderLog();
     LANES.forEach((n) => renderMap(n));
   });
+  $("#lanes").addEventListener("change", (e) => {
+    if (e.target.matches(".pick-lane")) showLane(e.target.value);
+    if (e.target.matches(".pick-view")) chooseView(e.target.value);
+  });
+  showLane(shownLane);
+  $("#lanes").addEventListener("click", (e) => {
+    const bus = e.target.closest("[data-bus]");
+    if (bus) chooseView(VIEW.id === bus.dataset.bus ? "full" : bus.dataset.bus);
+  });
+  requestAnimationFrame(animate);
   poll();
 }
 
 /** Everything on the page that lists the lanes. */
 function buildLaneSlots() {
-  $("#lanes").classList.toggle("three", LANES.length > 2);
   $("#lanes").innerHTML = LANES.map((n) =>
     `<article class="panel lane" id="lane-${n}" data-lane="${n}"></article>`).join("");
-  $("#targets").innerHTML = `<label><input type="radio" name="target" value="both" checked /> 全部同時 (對照)</label>` +
-    LANES.map((n) => `<label><input type="radio" name="target" value="${n}" /> 只打${LANE[n].label}</label>`).join("");
+  $("#target").innerHTML = `<option value="both">攻擊全部伺服器</option>` +
+    LANES.map((n) => `<option value="${n}">只攻擊${LANE[n].label}</option>`).join("");
   $("#f-lane").innerHTML = `<option value="all">全部伺服器</option>` +
     LANES.map((n) => `<option value="${n}">${LANE[n].label}</option>`).join("");
   $("#runs-head").innerHTML = `<th>#</th><th>攻擊</th><th>目標車輛</th><th>狀態</th>` +
     LANES.map((n) => `<th>${LANE[n].label}：通過 / 送出</th>`).join("") + `<th>攔截的防禦層</th><th>觀察</th>`;
-  $("#pico-hint").hidden = !LANES.includes("pico");
+}
+
+function showLane(name) {
+  shownLane = name;
+  LANES.forEach((n) => {
+    $(`#lane-${n}`).hidden = n !== name;
+    $(`#lane-${n} .pick-lane`).value = name;
+  });
+  if (STATE) renderMaps();
 }
 
 function buildAttackCards() {
   $("#attack-cards").innerHTML = META.attacks.map((a) => `
-    <div class="card" id="card-${a.kind}">
+    <div class="card" id="card-${a.kind}" data-tip="${esc(a.actor)}\n${esc(a.what)}\n\n沒防禦：${esc(a.open_effect)}\n有防禦：${esc(a.defense)}">
       <div class="card-top">
-        <div><div class="card-title">${esc(a.name)}</div><div class="card-en">${esc(a.en)}</div></div>
+        <span class="card-title">${esc(a.name)}</span>
         <span class="tier ${a.tier === "進階" ? "adv" : ""}">${esc(a.tier)}</span>
       </div>
-      <div class="actor">👤 ${esc(a.actor)}</div>
-      <div class="what">${esc(a.what)}</div>
-      <dl>
-        <dt>沒防禦</dt><dd>${esc(a.open_effect)}</dd>
-        <dt>有防禦</dt><dd>${esc(a.defense)}</dd>
-      </dl>
-      <div class="spacer"></div>
+      <button class="btn fire" data-kind="${a.kind}">發動攻擊</button>
       <div class="progress"><i></i></div>
       <div class="live"></div>
-      <button class="btn fire" data-kind="${a.kind}">發動攻擊</button>
     </div>`).join("");
   $("#attack-cards").addEventListener("click", async (e) => {
     const btn = e.target.closest("button[data-kind]");
@@ -188,31 +413,32 @@ function buildLane(name) {
         <div class="lc">${name === "open" ? "未啟用" : "0 <small>擋</small>"}</div>
       </div>${i < META.layers.length - 1 ? '<span class="arrow">›</span>' : ""}`).join("");
   el.innerHTML = `
-    <div class="lane-head">
-      <div class="lane-title">
+    <div class="map-wrap">
+      <div class="map-bar">
         <span class="lane-swatch" style="background:${LANE[name].color}"></span>
-        <div><h2>② ${LANE[name].label}</h2><div class="en">${LANE[name].en}</div></div>
+        <select class="pick-lane" aria-label="顯示哪一台伺服器">${LANES.map((n) => `<option value="${n}">${LANE[n].label}</option>`).join("")}</select>
+        <select class="pick-view" aria-label="地圖視角"></select>
+        <div class="integrity" data-role="integrity"></div>
       </div>
-      <div class="integrity" data-role="integrity"></div>
+      <div class="map-box">
+        <span class="map-badge" data-role="map-badge" hidden></span>
+        <svg class="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${LANE[name].label} 的公車地圖">
+          <g data-role="base">${mapBase()}</g>
+          <g data-role="dyn"></g>
+          <g data-role="buses"></g>
+        </svg>
+      </div>
+      <div class="map-legend">${mapLegend()}</div>
     </div>
     ${name === "pico" ? '<div class="device" data-role="device"></div>' : ""}
     <div class="kpis" data-role="kpis"></div>
-    <h3>防禦管線 ${name === "open" ? "(關閉：所有封包直接寫入看板)" : "(數字 = 這一層擋下的封包數，亮綠 = 剛剛擋下)"}</h3>
     <div class="pipeline">${layers}<span class="arrow">›</span>
       <div class="layer sink" data-role="sink" data-tip="通過所有檢查的封包會改變看板">
         <div class="ln">寫入</div><div class="lt">站牌看板</div><div class="lc" data-role="sink-n">0</div>
       </div>
     </div>
-    <div class="map-wrap">
-      <span class="map-badge" data-role="map-badge">路線地圖</span>
-      <svg class="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${LANE[name].label} 的公車地圖">
-        <g data-role="base">${mapBase()}</g>
-        <g data-role="dyn"></g>
-      </svg>
-      <div class="map-legend">${mapLegend()}</div>
-    </div>
     <div class="strip-head">
-      <h3>66 個站牌的 ETA (與真實值比對)</h3>
+      <h3>${META.stops.length} 個站牌的 ETA</h3>
       <div class="strip-legend">
         <span class="lg"><i class="sw" style="background:${C.neutral}"></i>一致</span>
         <span class="lg"><i class="sw" style="background:${C.serious}"></i>誤差 1–5 分</span>
@@ -228,11 +454,12 @@ function buildLane(name) {
 }
 
 function mapBase() {
-  const pts = META.polyline.map((p) => `${PROJ.x(p[0], p[1]).toFixed(1)},${PROJ.y(p[0], p[1]).toFixed(1)}`).join(" ");
-  const corridor = Math.max(2, META.max_offroute_m * 2 * PROJ.pxPerM);
+  const pts = META.polyline.map((p) => `${viewX(p[0], p[1]).toFixed(1)},${viewY(p[0], p[1]).toFixed(1)}`).join(" ");
+  const corridor = Math.max(2, META.max_offroute_m * 2 * PROJ.pxPerM * VIEW.k);
   const stops = META.stops.map((s) => `
-    <circle cx="${PROJ.x(s.lat, s.lon).toFixed(1)}" cy="${PROJ.y(s.lat, s.lon).toFixed(1)}" r="2.6"
-      fill="#8a8f98" data-tip="#${s.seq} ${esc(s.name_zh)}\n${esc(s.name_en)}"/>`).join("");
+    <circle cx="${viewX(s.lat, s.lon).toFixed(1)}" cy="${viewY(s.lat, s.lon).toFixed(1)}" r="2.6"
+      fill="#8a8f98" data-tip="#${s.seq} ${esc(s.name_zh)}\n${esc(s.name_en)}"/>${VIEW.k > 1 ? `
+    <text x="${(viewX(s.lat, s.lon) + 7).toFixed(1)}" y="${(viewY(s.lat, s.lon) - 7).toFixed(1)}" fill="${C.text2}" font-size="11">${esc(s.name_zh)}</text>` : ""}`).join("");
   const first = META.stops[0], last = META.stops[META.stops.length - 1];
   return `
     <polyline points="${pts}" fill="none" stroke="#2a3340" stroke-opacity=".55" stroke-width="${corridor.toFixed(1)}"
@@ -240,14 +467,14 @@ function mapBase() {
       data-tip="路線走廊：距離路線 ${META.max_offroute_m} m 以內 (路線比對防禦的容許範圍)"/>
     <polyline points="${pts}" fill="none" stroke="${C.route}" stroke-width="2" stroke-linejoin="round"/>
     ${stops}
-    <text x="${PROJ.x(first.lat, first.lon) + 6}" y="${PROJ.y(first.lat, first.lon) + 14}" fill="${C.text2}" font-size="11">起 ${esc(first.name_zh)}</text>
-    <text x="${PROJ.x(last.lat, last.lon) - 6}" y="${PROJ.y(last.lat, last.lon) - 8}" fill="${C.text2}" font-size="11" text-anchor="end">終 ${esc(last.name_zh)}</text>`;
+    ${VIEW.k > 1 ? "" : `<text x="${viewX(first.lat, first.lon) + 6}" y="${viewY(first.lat, first.lon) + 14}" fill="${C.text2}" font-size="11">起 ${esc(first.name_zh)}</text>
+    <text x="${viewX(last.lat, last.lon) - 6}" y="${viewY(last.lat, last.lon) - 8}" fill="${C.text2}" font-size="11" text-anchor="end">終 ${esc(last.name_zh)}</text>`}`;
 }
 
 function mapLegend() {
   const s = (inner) => `<svg width="14" height="14" viewBox="-7 -7 14 14">${inner}</svg>`;
   return [
-    [s(`<circle r="4.5" fill="${C.legit}" stroke="${C.surface}" stroke-width="1.5"/>`), "真實公車"],
+    [s(`<circle r="4.5" fill="${C.legit}" stroke="${C.surface}" stroke-width="1.5"/>`), "正常公車"],
     [s(`<circle r="5" fill="${C.critical}" stroke="${C.surface}" stroke-width="1.5"/>`), "被竄改 (虛線連到真實位置)"],
     [s(`<rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="${C.critical}"/>`), "幽靈公車 (不存在)"],
     [s(`<circle r="4.5" fill="none" stroke="${C.legit}" stroke-dasharray="2 2" stroke-width="1.5"/>`), "誤擋而延遲"],
@@ -306,9 +533,9 @@ function render() {
   renderCards();
   LANES.forEach((n) => {
     renderLaneStats(n);
-    renderMap(n);
     renderStrip(n);
   });
+  renderMaps();
   renderEtaChart();
   renderTrafficChart();
   renderLog();
@@ -319,12 +546,12 @@ function latestRun(kind) {
   return STATE.runs.find((r) => r.kind === kind);
 }
 
+/** One lane's result: "✕ 防禦關閉 8/8 通過". */
 function laneSummary(run, name) {
   const st = run.stats[name];
   if (!st) return "";
-  const top = Object.entries(st.layers)[0];
-  const block = top ? `，擋：${LAYER_NAME[top[0]] || top[0]}` : "";
-  return `${LANE[name].label} 通過 ${st.accepted}/${st.sent}${block}`;
+  const [cls, icon] = st.accepted ? ["crit", "✕"] : ["good", "✓"];
+  return `<div><span>${LANE[name].label}</span><span class="tag ${cls}">${icon} 通過 ${st.accepted}/${st.sent}</span></div>`;
 }
 
 function renderCards() {
@@ -340,7 +567,7 @@ function renderCards() {
     const live = card.querySelector(".live");
     if (!run) { live.textContent = ""; return; }
     if (run.state === "failed") { live.textContent = run.notes[run.notes.length - 1] || "失敗"; return; }
-    live.innerHTML = run.lanes.map((n) => esc(laneSummary(run, n))).join("<br>");
+    live.innerHTML = run.lanes.map((n) => laneSummary(run, n)).join("");
   });
 }
 
@@ -355,7 +582,7 @@ function renderDevice(el, d) {
     : d.outdated ? ["warn", "!", "板子上的程式或設定較舊，請重跑 scripts/pico_deploy.py"]
       : d.defended ? ["ok", "✓", "防禦開啟"] : ["bad", "✕", "防禦已用按鈕關閉：封包全部放行"];
   el.innerHTML = `<span class="integrity ${text[0]}"><span class="ic">${text[1]}</span>${esc(d.port || "Pico")} · ${text[2]}</span>
-    <span class="muted">短按按鈕切換防禦 · 按住 2 秒重置${d.queued ? ` · 等待檢查 <b>${d.queued}</b> 筆` : ""}</span>`;
+    ${d.queued ? `<span class="muted">等待檢查 <b>${d.queued}</b> 筆</span>` : ""}`;
 }
 
 function renderLaneStats(name) {
@@ -483,6 +710,7 @@ function renderMap(name) {
   const edge = new Map(); // dedupe off-map arrows
 
   const offMark = (p, lat, lon, color, label) => {
+    if (VIEW.k > 1 && onRouteMap(lat, lon)) return; // just outside the zoomed view
     const key = `${Math.round(p.x / 30)},${Math.round(p.y / 30)},${color}`;
     if (edge.has(key)) { edge.get(key).n++; return; }
     const km = haversineKm(PROJ.center, [lat, lon]);
@@ -527,40 +755,6 @@ function renderMap(name) {
     }
   }
 
-  // buses
-  const buses = lane.buses;
-  const labelPhantoms = buses.filter((b) => b.kind === "phantom").length <= 8;
-  const order = { legit: 0, stale: 1, phantom: 2, tampered: 3 };
-  for (const b of [...buses].sort((a, z) => order[a.kind] - order[z.kind])) {
-    const p = place(b.lat, b.lon);
-    const susp = b.status === "service_suspended" || b.status === "out_of_service";
-    const tipText = `${b.id} · ${kindLabel(b.kind)}\n位置 ${b.lat.toFixed(5)}, ${b.lon.toFixed(5)}\n速度 ${b.speed} km/h · 狀態 ${b.status}\n離路線 ${b.offroute_m} m` +
-      (b.dev_m !== null && b.kind !== "legit" ? `\n與真實位置相差 ${b.dev_m} m` : "");
-    if (b.true && b.kind !== "legit") {
-      const t = place(b.true[0], b.true[1]);
-      if (!t.off) {
-        out.push(`<line x1="${t.x}" y1="${t.y}" x2="${p.x}" y2="${p.y}" stroke="${b.kind === "stale" ? C.text2 : C.critical}" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <circle cx="${t.x}" cy="${t.y}" r="4.5" fill="none" stroke="${C.legit}" stroke-width="1.2" data-tip="${esc(b.id)} 的真實位置"/>`);
-      }
-    }
-    if (p.off) { offMark(p, b.lat, b.lon, C.critical, b.id); continue; }
-    if (b.kind === "legit") {
-      out.push(`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${C.legit}" stroke="${C.surface}" stroke-width="1.5" data-tip="${esc(tipText)}"/>`);
-    } else if (b.kind === "stale") {
-      out.push(`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${C.surface}" stroke="${C.legit}" stroke-width="1.5" stroke-dasharray="2 2" data-tip="${esc(tipText)}"/>`);
-    } else if (b.kind === "phantom") {
-      out.push(`<rect x="${p.x - 4}" y="${p.y - 4}" width="8" height="8" transform="rotate(45 ${p.x} ${p.y})"
-        fill="${C.critical}" stroke="${C.surface}" stroke-width="1.2" data-tip="${esc(tipText)}"/>`);
-      if (labelPhantoms) out.push(`<text x="${p.x + 8}" y="${p.y + 4}" fill="#ffb3b3" font-size="11">${esc(b.id)}</text>`);
-    } else {
-      out.push(`<circle cx="${p.x}" cy="${p.y}" r="6" fill="${C.critical}" stroke="${C.surface}" stroke-width="1.5" data-tip="${esc(tipText)}"/>
-        <text x="${p.x + 9}" y="${p.y + 4}" fill="#ffb3b3" font-size="11">${esc(b.id)}${susp ? " · 停駛" : ""}</text>`);
-    }
-    if (susp) {
-      out.push(`<circle cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="${C.warning}" stroke-width="2"/>`);
-    }
-  }
-
   // off-map arrows
   for (const { p, color, label, km, n } of edge.values()) {
     const a = p.angle || 0;
@@ -580,8 +774,9 @@ function renderMap(name) {
 
   const el = $(`#lane-${name}`);
   el.querySelector('[data-role="dyn"]').innerHTML = out.join("");
-  el.querySelector('[data-role="map-badge"]').textContent =
-    `${buses.length} 台在看板上 · 真實 ${STATE.truth.buses.length} 台`;
+  const badge = el.querySelector('[data-role="map-badge"]');
+  badge.hidden = !VIEW.id;
+  badge.textContent = `跟隨 ${VIEW.id}`;
 }
 
 /* ---------------------------------------------------------------- charts */
@@ -734,7 +929,7 @@ function renderDetail() {
   const el = $("#detail");
   const e = selected;
   if (!e) {
-    el.innerHTML = `<p class="muted">點選左邊任一筆紀錄，查看它送了什麼、被哪一層防禦擋下、為什麼。</p>`;
+    el.innerHTML = `<p class="muted">點選一筆紀錄</p>`;
     return;
   }
   const defended = e.layers_on > 0;
@@ -763,8 +958,7 @@ function renderDetail() {
       <dt>來源 IP</dt><dd class="mono">${esc(e.ip)}</dd>
     </dl>
     <h3>封包內容</h3>
-    <pre>${esc(payload)}</pre>
-    <p class="muted" style="font-size:12px">地圖上以白色脈衝圈標出這筆封包的位置${e.lat !== null && place(e.lat, e.lon).off ? " (在地圖範圍外)" : ""}。</p>`;
+    <pre>${esc(payload)}</pre>`;
 }
 
 function renderRuns() {

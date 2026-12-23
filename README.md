@@ -2,8 +2,8 @@
 
 **Attack & Defense Lab for Taiwan Smart Bus Telemetry (Taipei Route 307)**
 
-CyberTransit is a self-contained, loopback-only security lab. It replays real
-Taipei **Route 307** bus telemetry into a small transport server that computes
+CyberTransit is a self-contained, loopback-only security lab. It replays simulated
+buses on the real Taipei **Route 307** stops into a small transport server that computes
 estimated arrival times (ETA) and drives a smart stop board — then it shows, with
 working code, how that telemetry can be attacked and how a layered defense stops
 each attack.
@@ -36,7 +36,7 @@ stealthy ones — and the advanced defenses catch what the basics let through.
 ## Architecture
 
 ```
-          data/tdx_route_307.json            (real Route 307 snapshot, cached offline)
+          data/tdx_route_307.json            (Route 307 stops + simulated buses)
                      │
                      ▼
         ┌───────────────────────────┐   POST /update (telemetry)
@@ -133,7 +133,7 @@ Every attack, rerun on a fresh open server and a fresh defended server
 | stealth drift | accepted to end | **not blocked** (15 steps, at most 87 m off) | map-matching, beyond 120 m |
 | eta poison | ETA poisoned | all poison rejected (422) | speed cross-check |
 
-These runs use the live TDX route. Its 66-stop polyline bends with the drift, so the
+These runs use the real stops of the TDX route. Its 66-stop polyline bends with the drift, so the
 short run never leaves the 120 m corridor; longer runs are blocked. On the synthetic
 13-stop snapshot the same drift is blocked at 120 m. See
 [Phase 3](docs/phase3-defense.md#working-with-a-live-sampled-feed).
@@ -151,29 +151,33 @@ cybertransit/            core package
 firmware/pico/           MicroPython gateway for the Pico 2 W
 attacks/                 spoof  flood  stealth_drift  replay_attack  eta_poison
 scripts/                 generate_snapshot  fetch_snapshot  run_verification
-data/tdx_route_307.json  offline Route 307 snapshot (live TDX capture)
+data/tdx_route_307.json       default feed: real stops, simulated buses
+data/tdx_route_307_live.json  recorded TDX feed (2026-12-17)
 docs/                    architecture, threat model, per-phase docs, evidence
 tests/                   geometry, ETA, signing, and every defense layer
 ```
 
 ## Data
 
-The lab ships a live TDX capture (`data/tdx_route_307.json`): 66 stops and 16 buses,
-recorded on 2026-12-17. It runs fully offline. The capture has pauses of up to 47 s
-where TDX rate-limited the poller, and the replay keeps them.
-
-For a steady 3-second demo, switch to the synthetic snapshot (13 stops, 3 buses along
-the same corridor):
+The default feed (`data/tdx_route_307.json`) has the 66 real Route 307 stops and **10
+simulated buses** reporting every 3 s. The defense accepts all of their reports, so any
+blocked packet in a demo is an attack. Regenerate it with the command below, which
+refuses to write a feed that the defense would reject:
 
 ```bash
 python scripts/generate_snapshot.py
 ```
 
+A recorded feed is kept in `data/tdx_route_307_live.json`: 16 real buses from 2026-12-17,
+with pauses of up to 47 s where TDX rate-limited the poller. The defense rejects 44 of its
+459 reports, because the route line joins the stops with straight lines and real roads
+bend up to 322 m away from it. To replay it, copy it over the default file.
+
 To capture new live data, add your free TDX OAuth2 keys to `.env` (see `.env.example`)
 and run:
 
 ```bash
-python scripts/fetch_snapshot.py
+python scripts/fetch_snapshot.py      # overwrites the default feed
 ```
 
 > The TDX free tier has strict per-second and daily quotas. If the fetch returns

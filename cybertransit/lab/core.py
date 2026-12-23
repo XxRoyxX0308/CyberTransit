@@ -289,6 +289,7 @@ class Lab:
             "route_name": self.route.route_name,
             "direction_label": self.route.direction_label,
             "attribution": self.route.attribution,
+            "synthetic": self.route.metadata.get("snapshot_kind") == "synthetic",
             "polyline": self.route.polyline,
             "stops": [
                 {"seq": s.sequence, "name_zh": s.name_zh, "name_en": s.name_en,

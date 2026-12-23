@@ -6,7 +6,7 @@ python -m cybertransit.cli lab --port 8811
 python -m cybertransit.cli lab --pico         # adds a lane judged by a Pico 2 W
 ```
 
-One process, three in-memory servers, all fed the same real Route 307 replay:
+One process, three in-memory servers, all fed the same Route 307 replay (simulated buses):
 
 | | What it receives | Purpose |
 | --- | --- | --- |
@@ -22,23 +22,15 @@ the target switch), so any difference between them is the defense's doing.
 
 ## What is on the page
 
-1. **Attack cards.** Six attacks, each with its attacker (outsider, LAN sniffer,
-   compromised bus unit), what it sends, the expected impact without defense, and
-   the layer expected to stop it. A live line shows `accepted / sent` per lane.
-2. **Two lane panels**, each with:
-   - an integrity badge (board matches truth / board contaminated);
-   - KPI tiles: phantom buses, tampered buses, affected stops, mean ETA error vs
-     truth, attack packets accepted, legit reports wrongly blocked;
-   - the **defense pipeline**: seven layers with their block counts. A layer
-     lights up when it has just blocked something. In the open lane they are all
-     off and everything flows into the board;
-   - a **map** of the route with its 120 m map-matching corridor. Real buses are
-     gray, tampered ones red with a dashed line to their true position, phantom
-     buses red diamonds. Accepted attack packets are red dots (a drift draws its
-     path off the road); blocked packets are yellow ✕. Points far away (the
-     Kaohsiung teleport) are pinned to the edge with their distance;
-   - an **ETA strip** of all 66 stops, colored by error against the truth, with
-     「停」 where a fake suspension shows, and the five worst stops.
+1. **Map** of one server, chosen from the menu above it. Buses glide to each position the
+   server accepted, so a successful attack visibly moves them: tampered buses turn red,
+   with a dashed line to their true position, and phantom buses are red diamonds. Blocked
+   packets are yellow ✕. The second menu, or a click on a bus, zooms in and follows it;
+   the automatic view zooms to the target of a drift, replay, or poisoning attack. Below
+   the map are that server's KPIs, the seven layers with their block counts, and an ETA
+   strip of all 66 stops with the five worst.
+2. **Attack buttons** beside the map, with accepted/sent per server. Hover over one for the
+   attacker, what it sends, and the expected effect.
 3. **ETA error over time** for both lanes: attacks show up as spikes.
 4. **Attack packets accepted vs blocked**, per lane in 3 s buckets. Both lanes
    get the same packets, so the bars are the same height and only the colors differ.
@@ -60,10 +52,10 @@ the target switch), so any difference between them is the defense's doing.
 
 The two advanced attacks partly succeed even against the defense: a compromised
 unit holding valid keys looks normal until its reports stop making physical
-sense. The console shows this as it is, rather than hiding it. It also shows the
-defense's cost: a few honest live reports more than 120 m from the coarse polyline
-are rejected (see [Phase 3](phase3-defense.md#working-with-a-live-sampled-feed)).
-Those buses appear as "stale" or "missing", not as forged.
+sense. The console shows this as it is, rather than hiding it. With the recorded TDX
+feed it also shows the defense's cost: honest reports more than 120 m from the coarse
+polyline are rejected (see [Phase 3](phase3-defense.md#working-with-a-live-sampled-feed)),
+and those buses appear as "stale" or "missing". The default simulated feed has none.
 
 ## Running the CLI attack scripts against a lane
 

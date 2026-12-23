@@ -22,6 +22,7 @@ except Exception:  # pragma: no cover - dotenv is optional at runtime.
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 SNAPSHOT_PATH = DATA_DIR / "tdx_route_307.json"
+LIVE_SNAPSHOT_PATH = DATA_DIR / "tdx_route_307_live.json"  # recorded from TDX
 SECURITY_LOG_PATH = REPO_ROOT / "security.log"
 
 

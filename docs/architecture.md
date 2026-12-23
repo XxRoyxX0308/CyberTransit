@@ -9,7 +9,8 @@ that each attack and defense maps onto a real-world counterpart.
 | --- | --- | --- |
 | Snapshot | `data/tdx_route_307.json` | Cached, offline-replayable Route 307 stops + bus motion frames. |
 | Fetcher | `scripts/fetch_snapshot.py` | Pulls a fresh snapshot from live TDX (OAuth2). |
-| Generator | `scripts/generate_snapshot.py` | Builds the bundled snapshot from the real Route 307 corridor. |
+| Recorded feed | `data/tdx_route_307_live.json` | Real TDX capture; source of the stops. |
+| Generator | `scripts/generate_snapshot.py` | Simulates buses on the real stops and checks that the defense accepts them. |
 | Replayer | `cybertransit/replayer.py` | Posts each frame's bus positions to `POST /update` at the pace they were recorded (3 s when bundled). |
 | Transport server | `cybertransit/server.py` | FastAPI app: ingests telemetry, serves the board. |
 | ETA engine | `cybertransit/eta.py` | Haversine remaining distance ÷ recent average speed. |

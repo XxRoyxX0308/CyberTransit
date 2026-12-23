@@ -13,53 +13,45 @@
   <div class="brand">
     <div class="logo">CT</div>
     <div>
-      <h1>CyberTransit 攻防實驗室</h1>
-      <div class="sub">台北 <b id="route-name">307</b> 路公車遙測 · 同一份流量同時送進有防禦和沒有防禦的伺服器</div>
+      <h1>CyberTransit 攻防實驗室 · <span id="route-name">307</span> 路</h1>
     </div>
   </div>
   <div class="feed">
-    <div class="feed-item"><span class="live-dot"></span>真實回放 <b id="feed-frame">–</b></div>
+    <div class="feed-item"><span class="live-dot"></span><span id="feed-kind">車流回放</span> <b id="feed-frame">–</b></div>
     <div class="feed-item">第 <b id="feed-trip">1</b> 趟 · 下一畫面 <b id="feed-next">–</b></div>
-    <div class="feed-item">真實公車 <b id="truth-buses">–</b> 台</div>
+    <div class="feed-item">正常公車 <b id="truth-buses">–</b> 台</div>
     <button id="reset" class="btn ghost" title="清除所有狀態並重新開始回放">↺ 重置實驗</button>
   </div>
 </header>
 
-<section class="panel attacks-panel">
-  <div class="panel-head">
-    <h2>① 發動攻擊</h2>
-    <div class="target" role="radiogroup" aria-label="攻擊目標">
-      <span class="muted">攻擊目標：</span>
-      <span id="targets"></span>
+<section class="stage">
+  <div id="lanes"></div>
+  <aside class="panel attacks-panel">
+    <div class="panel-head">
+      <h2>發動攻擊</h2>
+      <select id="target" aria-label="攻擊目標"></select>
     </div>
-  </div>
-  <div id="attack-cards" class="attack-cards"></div>
-  <div id="toast" class="toast" hidden></div>
+    <div id="attack-cards" class="attack-cards"></div>
+    <div id="toast" class="toast" hidden></div>
+  </aside>
 </section>
-
-<p class="hint lanes-hint">怎麼看：每台伺服器收到<b>完全相同</b>的合法回放與攻擊封包。「防禦關閉」沒有檢查，攻擊直接改寫看板；「防禦開啟」的每個封包都要通過 7 層檢查，被擋下的封包在地圖上標 ✕、在「請求紀錄」可點開看內容與原因。
-進階攻擊 (隱匿漂移、ETA 下毒) 來自擁有合法金鑰的被入侵車機：防禦開啟時仍會漏掉「看起來完全正常」的前幾筆，這是刻意保留的真實結果。
-<span id="pico-hint" hidden>「Pico 實體板」由 USB 上的板子跑同樣的 7 層檢查；板子收到的封包不含來源資訊，外接 LED 會同步閃爍。</span></p>
-<section class="lanes" id="lanes"></section>
 
 <section class="row-2">
   <div class="panel">
     <div class="panel-head">
-      <h2>③ 看板失真程度：站牌 ETA 平均誤差</h2>
+      <h2>看板失真程度：站牌 ETA 平均誤差</h2>
       <div class="legend" id="eta-legend"></div>
     </div>
-    <p class="hint">與「真實值」(只接收合法回放的伺服器) 比較，每秒取樣。攻擊成功時曲線會跳起來。</p>
     <div id="eta-chart" class="chart"></div>
   </div>
   <div class="panel">
     <div class="panel-head">
-      <h2>④ 攻擊封包：通過 vs 被擋</h2>
+      <h2>攻擊封包：通過 vs 被擋</h2>
       <div class="legend">
         <span class="lg"><i class="sw st-critical"></i>✕ 通過 (寫進看板)</span>
         <span class="lg"><i class="sw st-good"></i>✓ 被防禦擋下</span>
       </div>
     </div>
-    <p class="hint">每 3 秒一格，近 2 分鐘。全部同時攻擊時，每台收到的封包相同，所以柱高相同，只有顏色不同。</p>
     <div id="traffic-chart" class="chart"></div>
   </div>
 </section>
@@ -67,7 +59,7 @@
 <section class="row-log">
   <div class="panel log-panel">
     <div class="panel-head">
-      <h2>⑤ 請求紀錄</h2>
+      <h2>請求紀錄</h2>
       <div class="filters">
         <select id="f-lane" aria-label="伺服器"></select>
         <select id="f-kind" aria-label="種類">
@@ -88,12 +80,12 @@
   </div>
   <aside class="panel detail-panel">
     <div class="panel-head"><h2>封包內容</h2></div>
-    <div id="detail" class="detail"><p class="muted">點選左邊任一筆紀錄，查看它送了什麼、被哪一層防禦擋下、為什麼。</p></div>
+    <div id="detail" class="detail"></div>
   </aside>
 </section>
 
 <section class="panel">
-  <div class="panel-head"><h2>⑥ 攻擊結果總表</h2></div>
+  <div class="panel-head"><h2>攻擊結果總表</h2></div>
   <div class="table-wrap">
     <table class="runs">
       <thead><tr id="runs-head"></tr></thead>
@@ -104,7 +96,6 @@
 
 <footer class="foot">
   <span id="attribution"></span>
-  <span>所有流量只在本機 127.0.0.1 內模擬，不接觸任何真實系統。</span>
 </footer>
 
 <div id="tip" class="tip" hidden></div>

@@ -1,15 +1,15 @@
 # 2-Minute Demo Script
 
 A shot list for the demo video. Have three terminals ready plus a browser on
-`http://127.0.0.1:8000/board`. It runs offline. For a steady
-3-second board, first run `python scripts/generate_snapshot.py` (synthetic, 13 stops).
+`http://127.0.0.1:8000/board`. It runs offline, with simulated
+buses on the real Route 307 stops.
 
 ## 0:00 - 0:20  Normal operation
 ```bash
 python -m cybertransit.cli serve        # terminal 1 (open mode)
 python -m cybertransit.cli replay       # terminal 2
 ```
-Show the browser board: three buses live, ETAs counting down, the
+Show the browser board: ten buses live, ETAs counting down, the
 `資料來源：交通部運輸資料流通服務平臺 (TDX)` attribution in the footer.
 
 ## 0:20 - 0:50  Attacks break the open board

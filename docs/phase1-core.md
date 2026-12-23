@@ -1,6 +1,6 @@
 # Phase 1 — Core System
 
-Goal: replay real Route 307 telemetry into a transport server that computes ETAs
+Goal: replay Route 307 telemetry into a transport server that computes ETAs
 and drives a live smart stop board.
 
 ## Run it

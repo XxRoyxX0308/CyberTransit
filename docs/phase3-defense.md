@@ -49,7 +49,7 @@ that every speed/geofence check waves through.
 
 ## Working with a live, sampled feed
 
-The live TDX capture has 16 buses behind one IP, repeats old positions, and pauses for
+The recorded TDX capture (`data/tdx_route_307_live.json`) has 16 buses behind one IP, repeats old positions, and pauses for
 up to 47 s when TDX rate-limits the poller. Three changes let honest buses through
 without opening a gap:
 
